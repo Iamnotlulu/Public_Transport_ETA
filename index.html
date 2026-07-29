@@ -276,6 +276,7 @@
             box-sizing: border-box;
             transition: transform 0.15s ease, border-color 0.2s, box-shadow 0.2s;
             cursor: pointer;
+            gap: 4px; /* 緊湊間距，減少中間空白 */
         }
         
         .route-card:hover {
@@ -288,8 +289,9 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            margin-right: 4px;
+            margin-right: 2px;
             flex: 1;
+            min-width: 0; /* 確保flex子項目能正確收縮並擠壓空白 */
         }
         
         .route-header-line {
@@ -347,6 +349,7 @@
             flex-direction: row;
             align-items: center;
             gap: 6px;
+            flex-shrink: 0; /* 防止到站時間被擠壓變形 */
         }
         
         .eta-item-row {
@@ -522,7 +525,7 @@
             <div class="header">
                 <div class="header-title-area">
                     <h2>🚏 綜合巴士與小巴資訊版</h2>
-                    <span class="version-tag" id="appVersionMain">v1.4.1</span>
+                    <span class="version-tag" id="appVersionMain">v1.4.2</span>
                 </div>
                 <div class="header-right">
                     <div class="info-panel">
@@ -554,7 +557,7 @@
         <div class="settings-container">
             <div class="settings-header">
                 <h3>⚙️ 系統設定</h3>
-                <span class="settings-version" id="appVersionSettings">v1.4.1</span>
+                <span class="settings-version" id="appVersionSettings">v1.4.2</span>
             </div>
             
             <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:12px; border-radius:10px; margin-bottom:12px;">
@@ -610,7 +613,7 @@
     </div>
 
     <script>
-        var APP_VERSION = "v1.4.1"; // 統一版本號定義
+        var APP_VERSION = "v1.4.2"; // 統一版本號定義
 
         var targetGroups = []; 
         var gpsGroups = []; 
