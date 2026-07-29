@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>綜合巴士與小巴資訊版</title>
     
+    <!-- 網頁應用程式圖標 (Favicon & Pinned Tab Icon) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚏</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚏</text></svg>">
+
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -26,9 +30,9 @@
             background-color: var(--bg-color);
             color: var(--text-main);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            padding: 12px;
+            padding: 6px;
             margin: 0;
-            font-size: 15px;
+            font-size: 14px;
             -webkit-text-size-adjust: 100%;
             user-select: none;
             -webkit-user-select: none;
@@ -46,13 +50,13 @@
             height: 0;
             overflow: hidden;
             color: var(--accent-color);
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             transition: height 0.2s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 4px;
         }
 
         .view-section {
@@ -68,46 +72,46 @@
             align-items: center;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 12px 16px;
-            margin-bottom: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
         
         .header-title-area {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 1px;
         }
         
         h2 { 
             margin: 0; 
-            font-size: 18px; 
+            font-size: 16px; 
             font-weight: 700;
             color: var(--accent-color);
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
         }
         
         .version-tag { 
-            font-size: 11px; 
+            font-size: 10px; 
             color: var(--text-muted); 
             background: rgba(255, 255, 255, 0.05);
-            padding: 1px 6px;
-            border-radius: 4px;
+            padding: 0 4px;
+            border-radius: 3px;
             width: fit-content;
         }
 
         .header-right { 
             display: flex; 
             align-items: center; 
-            gap: 12px; 
+            gap: 8px; 
         }
         
         .info-panel { 
             text-align: right; 
-            font-size: 11px; 
+            font-size: 10px; 
             color: var(--text-muted); 
-            line-height: 1.4;
+            line-height: 1.3;
         }
         
         .weather-info { color: #22d3ee; font-weight: 600; }
@@ -117,17 +121,17 @@
             background: var(--border-color);
             color: var(--accent-color);
             border: 1px solid rgba(245, 158, 11, 0.3);
-            padding: 8px 12px;
-            font-size: 13px;
+            padding: 6px 10px;
+            font-size: 12px;
             cursor: pointer;
-            border-radius: 8px;
+            border-radius: 6px;
             font-weight: 600;
             transition: all 0.2s ease;
             -webkit-appearance: none;
             touch-action: manipulation;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
         }
         .settings-btn:active, .settings-btn:hover {
             background: var(--accent-color);
@@ -136,18 +140,18 @@
         
         .search-bar-container {
             display: flex;
-            gap: 8px;
-            margin-bottom: 12px;
+            gap: 6px;
+            margin-bottom: 8px;
         }
         
         .search-bar-container input {
             flex: 1;
-            padding: 12px 16px;
+            padding: 8px 12px;
             background: var(--card-bg);
             color: var(--text-main);
             border: 1px solid var(--border-color);
-            border-radius: 10px;
-            font-size: 14px;
+            border-radius: 8px;
+            font-size: 13px;
             font-family: inherit;
             -webkit-appearance: none;
             transition: border-color 0.2s;
@@ -165,10 +169,10 @@
             background: var(--card-bg);
             color: var(--text-muted);
             border: 1px solid var(--border-color);
-            padding: 0 16px;
+            padding: 0 12px;
             cursor: pointer;
-            border-radius: 10px;
-            font-size: 13px;
+            border-radius: 8px;
+            font-size: 12px;
             -webkit-appearance: none;
             transition: all 0.2s;
         }
@@ -179,8 +183,8 @@
 
         .tabs { 
             display: flex; 
-            gap: 8px;
-            margin-bottom: 12px; 
+            gap: 6px;
+            margin-bottom: 8px; 
         }
         
         .tab-btn {
@@ -188,11 +192,11 @@
             background: var(--card-bg);
             color: var(--text-muted);
             border: 1px solid var(--border-color);
-            padding: 12px;
-            font-size: 15px;
+            padding: 8px;
+            font-size: 14px;
             cursor: pointer;
             font-weight: 600;
-            border-radius: 10px;
+            border-radius: 8px;
             -webkit-appearance: none;
             transition: all 0.2s;
             text-align: center;
@@ -202,39 +206,39 @@
             background: var(--accent-color);
             color: #000;
             border-color: var(--accent-color);
-            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
         }
 
         .board-content {
-            padding-bottom: 40px;
+            padding-bottom: 30px;
             -webkit-overflow-scrolling: touch;
         }
         
         .station-section {
-            margin-bottom: 16px;
+            margin-bottom: 10px;
             background: rgba(19, 28, 46, 0.4);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 12px;
+            border-radius: 8px;
+            padding: 8px;
         }
         
         .station-title {
             background: transparent;
             color: var(--accent-color);
             font-weight: 700;
-            font-size: 15px;
-            padding: 4px 4px 8px 4px;
-            margin-bottom: 8px;
+            font-size: 14px;
+            padding: 2px 2px 6px 2px;
+            margin-bottom: 6px;
             border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
         }
 
         .board-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
+            gap: 6px;
         }
 
         @media (min-width: 1024px) {
@@ -250,7 +254,7 @@
             .header {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 10px;
+                gap: 6px;
             }
             .header-right {
                 width: 100%;
@@ -264,11 +268,11 @@
         .route-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            padding: 12px;
+            padding: 6px 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-radius: 10px;
+            border-radius: 6px;
             box-sizing: border-box;
             transition: transform 0.15s ease, border-color 0.2s, box-shadow 0.2s;
             cursor: pointer;
@@ -276,82 +280,84 @@
         
         .route-card:hover {
             border-color: rgba(245, 158, 11, 0.5);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }
 
         .route-info {
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            margin-right: 8px;
+            margin-right: 4px;
             flex: 1;
         }
         
         .route-header-line {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
             flex-wrap: wrap;
         }
         
         .route-num {
-            font-size: 17px;
+            font-size: 15px;
             font-weight: 700;
             color: var(--text-main);
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
+            line-height: 1.1;
         }
         
         .company-badge {
-            font-size: 10px;
-            padding: 2px 6px;
-            border-radius: 4px;
+            font-size: 9px;
+            padding: 1px 4px;
+            border-radius: 3px;
             font-weight: 700;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
         }
         .badge-kmb { background: var(--badge-kmb); color: #fff; }
         .badge-ctb { background: var(--badge-ctb); color: #fff; }
         .badge-gmb { background: var(--badge-gmb); color: #fff; }
 
         .route-pole-source {
-            font-size: 11px;
+            font-size: 10px;
             color: #38bdf8;
             font-weight: 600;
             background: rgba(56, 189, 248, 0.1);
-            padding: 1px 4px;
-            border-radius: 4px;
+            padding: 0 3px;
+            border-radius: 3px;
         }
 
         .route-dest {
-            font-size: 12px;
+            font-size: 11px;
             color: var(--text-muted);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            margin-top: 4px;
+            margin-top: 2px;
+            line-height: 1.2;
         }
         
         .eta-time {
             color: #4ade80;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13px;
             text-align: right;
             white-space: nowrap;
             display: flex;
             flex-direction: row;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
         
         .eta-item-row {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            line-height: 1.25;
+            line-height: 1.15;
         }
         
         .eta-exact {
-            font-size: 11px;
+            font-size: 10px;
             color: var(--text-muted);
             font-weight: normal;
         }
@@ -359,14 +365,14 @@
         .loading-text { 
             text-align: center; 
             color: var(--text-muted); 
-            padding: 40px; 
-            font-size: 14px;
+            padding: 30px; 
+            font-size: 13px;
         }
 
         .settings-container {
             max-width: 600px;
             margin: auto;
-            padding-bottom: 40px;
+            padding-bottom: 30px;
             -webkit-overflow-scrolling: touch;
         }
         
@@ -374,57 +380,57 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            padding: 14px 18px;
-            border-radius: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
         }
         
-        h3 { margin: 0; color: var(--accent-color); font-size: 16px; }
-        .settings-version { font-size: 12px; color: var(--text-muted); }
+        h3 { margin: 0; color: var(--accent-color); font-size: 15px; }
+        .settings-version { font-size: 11px; color: var(--text-muted); }
 
         .form-group { 
-            margin-bottom: 12px; 
+            margin-bottom: 10px; 
             display: flex; 
             align-items: center; 
-            gap: 8px; 
+            gap: 6px; 
             flex-wrap: wrap; 
         }
         
         .form-group label {
-            font-size: 13px;
+            font-size: 12px;
             color: var(--text-muted);
             font-weight: 500;
         }
         
         .form-group input[type="number"], .form-group select { 
             width: 100%; 
-            padding: 12px; 
+            padding: 10px; 
             background: var(--bg-color); 
             color: var(--text-main); 
             border: 1px solid var(--border-color); 
             border-radius: 8px; 
             -webkit-appearance: none; 
-            font-size: 15px;
+            font-size: 14px;
             font-family: inherit;
         }
         
         .form-group input[type="checkbox"] { 
-            width: 20px; 
-            height: 20px; 
+            width: 18px; 
+            height: 18px; 
             margin: 0; 
             cursor: pointer; 
             accent-color: var(--accent-color);
         }
         
         .stop-list-container { 
-            max-height: 180px; 
+            max-height: 150px; 
             overflow-y: auto; 
             background: var(--bg-color); 
             border: 1px solid var(--border-color); 
-            padding: 6px; 
-            margin-bottom: 16px; 
+            padding: 4px; 
+            margin-bottom: 12px; 
             border-radius: 8px; 
             -webkit-overflow-scrolling: touch; 
         }
@@ -433,9 +439,9 @@
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            padding: 10px 12px; 
+            padding: 8px 10px; 
             border-bottom: 1px solid var(--border-color); 
-            font-size: 13px; 
+            font-size: 12px; 
         }
         
         .stop-item:last-child { border-bottom: none; }
@@ -444,10 +450,10 @@
             background: rgba(239, 68, 68, 0.15); 
             color: #f87171; 
             border: 1px solid rgba(239, 68, 68, 0.3); 
-            padding: 6px 12px; 
+            padding: 4px 10px; 
             cursor: pointer; 
             border-radius: 6px; 
-            font-size: 12px; 
+            font-size: 11px; 
             font-weight: 600;
             -webkit-appearance: none; 
             transition: all 0.2s;
@@ -459,14 +465,14 @@
 
         #mapContainer { 
             display: none; 
-            margin-top: 12px; 
+            margin-top: 10px; 
             border: 1px solid var(--border-color); 
-            padding: 6px; 
+            padding: 4px; 
             background: var(--bg-color); 
             border-radius: 8px; 
         }
         
-        #map { height: 220px; width: 100%; background: #1a1a1a; z-index: 1; border-radius: 6px; }
+        #map { height: 180px; width: 100%; background: #1a1a1a; z-index: 1; border-radius: 6px; }
         .leaflet-control-zoom { display: none; }
         
         .btn-action {
@@ -474,11 +480,11 @@
             color: #000; 
             border: none; 
             width: 100%; 
-            padding: 14px; 
+            padding: 12px; 
             font-weight: 700; 
-            border-radius: 10px; 
+            border-radius: 8px; 
             cursor: pointer; 
-            font-size: 16px; 
+            font-size: 15px; 
             -webkit-appearance: none; 
             text-align: center;
             transition: background 0.2s;
@@ -491,10 +497,10 @@
             background: var(--border-color); 
             color: var(--text-main); 
             border: none; 
-            padding: 14px; 
-            border-radius: 10px; 
+            padding: 12px; 
+            border-radius: 8px; 
             cursor: pointer; 
-            font-size: 16px; 
+            font-size: 15px; 
             font-weight: 600;
             -webkit-appearance: none; 
             text-align: center; 
@@ -516,7 +522,7 @@
             <div class="header">
                 <div class="header-title-area">
                     <h2>🚏 綜合巴士與小巴資訊版</h2>
-                    <span class="version-tag" id="appVersionMain">v1.3.0</span>
+                    <span class="version-tag" id="appVersionMain">v1.4.0</span>
                 </div>
                 <div class="header-right">
                     <div class="info-panel">
@@ -548,18 +554,18 @@
         <div class="settings-container">
             <div class="settings-header">
                 <h3>⚙️ 系統設定</h3>
-                <span class="settings-version" id="appVersionSettings">v1.3.0</span>
+                <span class="settings-version" id="appVersionSettings">v1.4.0</span>
             </div>
             
-            <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:16px; border-radius:12px; margin-bottom:15px;">
+            <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:12px; border-radius:10px; margin-bottom:12px;">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                    <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
                         <input type="checkbox" id="settingUseLocation" onchange="toggleMapVisibility()">
                         <label for="settingUseLocation" style="margin:0; cursor:pointer; color:var(--text-main); font-weight:600;">啟用附近車站</label>
                     </div>
                     <div style="display: flex; align-items: center; gap: 6px;">
-                        <label for="settingGpsRadius" style="font-size:12px;">範圍:</label>
-                        <select id="settingGpsRadius" style="padding:8px; background:var(--bg-color); color:var(--text-main); border:1px solid var(--border-color); border-radius:6px; width:100px; font-size:13px;">
+                        <label for="settingGpsRadius" style="font-size:11px;">範圍:</label>
+                        <select id="settingGpsRadius" style="padding:6px; background:var(--bg-color); color:var(--text-main); border:1px solid var(--border-color); border-radius:6px; width:90px; font-size:12px;">
                             <option value="200">200 米</option>
                             <option value="400">400 米</option>
                             <option value="600">600 米</option>
@@ -570,33 +576,33 @@
                 </div>
                 
                 <div id="mapContainer">
-                    <div style="display:flex; justify-content:space-between; margin-bottom:8px; align-items:center;">
-                        <span style="font-size:11px; color:var(--text-muted);">點擊地圖手動定位 (⚠️暫不支援小巴)</span>
-                        <button type="button" onclick="triggerGPSLocation()" style="background:var(--border-color); color:var(--text-main); border:1px solid rgba(255,255,255,0.1); padding:6px 12px; font-size:12px; cursor:pointer; border-radius:6px; font-weight:600;">📍 重新定位</button>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px; align-items:center;">
+                        <span style="font-size:10px; color:var(--text-muted);">點擊地圖手動定位 (⚠️暫不支援小巴)</span>
+                        <button type="button" onclick="triggerGPSLocation()" style="background:var(--border-color); color:var(--text-main); border:1px solid rgba(255,255,255,0.1); padding:4px 10px; font-size:11px; cursor:pointer; border-radius:6px; font-weight:600;">📍 重新定位</button>
                     </div>
                     <div id="map"></div>
                 </div>
-                <div id="gpsStatusText" style="font-size:12px; color:var(--text-muted); margin-top:10px;">狀態: 尚未啟用</div>
+                <div id="gpsStatusText" style="font-size:11px; color:var(--text-muted); margin-top:8px;">狀態: 尚未啟用</div>
             </div>
 
-            <div style="display: flex; gap: 12px; margin-bottom:15px;">
+            <div style="display: flex; gap: 10px; margin-bottom:12px;">
                 <div class="form-group" style="flex:1; flex-direction: column; align-items: flex-start; margin-bottom:0;"><label>更新頻率 (秒):</label><input type="number" id="settingInterval" min="10" max="300"></div>
                 <div class="form-group" style="flex:1; flex-direction: column; align-items: flex-start; margin-bottom:0;"><label>時間格式:</label><select id="settingTimeFormat"><option value="24">24小時制</option><option value="12">12小時制</option></select></div>
             </div>
 
-            <div style="font-size:13px; margin-bottom:6px; color:var(--text-muted); font-weight:500;">自訂監控車站:</div>
+            <div style="font-size:12px; margin-bottom:4px; color:var(--text-muted); font-weight:500;">自訂監控車站:</div>
             <div class="stop-list-container" id="settingsStopList"></div>
             
-            <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:16px; margin-bottom:20px; border-radius:12px;">
-                <div style="display: flex; gap: 8px; margin-bottom: 8px;">
-                    <input type="text" id="stopKeyword" placeholder="搜尋車站名 或 小巴路線 (如: 89M)" style="flex:1; padding:12px; background:var(--bg-color); color:var(--text-main); border:1px solid var(--border-color); border-radius:8px; font-size:14px;">
-                    <button type="button" onclick="searchPhysicalStops()" style="background:var(--border-color); color:var(--text-main); border:1px solid rgba(255,255,255,0.1); padding:8px 16px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:600;">搜尋</button>
+            <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:12px; margin-bottom:16px; border-radius:10px;">
+                <div style="display: flex; gap: 6px; margin-bottom: 6px;">
+                    <input type="text" id="stopKeyword" placeholder="搜尋車站名 或 小巴路線 (如: 89M)" style="flex:1; padding:10px; background:var(--bg-color); color:var(--text-main); border:1px solid var(--border-color); border-radius:8px; font-size:13px;">
+                    <button type="button" onclick="searchPhysicalStops()" style="background:var(--border-color); color:var(--text-main); border:1px solid rgba(255,255,255,0.1); padding:6px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600;">搜尋</button>
                 </div>
-                <select id="physicalStopSelect" style="display:none; margin-bottom:10px; width:100%; padding:12px; background:var(--bg-color); color:var(--text-main); border:1px solid var(--border-color); border-radius:8px; font-size:14px;"></select>
-                <button type="button" id="btnConfirmAddRoute" style="display:none; background:var(--accent-color); color:#000; border:none; width:100%; padding:12px; font-weight:700; border-radius:8px; cursor:pointer; font-size:14px;" onclick="handleAddOrNext()">加入車站</button>
+                <select id="physicalStopSelect" style="display:none; margin-bottom:8px; width:100%; padding:10px; background:var(--bg-color); color:var(--text-main); border:1px solid var(--border-color); border-radius:8px; font-size:13px;"></select>
+                <button type="button" id="btnConfirmAddRoute" style="display:none; background:var(--accent-color); color:#000; border:none; width:100%; padding:10px; font-weight:700; border-radius:8px; cursor:pointer; font-size:13px;" onclick="handleAddOrNext()">加入車站</button>
             </div>
 
-            <div style="display: flex; gap: 10px;">
+            <div style="display: flex; gap: 8px;">
                 <button type="button" onclick="switchView('main')" class="btn-secondary">取消</button>
                 <button type="button" onclick="saveSettings()" class="btn-action" style="flex:2;">儲存設定並返回</button>
             </div>
@@ -604,7 +610,7 @@
     </div>
 
     <script>
-        var APP_VERSION = "v1.3.0"; // 統一版本號定義
+        var APP_VERSION = "v1.4.0"; // 統一版本號定義
 
         var targetGroups = []; 
         var gpsGroups = []; 
@@ -656,10 +662,10 @@
                 var currentY = e.touches[0].clientY;
                 var diff = currentY - touchStartY;
                 if (diff > 0 && window.scrollY === 0) {
-                    var pullDist = Math.min(diff * 0.4, 60);
+                    var pullDist = Math.min(diff * 0.4, 50);
                     indicator.style.height = pullDist + 'px';
-                    if (pullDist > 40) {
-                        indicator.innerText = '释放即可重新整理 🔄';
+                    if (pullDist > 30) {
+                        indicator.innerText = '釋放即可重新整理 🔄';
                     } else {
                         indicator.innerText = '⬇️ 下拉即可重新整理';
                     }
@@ -670,9 +676,9 @@
                 if (!isPulling) return;
                 isPulling = false;
                 var currentHeight = parseInt(indicator.style.height || '0', 10);
-                if (currentHeight > 40) {
+                if (currentHeight > 30) {
                     indicator.innerText = '正在重新整理... ⏳';
-                    indicator.style.height = '40px';
+                    indicator.style.height = '35px';
                     fetchAllETAs();
                     fetchWeather();
                     setTimeout(function() {
@@ -1409,7 +1415,7 @@
 
         function renderSettingsStopList() {
             var listDiv = document.getElementById('settingsStopList');
-            if (targetGroups.length === 0) { listDiv.innerHTML = '<div style="color:var(--text-muted); text-align:center; padding: 10px;">尚未新增任何自訂監控車站</div>'; return; }
+            if (targetGroups.length === 0) { listDiv.innerHTML = '<div style="color:var(--text-muted); text-align:center; padding: 8px;">尚未新增任何自訂監控車站</div>'; return; }
             var html = '';
             for (var i = 0; i < targetGroups.length; i++) {
                 var item = targetGroups[i];
