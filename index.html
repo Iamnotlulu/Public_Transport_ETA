@@ -9,19 +9,50 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #131c2e;
+            --border-color: #1e293b;
+            --accent-color: #f59e0b;
+            --accent-hover: #d97706;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --badge-kmb: #ef4444;
+            --badge-ctb: #3b82f6;
+            --badge-gmb: #10b981;
+        }
+
         body {
-            background-color: #000;
-            color: #ffb700;
-            font-family: monospace;
-            padding: 8px;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 12px;
             margin: 0;
             font-size: 15px;
             -webkit-text-size-adjust: 100%;
+            user-select: none;
+            -webkit-user-select: none;
         }
+        
         .container {
             width: 100%;
             max-width: 1200px;
             margin: auto;
+        }
+
+        /* 下拉重新整理提示動態區塊 */
+        #pullRefreshIndicator {
+            text-align: center;
+            height: 0;
+            overflow: hidden;
+            color: var(--accent-color);
+            font-size: 13px;
+            font-weight: 600;
+            transition: height 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
 
         .view-section {
@@ -35,199 +66,302 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #ffb700;
-            padding-bottom: 6px;
-            margin-bottom: 6px;
-            position: relative;
-            z-index: 10;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
+        
         .header-title-area {
             display: flex;
-            align-items: baseline;
-            gap: 6px;
+            flex-direction: column;
+            gap: 2px;
         }
-        h2 { margin: 0; font-size: 17px; }
-        .version-tag { font-size: 11px; color: #888; }
+        
+        h2 { 
+            margin: 0; 
+            font-size: 18px; 
+            font-weight: 700;
+            color: var(--accent-color);
+            letter-spacing: 0.5px;
+        }
+        
+        .version-tag { 
+            font-size: 11px; 
+            color: var(--text-muted); 
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1px 6px;
+            border-radius: 4px;
+            width: fit-content;
+        }
 
-        .header-right { display: flex; align-items: center; gap: 6px; }
-        .info-panel { text-align: right; font-size: 12px; color: #ffb700; }
-        .weather-info { color: #00ffff; font-size: 11px; font-weight: bold; }
-        .holiday-info { color: #ff8000; font-size: 11px; font-weight: bold; }
+        .header-right { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+        }
+        
+        .info-panel { 
+            text-align: right; 
+            font-size: 11px; 
+            color: var(--text-muted); 
+            line-height: 1.4;
+        }
+        
+        .weather-info { color: #22d3ee; font-weight: 600; }
+        .holiday-info { color: #fb923c; font-weight: 600; }
         
         .settings-btn {
-            background: #222;
-            color: #ffb700;
-            border: 1px solid #ffb700;
-            padding: 4px 8px;
-            font-size: 12px;
+            background: var(--border-color);
+            color: var(--accent-color);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 8px 12px;
+            font-size: 13px;
             cursor: pointer;
-            border-radius: 4px;
-            font-weight: bold;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease;
             -webkit-appearance: none;
-            appearance: none;
             touch-action: manipulation;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
-        .settings-btn:active {
-            background: #ffb700;
+        .settings-btn:active, .settings-btn:hover {
+            background: var(--accent-color);
             color: #000;
         }
         
         .search-bar-container {
             display: flex;
-            gap: 6px;
-            margin-bottom: 6px;
+            gap: 8px;
+            margin-bottom: 12px;
         }
+        
         .search-bar-container input {
             flex: 1;
-            padding: 10px;
-            background: #111;
-            color: #fff;
-            border: 1px solid #333;
-            border-radius: 4px;
+            padding: 12px 16px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
             font-size: 14px;
-            font-family: monospace;
+            font-family: inherit;
             -webkit-appearance: none;
+            transition: border-color 0.2s;
+            user-select: text;
+            -webkit-user-select: text;
         }
+        
         .search-bar-container input:focus {
-            border-color: #ffb700;
+            border-color: var(--accent-color);
             outline: none;
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15);
         }
+        
         .btn-clear-search {
-            background: #222;
-            color: #ffb700;
-            border: 1px solid #ffb700;
-            padding: 0 12px;
+            background: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 0 16px;
             cursor: pointer;
-            border-radius: 4px;
+            border-radius: 10px;
             font-size: 13px;
             -webkit-appearance: none;
+            transition: all 0.2s;
+        }
+        .btn-clear-search:hover {
+            color: var(--text-main);
+            background: var(--border-color);
         }
 
-        .tabs { display: flex; margin-bottom: 6px; }
+        .tabs { 
+            display: flex; 
+            gap: 8px;
+            margin-bottom: 12px; 
+        }
+        
         .tab-btn {
             flex: 1;
-            background: #111;
-            color: #666;
-            border: 1px solid #333;
-            padding: 10px;
+            background: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 12px;
             font-size: 15px;
             cursor: pointer;
-            font-weight: bold;
+            font-weight: 600;
+            border-radius: 10px;
             -webkit-appearance: none;
+            transition: all 0.2s;
+            text-align: center;
         }
+        
         .tab-btn.active {
-            background: #ffb700;
+            background: var(--accent-color);
             color: #000;
-            border-color: #ffb700;
+            border-color: var(--accent-color);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
         }
 
         .board-content {
             padding-bottom: 40px;
             -webkit-overflow-scrolling: touch;
         }
+        
         .station-section {
-            margin-bottom: 12px;
+            margin-bottom: 16px;
+            background: rgba(19, 28, 46, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
         }
+        
         .station-title {
-            background: #ffb700;
-            color: #000;
-            font-weight: bold;
+            background: transparent;
+            color: var(--accent-color);
+            font-weight: 700;
             font-size: 15px;
-            padding: 6px 8px;
-            margin-bottom: 4px;
-            border-radius: 2px;
+            padding: 4px 4px 8px 4px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .board-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 8px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
         }
 
-        .route-card {
-            background: #111;
-            border: 1px solid #333;
-            padding: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-radius: 4px;
-            width: 48%;
-            box-sizing: border-box;
+        @media (min-width: 1024px) {
+            .board-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
         }
 
         @media (max-width: 768px) {
-            .route-card {
-                width: 100%;
+            .board-grid {
+                grid-template-columns: 1fr;
             }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .info-panel {
+                text-align: left;
+            }
+        }
+
+        .route-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 10px;
+            box-sizing: border-box;
+            transition: transform 0.15s ease, border-color 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        
+        .route-card:hover {
+            border-color: rgba(245, 158, 11, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
 
         .route-info {
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            margin-right: 6px;
+            margin-right: 8px;
+            flex: 1;
         }
+        
         .route-header-line {
             display: flex;
             align-items: center;
             gap: 6px;
             flex-wrap: wrap;
         }
+        
         .route-num {
-            font-size: 16px;
-            font-weight: bold;
-            color: #fff;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 0.3px;
         }
+        
         .company-badge {
             font-size: 10px;
-            padding: 2px 4px;
-            border-radius: 2px;
-            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
         }
-        .badge-kmb { background: #e60012; color: #fff; }
-        .badge-ctb { background: #1d3c65; color: #ffcd00; }
-        .badge-gmb { background: #00a86b; color: #fff; }
+        .badge-kmb { background: var(--badge-kmb); color: #fff; }
+        .badge-ctb { background: var(--badge-ctb); color: #fff; }
+        .badge-gmb { background: var(--badge-gmb); color: #fff; }
 
         .route-pole-source {
             font-size: 11px;
-            color: #00ffff;
-            font-weight: bold;
+            color: #38bdf8;
+            font-weight: 600;
+            background: rgba(56, 189, 248, 0.1);
+            padding: 1px 4px;
+            border-radius: 4px;
         }
 
         .route-dest {
-            font-size: 11px;
-            color: #aaa;
+            font-size: 12px;
+            color: var(--text-muted);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            max-width: 180px;
-            margin-top: 2px;
+            margin-top: 4px;
         }
+        
         .eta-time {
-            color: #0f0;
-            font-weight: bold;
+            color: #4ade80;
+            font-weight: 700;
             font-size: 14px;
             text-align: right;
             white-space: nowrap;
             display: flex;
             flex-direction: row;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
+        
         .eta-item-row {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            line-height: 1.2;
+            line-height: 1.25;
         }
+        
         .eta-exact {
             font-size: 11px;
-            color: #ffb700;
+            color: var(--text-muted);
             font-weight: normal;
         }
         
-        .loading-text { text-align: center; color: #666; padding: 20px; }
+        .loading-text { 
+            text-align: center; 
+            color: var(--text-muted); 
+            padding: 40px; 
+            font-size: 14px;
+        }
 
         .settings-container {
             max-width: 600px;
@@ -235,33 +369,140 @@
             padding-bottom: 40px;
             -webkit-overflow-scrolling: touch;
         }
+        
         .settings-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 14px 18px;
+            border-radius: 12px;
         }
-        h3 { margin: 0; color: #ffb700; }
-        .settings-version { font-size: 12px; color: #888; }
-
-        .form-group { margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .form-group input[type="number"], .form-group select { width: 100%; padding: 10px; background: #000; color: #fff; border: 1px solid #444; border-radius: 4px; -webkit-appearance: none; font-size: 15px; }
-        .form-group input[type="checkbox"] { width: 22px; height: 22px; margin: 0; cursor: pointer; }
         
-        .stop-list-container { max-height: 150px; overflow-y: auto; background: #000; border: 1px solid #333; padding: 6px; margin-bottom: 12px; border-radius: 4px; -webkit-overflow-scrolling: touch; }
-        .stop-item { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #222; font-size: 13px; }
-        .stop-item:last-child { border-bottom: none; }
-        .btn-delete { background: #900; color: #fff; border: none; padding: 6px 10px; cursor: pointer; border-radius: 4px; font-size: 12px; -webkit-appearance: none; }
+        h3 { margin: 0; color: var(--accent-color); font-size: 16px; }
+        .settings-version { font-size: 12px; color: var(--text-muted); }
 
-        #mapContainer { display: none; margin-top: 8px; border: 1px solid #444; padding: 4px; background: #000; border-radius: 4px; }
-        #map { height: 200px; width: 100%; background: #222; z-index: 1; border-radius: 2px; }
+        .form-group { 
+            margin-bottom: 12px; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            flex-wrap: wrap; 
+        }
+        
+        .form-group label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .form-group input[type="number"], .form-group select { 
+            width: 100%; 
+            padding: 12px; 
+            background: var(--bg-color); 
+            color: var(--text-main); 
+            border: 1px solid var(--border-color); 
+            border-radius: 8px; 
+            -webkit-appearance: none; 
+            font-size: 15px;
+            font-family: inherit;
+        }
+        
+        .form-group input[type="checkbox"] { 
+            width: 20px; 
+            height: 20px; 
+            margin: 0; 
+            cursor: pointer; 
+            accent-color: var(--accent-color);
+        }
+        
+        .stop-list-container { 
+            max-height: 180px; 
+            overflow-y: auto; 
+            background: var(--bg-color); 
+            border: 1px solid var(--border-color); 
+            padding: 6px; 
+            margin-bottom: 16px; 
+            border-radius: 8px; 
+            -webkit-overflow-scrolling: touch; 
+        }
+        
+        .stop-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 10px 12px; 
+            border-bottom: 1px solid var(--border-color); 
+            font-size: 13px; 
+        }
+        
+        .stop-item:last-child { border-bottom: none; }
+        
+        .btn-delete { 
+            background: rgba(239, 68, 68, 0.15); 
+            color: #f87171; 
+            border: 1px solid rgba(239, 68, 68, 0.3); 
+            padding: 6px 12px; 
+            cursor: pointer; 
+            border-radius: 6px; 
+            font-size: 12px; 
+            font-weight: 600;
+            -webkit-appearance: none; 
+            transition: all 0.2s;
+        }
+        .btn-delete:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        #mapContainer { 
+            display: none; 
+            margin-top: 12px; 
+            border: 1px solid var(--border-color); 
+            padding: 6px; 
+            background: var(--bg-color); 
+            border-radius: 8px; 
+        }
+        
+        #map { height: 220px; width: 100%; background: #1a1a1a; z-index: 1; border-radius: 6px; }
         .leaflet-control-zoom { display: none; }
         
         .btn-action {
-            background: #ffb700; color: #000; border: none; width: 100%; padding: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; font-size: 16px; -webkit-appearance: none; text-align: center;
+            background: var(--accent-color); 
+            color: #000; 
+            border: none; 
+            width: 100%; 
+            padding: 14px; 
+            font-weight: 700; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            -webkit-appearance: none; 
+            text-align: center;
+            transition: background 0.2s;
         }
+        .btn-action:hover {
+            background: var(--accent-hover);
+        }
+        
         .btn-secondary {
-            background: #444; color: #fff; border: none; padding: 12px; border-radius: 4px; cursor: pointer; font-size: 16px; -webkit-appearance: none; text-align: center; flex: 1;
+            background: var(--border-color); 
+            color: var(--text-main); 
+            border: none; 
+            padding: 14px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: 600;
+            -webkit-appearance: none; 
+            text-align: center; 
+            flex: 1;
+            transition: background 0.2s;
+        }
+        .btn-secondary:hover {
+            background: #334155;
         }
     </style>
 </head>
@@ -269,16 +510,19 @@
 
     <div id="mainView" class="view-section active">
         <div class="container">
+            <!-- 觸控下拉重新整理提示 -->
+            <div id="pullRefreshIndicator">⬇️ 下拉即可重新整理</div>
+
             <div class="header">
                 <div class="header-title-area">
                     <h2>🚏 綜合巴士與小巴資訊版</h2>
-                    <span class="version-tag" id="appVersionMain">v1.1.4</span>
+                    <span class="version-tag" id="appVersionMain">v1.3.0</span>
                 </div>
                 <div class="header-right">
                     <div class="info-panel">
                         <div id="updateTime">--/--/---- (--) --:--:--</div>
                         <div class="holiday-info" id="holidayText">公眾假期載入中...</div>
-                        <div class="weather-info" id="weatherText">天氣載入中...</div>
+                        <div class="weather-info" id="weatherText">氣溫載入中...</div>
                     </div>
                     <button type="button" class="settings-btn" onclick="switchView('settings')">⚙️ 設定</button>
                 </div>
@@ -304,18 +548,18 @@
         <div class="settings-container">
             <div class="settings-header">
                 <h3>⚙️ 系統設定</h3>
-                <span class="settings-version" id="appVersionSettings">v1.1.4</span>
+                <span class="settings-version" id="appVersionSettings">v1.3.0</span>
             </div>
             
-            <div style="background:#222; padding:12px; border-radius:6px; margin-bottom:15px;">
+            <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:16px; border-radius:12px; margin-bottom:15px;">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                    <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
                         <input type="checkbox" id="settingUseLocation" onchange="toggleMapVisibility()">
-                        <label for="settingUseLocation" style="margin:0; cursor:pointer;">啟用附近車站</label>
+                        <label for="settingUseLocation" style="margin:0; cursor:pointer; color:var(--text-main); font-weight:600;">啟用附近車站</label>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 5px;">
-                        <label for="settingGpsRadius" style="font-size:12px; color:#aaa;">範圍:</label>
-                        <select id="settingGpsRadius" style="padding:6px; background:#000; color:#fff; border:1px solid #444; width:90px; font-size:13px;">
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                        <label for="settingGpsRadius" style="font-size:12px;">範圍:</label>
+                        <select id="settingGpsRadius" style="padding:8px; background:var(--bg-color); color:var(--text-main); border:1px solid var(--border-color); border-radius:6px; width:100px; font-size:13px;">
                             <option value="200">200 米</option>
                             <option value="400">400 米</option>
                             <option value="600">600 米</option>
@@ -327,29 +571,29 @@
                 
                 <div id="mapContainer">
                     <div style="display:flex; justify-content:space-between; margin-bottom:8px; align-items:center;">
-                        <span style="font-size:11px; color:#aaa;">點擊地圖手動定位 (⚠️暫不支援小巴)</span>
-                        <button type="button" onclick="triggerGPSLocation()" style="background:#444; color:#fff; border:1px solid #666; padding:6px 10px; font-size:12px; cursor:pointer; border-radius:4px;">📍 重新定位</button>
+                        <span style="font-size:11px; color:var(--text-muted);">點擊地圖手動定位 (⚠️暫不支援小巴)</span>
+                        <button type="button" onclick="triggerGPSLocation()" style="background:var(--border-color); color:var(--text-main); border:1px solid rgba(255,255,255,0.1); padding:6px 12px; font-size:12px; cursor:pointer; border-radius:6px; font-weight:600;">📍 重新定位</button>
                     </div>
                     <div id="map"></div>
                 </div>
-                <div id="gpsStatusText" style="font-size:12px; color:#aaa; margin-top:8px;">狀態: 尚未啟用</div>
+                <div id="gpsStatusText" style="font-size:12px; color:var(--text-muted); margin-top:10px;">狀態: 尚未啟用</div>
             </div>
 
-            <div style="display: flex; gap: 10px; margin-bottom:15px;">
-                <div class="form-group" style="flex:1; flex-direction: column; align-items: flex-start; margin-bottom:0;"><label>更新(秒):</label><input type="number" id="settingInterval" min="10" max="300"></div>
-                <div class="form-group" style="flex:1; flex-direction: column; align-items: flex-start; margin-bottom:0;"><label>格式:</label><select id="settingTimeFormat"><option value="24">24時</option><option value="12">12時</option></select></div>
+            <div style="display: flex; gap: 12px; margin-bottom:15px;">
+                <div class="form-group" style="flex:1; flex-direction: column; align-items: flex-start; margin-bottom:0;"><label>更新頻率 (秒):</label><input type="number" id="settingInterval" min="10" max="300"></div>
+                <div class="form-group" style="flex:1; flex-direction: column; align-items: flex-start; margin-bottom:0;"><label>時間格式:</label><select id="settingTimeFormat"><option value="24">24小時制</option><option value="12">12小時制</option></select></div>
             </div>
 
-            <div style="font-size:13px; margin-bottom:6px;">自訂監控車站:</div>
+            <div style="font-size:13px; margin-bottom:6px; color:var(--text-muted); font-weight:500;">自訂監控車站:</div>
             <div class="stop-list-container" id="settingsStopList"></div>
             
-            <div style="background:#222; padding:12px; margin-bottom:20px; border-radius:6px;">
-                <div style="display: flex; gap: 6px; margin-bottom: 8px;">
-                    <input type="text" id="stopKeyword" placeholder="搜尋車站名 或 小巴路線 (如: 89M)" style="flex:1; padding:10px; background:#000; color:#fff; border:1px solid #444; border-radius:4px; font-size:14px;">
-                    <button type="button" onclick="searchPhysicalStops()" style="background:#444; color:#fff; border:1px solid #666; padding:8px 14px; border-radius:4px; cursor:pointer; font-size:14px;">搜尋</button>
+            <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:16px; margin-bottom:20px; border-radius:12px;">
+                <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                    <input type="text" id="stopKeyword" placeholder="搜尋車站名 或 小巴路線 (如: 89M)" style="flex:1; padding:12px; background:var(--bg-color); color:var(--text-main); border:1px solid var(--border-color); border-radius:8px; font-size:14px;">
+                    <button type="button" onclick="searchPhysicalStops()" style="background:var(--border-color); color:var(--text-main); border:1px solid rgba(255,255,255,0.1); padding:8px 16px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:600;">搜尋</button>
                 </div>
-                <select id="physicalStopSelect" style="display:none; margin-bottom:8px; width:100%; padding:10px; background:#000; color:#fff; border-radius:4px; font-size:14px;"></select>
-                <button type="button" id="btnConfirmAddRoute" style="display:none; background:#ffb700; color:#000; border:none; width:100%; padding:10px; font-weight:bold; border-radius:4px; cursor:pointer; font-size:14px;" onclick="handleAddOrNext()">加入車站</button>
+                <select id="physicalStopSelect" style="display:none; margin-bottom:10px; width:100%; padding:12px; background:var(--bg-color); color:var(--text-main); border:1px solid var(--border-color); border-radius:8px; font-size:14px;"></select>
+                <button type="button" id="btnConfirmAddRoute" style="display:none; background:var(--accent-color); color:#000; border:none; width:100%; padding:12px; font-weight:700; border-radius:8px; cursor:pointer; font-size:14px;" onclick="handleAddOrNext()">加入車站</button>
             </div>
 
             <div style="display: flex; gap: 10px;">
@@ -360,7 +604,7 @@
     </div>
 
     <script>
-        var APP_VERSION = "v1.1.4"; // 統一版本號定義
+        var APP_VERSION = "v1.3.0"; // 統一版本號定義
 
         var targetGroups = []; 
         var gpsGroups = []; 
@@ -384,11 +628,60 @@
         var boardFilterQuery = ''; 
         var globalRouteCache = { kmb: [], ctb: [] };
 
+        // 觸控下拉重新整理相關變數
+        var touchStartY = 0;
+        var isPulling = false;
+
         function applyVersionDisplay() {
             var elMain = document.getElementById('appVersionMain');
             var elSet = document.getElementById('appVersionSettings');
             if (elMain) elMain.innerText = APP_VERSION;
             if (elSet) elSet.innerText = APP_VERSION;
+        }
+
+        function initTouchEvents() {
+            var indicator = document.getElementById('pullRefreshIndicator');
+            
+            window.addEventListener('touchstart', function(e) {
+                if (window.scrollY === 0) {
+                    touchStartY = e.touches[0].clientY;
+                    isPulling = true;
+                } else {
+                    isPulling = false;
+                }
+            }, { passive: true });
+
+            window.addEventListener('touchmove', function(e) {
+                if (!isPulling) return;
+                var currentY = e.touches[0].clientY;
+                var diff = currentY - touchStartY;
+                if (diff > 0 && window.scrollY === 0) {
+                    var pullDist = Math.min(diff * 0.4, 60);
+                    indicator.style.height = pullDist + 'px';
+                    if (pullDist > 40) {
+                        indicator.innerText = '释放即可重新整理 🔄';
+                    } else {
+                        indicator.innerText = '⬇️ 下拉即可重新整理';
+                    }
+                }
+            }, { passive: true });
+
+            window.addEventListener('touchend', function(e) {
+                if (!isPulling) return;
+                isPulling = false;
+                var currentHeight = parseInt(indicator.style.height || '0', 10);
+                if (currentHeight > 40) {
+                    indicator.innerText = '正在重新整理... ⏳';
+                    indicator.style.height = '40px';
+                    fetchAllETAs();
+                    fetchWeather();
+                    setTimeout(function() {
+                        indicator.style.height = '0px';
+                    }, 800);
+                } else {
+                    indicator.style.height = '0px';
+                }
+            }, { passive: true });
         }
 
         function httpGet(url, callback) {
@@ -705,6 +998,7 @@
         function initBoard() {
             applyVersionDisplay();
             loadSettings(); 
+            initTouchEvents();
             document.getElementById('boardContent').innerHTML = '<div class="loading-text">載入資料庫中...</div>';
             loadAllStops(function() {
                 fetchPublicHolidays();
@@ -934,7 +1228,7 @@
                                 });
 
                                 if (routeList.length > 0) {
-                                    var sectionHtml = '<div class="station-section"><div class="station-title">' + groupName + '</div><div class="board-grid">';
+                                    var sectionHtml = '<div class="station-section"><div class="station-title">📍 ' + groupName + '</div><div class="board-grid">';
                                     for (var rl = 0; rl < routeList.length; rl++) {
                                         var r = routeList[rl];
                                         r.etas.sort(function(a, b) { return a - b; });
@@ -961,13 +1255,13 @@
 
                                             etaTexts.push('<span class="eta-item-row"><span>' + timeDisplay + '</span><span class="eta-exact">' + exactTimeStr + '</span></span>');
                                         }
-                                        var displayEta = etaTexts.length > 0 ? etaTexts.join(' <span style="color:#666; font-weight:normal;">|</span> ') : '<span style="color:#444;">--</span>';
+                                        var displayEta = etaTexts.length > 0 ? etaTexts.join(' <span style="color:#475569; font-weight:normal;">|</span> ') : '<span style="color:#475569;">--</span>';
                                         
                                         var badgeClass = r.co === 'KMB' ? 'badge-kmb' : (r.co === 'CTB' ? 'badge-ctb' : 'badge-gmb');
                                         var polesArr = Object.keys(r.polesSet);
                                         var poleSourceText = polesArr.length > 0 ? ('[' + polesArr.join(', ') + ']') : '';
                                         
-                                        sectionHtml += '<div class="route-card">' +
+                                        sectionHtml += '<div class="route-card" onclick="fetchAllETAs()" title="點擊卡片手動重新整理">' +
                                             '<div class="route-info">' +
                                                 '<div class="route-header-line">' +
                                                     '<span class="route-num">' + r.route + '</span>' +
@@ -976,7 +1270,7 @@
                                                 '</div>' +
                                                 '<span class="route-dest">往 ' + r.dest + '</span>' +
                                             '</div>' +
-                                            '<div class="eta-time" style="flex-direction: row; gap: 10px;">' + displayEta + '</div>' +
+                                            '<div class="eta-time">' + displayEta + '</div>' +
                                         '</div>';
                                     }
                                     sectionHtml += '</div></div>';
@@ -1115,12 +1409,12 @@
 
         function renderSettingsStopList() {
             var listDiv = document.getElementById('settingsStopList');
-            if (targetGroups.length === 0) { listDiv.innerHTML = '<div style="color:#666; text-align:center;">無</div>'; return; }
+            if (targetGroups.length === 0) { listDiv.innerHTML = '<div style="color:var(--text-muted); text-align:center; padding: 10px;">尚未新增任何自訂監控車站</div>'; return; }
             var html = '';
             for (var i = 0; i < targetGroups.length; i++) {
                 var item = targetGroups[i];
                 var totalStops = (item.kmbStops ? item.kmbStops.length : 0) + (item.ctbStops ? item.ctbStops.length : 0) + (item.gmbStops ? item.gmbStops.length : 0);
-                html += '<div class="stop-item"><span><b>' + item.groupName + '</b> (' + totalStops + '站)</span><button type="button" class="btn-delete" onclick="removeGroup(' + i + ')">刪</button></div>';
+                html += '<div class="stop-item"><span><b>' + item.groupName + '</b> <span style="color:var(--text-muted);">(' + totalStops + '站)</span></span><button type="button" class="btn-delete" onclick="removeGroup(' + i + ')">刪除</button></div>';
             }
             listDiv.innerHTML = html;
         }
@@ -1168,7 +1462,7 @@
             if (uniqueKmb.length > 0 || uniqueCtb.length > 0) {
                 var option = document.createElement('option');
                 option.value = JSON.stringify({ type: 'station', name: groupDisplayName, kmbStops: uniqueKmb, ctbStops: uniqueCtb, gmbStops: [] });
-                option.textContent = '📍 車站: ' + groupDisplayName + ' (九巴' + uniqueKmb.length + ' / 城巴' + uniqueCtb.length + ')';
+                option.textContent = '📍 車站: ' + groupDisplayName + ' (九巴 ' + uniqueKmb.length + ' / 城巴 ' + uniqueCtb.length + ')';
                 select.appendChild(option);
             }
 
