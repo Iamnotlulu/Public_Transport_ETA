@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>綜合巴士與小巴資訊版 (站柱編號調整版)</title>
+    <title>綜合巴士與小巴資訊版 (設定按鈕優化版)</title>
     
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -42,17 +42,18 @@
             z-index: 10;
         }
         h2 { margin: 0; font-size: 17px; }
-        .header-right { display: flex; align-items: center; gap: 8px; }
+        .header-right { display: flex; align-items: center; gap: 6px; }
         .info-panel { text-align: right; font-size: 12px; color: #ffb700; }
         .weather-info { color: #00ffff; font-size: 11px; font-weight: bold; }
         .holiday-info { color: #ff8000; font-size: 11px; font-weight: bold; }
         
+        /* 縮小設定按鈕的尺寸、邊距與字型 */
         .settings-btn {
             background: #222;
             color: #ffb700;
             border: 1px solid #ffb700;
-            padding: 8px 12px;
-            font-size: 14px;
+            padding: 4px 8px;
+            font-size: 12px;
             cursor: pointer;
             border-radius: 4px;
             font-weight: bold;
@@ -934,7 +935,6 @@
                                         
                                         var badgeClass = r.co === 'KMB' ? 'badge-kmb' : (r.co === 'CTB' ? 'badge-ctb' : 'badge-gmb');
                                         var polesArr = Object.keys(r.polesSet);
-                                        // 站柱編號改放到路線號碼和公司徽號後面
                                         var poleSourceText = polesArr.length > 0 ? ('[' + polesArr.join(', ') + ']') : '';
                                         
                                         sectionHtml += '<div class="route-card">' +
