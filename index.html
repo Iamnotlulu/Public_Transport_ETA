@@ -519,7 +519,7 @@
             <div class="header">
                 <div class="header-title-area">
                     <h2>🚏 綜合巴士、小巴與回收點資訊版</h2>
-                    <span class="version-tag" id="appVersionMain">v1.8.16</span>
+                    <span class="version-tag" id="appVersionMain">v1.8.22</span>
                 </div>
                 <div class="header-right">
                     <div class="info-panel">
@@ -537,9 +537,9 @@
             </div>
 
             <div class="tabs">
-                <button type="button" id="tab-O" class="tab-btn" onclick="switchTab('O')">➡️ 去程</button>
+                <button type="button" id="tab-O" class="tab-btn active" onclick="switchTab('O')">➡️ 去程</button>
                 <button type="button" id="tab-I" class="tab-btn" onclick="switchTab('I')">⬅️ 回程</button>
-                <button type="button" id="tab-R" class="tab-btn active" onclick="switchTab('R')">♻️ 回收點</button>
+                <button type="button" id="tab-R" class="tab-btn" onclick="switchTab('R')">♻️ 回收點</button>
             </div>
             
             <div class="board-content" id="boardContent">
@@ -552,7 +552,7 @@
         <div class="settings-container">
             <div class="settings-header">
                 <h3>⚙️ 系統設定</h3>
-                <span class="settings-version" id="appVersionSettings">v1.8.16</span>
+                <span class="settings-version" id="appVersionSettings">v1.8.22</span>
             </div>
             
             <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:12px; border-radius:10px; margin-bottom:12px;">
@@ -608,7 +608,7 @@
     </div>
 
     <script>
-        var APP_VERSION = "v1.8.16";
+        var APP_VERSION = "v1.8.22";
 
         var targetGroups = []; 
         var gpsGroups = []; 
@@ -624,15 +624,16 @@
         var mapMarker = null;
         var intervalTimer = null; 
         var clockTimer = null;
+        var recycleIntervalTimer = null;
         var allStopsData = []; 
         var gmbRouteDict = {}; 
         var publicHolidays = [];
         
-        var currentTab = 'R'; // 預設打開回收點頁面
+        var currentTab = 'O'; // 預設打開去程分頁
         var boardFilterQuery = ''; 
         var globalRouteCache = { kmb: [], ctb: [] };
+        var lastRecycleFetchTime = null; 
 
-        // 回收點資料結構（支援動態多箱解析與備用）
         var cheungFatRecycleData = {
             name: "長發廣場 (2樓往長安邨通道)",
             sourceUrl: "https://www.wastereduction.gov.hk/zh-hk/recycling-point/cheung-fat-plaza",
@@ -672,7 +673,7 @@
                     var pullDist = Math.min(diff * 0.4, 50);
                     indicator.style.height = pullDist + 'px';
                     if (pullDist > 30) {
-                        indicator.innerText = '釋放即可重新整理回收資訊 🔄';
+                        indicator.innerText = currentTab === 'R' ? '釋放即可重新整理回收資訊 🔄' : '釋放即可重新整理班次 🔄';
                     } else {
                         indicator.innerText = '⬇️ 下拉即可重新整理';
                     }
@@ -744,7 +745,6 @@
             xhr.send();
         }
 
-        // 解析回收箱，支援「提供服務、快將滿溢、已滿、維修中」四種狀態
         function fetchAndParseRecycleData() {
             var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(cheungFatRecycleData.sourceUrl);
             
@@ -753,14 +753,35 @@
                     var parser = new DOMParser();
                     var doc = parser.parseFromString(htmlText, 'text/html');
                     
-                    var machineNodes = doc.querySelectorAll('.node--type-machine');
+                    var navTabEl = doc.querySelector('#nav-tab');
+                    var scopeRoot = navTabEl ? navTabEl.closest('.region, .block, main, body') || navTabEl.parentElement : doc;
+                    
+                    var machineNodes = scopeRoot.querySelectorAll('.node--type-machine');
+                    if (!machineNodes || machineNodes.length === 0) {
+                        machineNodes = doc.querySelectorAll('.node--type-machine');
+                    }
+
                     var binsList = [];
 
                     if (machineNodes && machineNodes.length > 0) {
                         for (var i = 0; i < machineNodes.length; i++) {
                             var node = machineNodes[i];
-                            var updateEl = node.querySelector('.updatedat');
-                            var updateTimeStr = updateEl ? updateEl.textContent.replace('最後更新:', '').trim() : "2026-08-23 16:03:37";
+                            
+                            var updateTimeStr = "";
+                            var updateEl = node.querySelector('.updatedat, .field--name-changed, .field--type-datetime, time, .date-display-single');
+                            if (updateEl) {
+                                updateTimeStr = updateEl.textContent.replace('最後更新:', '').replace('Last update at:', '').replace('Last Review Date:', '').trim();
+                            }
+                            
+                            if (!updateTimeStr || updateTimeStr.length < 5) {
+                                var nodeText = node.textContent || "";
+                                var timeMatch = nodeText.match(/\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}/);
+                                if (timeMatch) {
+                                    updateTimeStr = timeMatch[0];
+                                } else {
+                                    updateTimeStr = "資料更新中";
+                                }
+                            }
                             
                             var comp = node.querySelector('.compartment');
                             if (comp) {
@@ -792,6 +813,7 @@
                         }
                     }
                 }
+                lastRecycleFetchTime = new Date(); 
                 renderRecycleTab();
             });
         }
@@ -1100,6 +1122,7 @@
         function startTimers() {
             if (intervalTimer) clearInterval(intervalTimer);
             if (clockTimer) clearInterval(clockTimer);
+            if (recycleIntervalTimer) clearInterval(recycleIntervalTimer);
 
             clockTimer = setInterval(updateClockDisplay, 1000);
             updateClockDisplay();
@@ -1107,6 +1130,13 @@
             intervalTimer = setInterval(function() { 
                 if (currentTab !== 'R') { fetchAllETAs(); fetchWeather(); }
             }, updateInterval * 1000);
+
+            // 每 15 分鐘自動刷新回收點網頁資料
+            recycleIntervalTimer = setInterval(function() {
+                if (currentTab === 'R') {
+                    fetchAndParseRecycleData();
+                }
+            }, 15 * 60 * 1000);
         }
 
         function handleRouteFilter() {
@@ -1153,9 +1183,12 @@
                 return;
             }
 
+            var fetchTimeString = lastRecycleFetchTime ? lastRecycleFetchTime.toLocaleTimeString('zh-HK', { hour12: is12HourFormat, hour: 'numeric', minute: 'numeric', second: 'numeric' }) : '--:--:--';
+
             var recycleHtml = '<div class="station-section">' +
-                '<div class="station-title" style="justify-content: space-between; align-items:center;">' +
+                '<div class="station-title" style="justify-content: space-between; align-items:center; flex-wrap:wrap; gap:4px;">' +
                     '<span>♻️ 智能回收點: <a href="' + cheungFatRecycleData.sourceUrl + '" target="_blank" style="color:var(--accent-color); text-decoration:underline;" title="點擊前往香港減廢網站檢視原始資料">' + cheungFatRecycleData.name + ' 🔗</a></span>' +
+                    '<span style="font-size:11px; color:var(--text-muted); font-weight:normal;">應用程式抓取時間: <span style="color:#22d3ee; font-weight:600;">' + fetchTimeString + '</span></span>' +
                 '</div>' +
                 '<div class="board-grid">';
             
@@ -1180,14 +1213,13 @@
                     fillPercent = '35%';
                 }
 
-                // 根據香港環境保護署標準三色回收箱顏色指引定義：藍廢紙、黃金屬、啡塑膠
                 var badgeStyle = 'background: #8b5cf6; color: #fff;';
                 if (bin.type.indexOf('廢紙') !== -1) {
-                    badgeStyle = 'background: #3b82f6; color: #fff;'; // 藍色（廢紙）
+                    badgeStyle = 'background: #3b82f6; color: #fff;'; 
                 } else if (bin.type.indexOf('金屬') !== -1) {
-                    badgeStyle = 'background: #eab308; color: #000;'; // 黃色（金屬，配黑字更清晰）
+                    badgeStyle = 'background: #eab308; color: #000;'; 
                 } else if (bin.type.indexOf('塑膠') !== -1) {
-                    badgeStyle = 'background: #b45309; color: #fff;'; // 啡色（塑膠）
+                    badgeStyle = 'background: #b45309; color: #fff;'; 
                 }
                 
                 recycleHtml += '<div class="route-card" onclick="fetchAndParseRecycleData()" title="點擊卡片重新抓取最新網頁資料">' +
@@ -1429,7 +1461,6 @@
                                                 timeDisplay = '已開出';
                                             }
 
-                                            // 上下方式標示：上方預報時間，下方確實時間
                                             etaTexts.push('<div style="display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.15; vertical-align: middle;">' +
                                                 '<span style="color: #4ade80; font-weight: 700; font-size: 12px;">' + timeDisplay + '</span>' +
                                                 '<span class="eta-exact" style="font-size: 10px; color: var(--text-muted);">' + exactTimeStr + '</span>' +
