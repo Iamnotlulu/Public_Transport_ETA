@@ -320,28 +320,23 @@
         .badge-kmb { background: var(--badge-kmb); color: #fff; }
         .badge-ctb { background: var(--badge-ctb); color: #fff; }
         .badge-gmb { background: var(--badge-gmb); color: #fff; }
-        .badge-recycle { background: var(--badge-recycle); color: #fff; }
 
-        .route-pole-source {
-            font-size: 10px;
-            color: #38bdf8;
-            font-weight: 600;
-            background: rgba(56, 189, 248, 0.1);
-            padding: 0 3px;
+        /* 能量條樣式 */
+        .energy-bar-container {
+            width: 75px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
             border-radius: 3px;
-        }
-
-        .route-dest {
-            font-size: 11px;
-            color: var(--text-muted);
-            white-space: nowrap;
             overflow: hidden;
-            text-overflow: ellipsis;
-            margin-top: 2px;
-            line-height: 1.2;
+            margin-top: 3px;
+            margin-left: auto;
+        }
+        .energy-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
         }
         
-        /* 巴士單行排版 */
         .eta-time {
             color: #4ade80;
             font-weight: 700;
@@ -528,7 +523,7 @@
             <div class="header">
                 <div class="header-title-area">
                     <h2>🚏 綜合巴士、小巴與回收點資訊版</h2>
-                    <span class="version-tag" id="appVersionMain">v1.7.7</span>
+                    <span class="version-tag" id="appVersionMain">v1.8.15</span>
                 </div>
                 <div class="header-right">
                     <div class="info-panel">
@@ -561,7 +556,7 @@
         <div class="settings-container">
             <div class="settings-header">
                 <h3>⚙️ 系統設定</h3>
-                <span class="settings-version" id="appVersionSettings">v1.7.7</span>
+                <span class="settings-version" id="appVersionSettings">v1.8.15</span>
             </div>
             
             <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:12px; border-radius:10px; margin-bottom:12px;">
@@ -617,7 +612,7 @@
     </div>
 
     <script>
-        var APP_VERSION = "v1.7.7"; // 直接從官方原始資料對應並展示長發廣場智能回收箱最新狀態
+        var APP_VERSION = "v1.8.15";
 
         var targetGroups = []; 
         var gpsGroups = []; 
@@ -633,7 +628,6 @@
         var mapMarker = null;
         var intervalTimer = null; 
         var clockTimer = null;
-        var recycleTimer = null;
         var allStopsData = []; 
         var gmbRouteDict = {}; 
         var publicHolidays = [];
@@ -642,14 +636,13 @@
         var boardFilterQuery = ''; 
         var globalRouteCache = { kmb: [], ctb: [] };
 
-        // 直接從官方網頁原始碼提取的精確數據結構
+        // 回收點資料結構（支援動態多箱解析與備用）
         var cheungFatRecycleData = {
             name: "長發廣場 (2樓往長安邨通道)",
             sourceUrl: "https://www.wastereduction.gov.hk/zh-hk/recycling-point/cheung-fat-plaza",
-            lastUpdate: "2026-08-23 13:40:49",
             bins: [
-                { category: "智能回收箱01", type: "金屬", overflow: "提供服務", status: "正常開放", updateTime: "2026-08-23 13:40:49" },
-                { category: "智能回收箱02", type: "廢紙", overflow: "維修中", status: "暫停使用", updateTime: "2026-08-23 13:19:14" }
+                { category: "智能回收箱01", type: "金屬", overflow: "提供服務", updatedat: "2026-08-23 16:03:37" },
+                { category: "智能回收箱02", type: "廢紙", overflow: "維修中", updatedat: "2026-08-23 13:19:14" }
             ]
         };
 
@@ -695,11 +688,12 @@
                 isPulling = false;
                 var currentHeight = parseInt(indicator.style.height || '0', 10);
                 if (currentHeight > 30) {
-                    indicator.innerText = '正在重新整理回收與班次資料... ⏳';
+                    indicator.innerText = '正在重新整理資料... ⏳';
                     indicator.style.height = '35px';
                     
-                    fetchRecycleInfo();
-                    if (currentTab !== 'R') {
+                    if (currentTab === 'R') {
+                        fetchAndParseRecycleData();
+                    } else {
                         fetchAllETAs();
                         fetchWeather();
                     }
@@ -736,22 +730,74 @@
             xhr.send();
         }
 
-        // 直接讀取內置官方來源資料進行重新整理渲染
-        function fetchRecycleInfo() {
-            if (currentTab === 'R') {
+        function httpGetText(url, callback) {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', url, true);
+            xhr.timeout = 15000;
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        callback(null, xhr.responseText);
+                    } else {
+                        callback(new Error('HTTP Error: ' + xhr.status), null);
+                    }
+                }
+            };
+            xhr.onerror = function() { callback(new Error('Network Error'), null); };
+            xhr.ontimeout = function() { callback(new Error('Timeout'), null); };
+            xhr.send();
+        }
+
+        // 解析回收箱，支援「提供服務、快將滿溢、已滿、維修中」四種狀態
+        function fetchAndParseRecycleData() {
+            var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(cheungFatRecycleData.sourceUrl);
+            
+            httpGetText(proxyUrl, function(err, htmlText) {
+                if (!err && htmlText) {
+                    var parser = new DOMParser();
+                    var doc = parser.parseFromString(htmlText, 'text/html');
+                    
+                    var machineNodes = doc.querySelectorAll('.node--type-machine');
+                    var binsList = [];
+
+                    if (machineNodes && machineNodes.length > 0) {
+                        for (var i = 0; i < machineNodes.length; i++) {
+                            var node = machineNodes[i];
+                            var updateEl = node.querySelector('.updatedat');
+                            var updateTimeStr = updateEl ? updateEl.textContent.replace('最後更新:', '').trim() : "2026-08-23 16:03:37";
+                            
+                            var comp = node.querySelector('.compartment');
+                            if (comp) {
+                                var typeEl = comp.querySelector('.vocabulary-recyclables .field--name-name');
+                                var binType = typeEl ? typeEl.textContent.trim() : "回收物";
+                                
+                                var statusText = "提供服務";
+                                var statusEl = comp.querySelector('.vocabulary-bin-fill-status .field--name-description');
+                                var maintEl = comp.querySelector('.maintenance');
+                                
+                                if (statusEl) {
+                                    statusText = statusEl.textContent.trim();
+                                } else if (maintEl) {
+                                    statusText = maintEl.textContent.trim();
+                                }
+                                
+                                var categoryName = "智能回收箱0" + (i + 1);
+                                
+                                binsList.push({
+                                    category: categoryName,
+                                    type: binType,
+                                    overflow: statusText,
+                                    updatedat: updateTimeStr
+                                });
+                            }
+                        }
+                        if (binsList.length > 0) {
+                            cheungFatRecycleData.bins = binsList;
+                        }
+                    }
+                }
                 renderRecycleTab();
-            }
-        }
-
-        function extractPoleCode(fullName) {
-            if (!fullName) return '';
-            var match = fullName.match(/[\(\’\（](.*?)[\)\）]/);
-            return match ? match[1].trim() : '';
-        }
-
-        function cleanStationName(name) {
-            if (!name) return '';
-            return name.replace(/\s*[\(\’\（].*?[\)\）]/g, '').trim();
+            });
         }
 
         function fetchPublicHolidays() {
@@ -906,12 +952,60 @@
             httpGet('https://data.etabus.gov.hk/v1/transport/gmb/route/NT', processGmbRes);
         }
 
+        function extractPoleCode(fullName) {
+            if (!fullName) return '';
+            var match = fullName.match(/[\(\’\（](.*?)[\)\）]/);
+            return match ? match[1].trim() : '';
+        }
+
+        function cleanStationName(name) {
+            if (!name) return '';
+            return name.replace(/\s*[\(\’\（].*?[\)\）]/g, '').trim();
+        }
+
         function getDistance(lat1, lon1, lat2, lon2) {
             var R = 6371; 
             var dLat = (lat2 - lat1) * Math.PI / 180;
             var dLon = (lon2 - lon1) * Math.PI / 180;
             var a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon/2) * Math.sin(dLon/2);
             return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        }
+
+        function updateGpsGroups() {
+            gpsGroups = [];
+            if (!useLocation || savedLat === null || savedLon === null) return;
+            
+            var nearbyMap = {};
+            for (var i = 0; i < allStopsData.length; i++) {
+                var s = allStopsData[i];
+                if (s.lat && s.lon) {
+                    var distMeters = getDistance(savedLat, savedLon, s.lat, s.lon) * 1000;
+                    if (distMeters <= gpsRadius) {
+                        if (!nearbyMap[s.name]) {
+                            nearbyMap[s.name] = { kmbStops: [], ctbStops: [], gmbStops: [], lat: s.lat, lon: s.lon, distance: distMeters };
+                        }
+                        if (s.co === 'kmb') {
+                            nearbyMap[s.name].kmbStops.push({ id: s.id, name: s.name, pole: s.pole });
+                        } else if (s.co === 'ctb') {
+                            nearbyMap[s.name].ctbStops.push({ id: s.id, name: s.name, pole: s.pole });
+                        }
+                    }
+                }
+            }
+            
+            var keys = Object.keys(nearbyMap);
+            for (var k = 0; k < keys.length; k++) {
+                var name = keys[k];
+                var item = nearbyMap[name];
+                gpsGroups.push({
+                    groupName: name + ' (' + Math.round(item.distance) + '米)',
+                    kmbStops: item.kmbStops,
+                    ctbStops: item.ctbStops,
+                    gmbStops: [],
+                    distance: item.distance
+                });
+            }
+            gpsGroups.sort(function(a, b) { return a.distance - b.distance; });
         }
 
         function initMapIfNeeded() {
@@ -959,50 +1053,6 @@
             }, { timeout: 10000 });
         }
 
-        function fetchNearbyStopsData(callback) {
-            if (!useLocation || !savedLat || !savedLon) {
-                gpsGroups = []; 
-                if (callback) callback();
-                return;
-            }
-            var radiusKm = gpsRadius / 1000;
-            var nearbyStops = [];
-            for (var i = 0; i < allStopsData.length; i++) {
-                var s = allStopsData[i];
-                if (s.lat && s.lon && getDistance(savedLat, savedLon, s.lat, s.lon) <= radiusKm) {
-                    nearbyStops.push(s);
-                }
-            }
-            
-            var groupsMap = {};
-            for (var j = 0; j < nearbyStops.length; j++) {
-                var st = nearbyStops[j];
-                var cleanName = cleanStationName(st.name);
-                if (!groupsMap[cleanName]) {
-                    groupsMap[cleanName] = { kmbStops: [], ctbStops: [], lat: st.lat, lon: st.lon };
-                }
-                if (st.co === 'kmb') groupsMap[cleanName].kmbStops.push({ id: st.id, name: cleanName, pole: st.pole });
-                if (st.co === 'ctb') groupsMap[cleanName].ctbStops.push({ id: st.id, name: cleanName, pole: st.pole });
-            }
-
-            var modeLabel = (locationMode === 'manual' ? "📌手動" : "📍GPS");
-            gpsGroups = [];
-            var keys = Object.keys(groupsMap);
-            for (var k = 0; k < keys.length; k++) {
-                var stationName = keys[k];
-                var g = groupsMap[stationName];
-                var dist = (savedLat && savedLon && g.lat && g.lon) ? getDistance(savedLat, savedLon, g.lat, g.lon) : 999;
-                gpsGroups.push({
-                    groupName: stationName + ' (' + modeLabel + ')',
-                    kmbStops: g.kmbStops,
-                    ctbStops: g.ctbStops,
-                    gmbStops: [],
-                    distance: dist
-                });
-            }
-            if (callback) callback();
-        }
-
         function fetchWeather() {
             var weatherEl = document.getElementById('weatherText');
             httpGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc', function(err, data) {
@@ -1035,33 +1085,25 @@
             applyVersionDisplay();
             loadSettings(); 
             initTouchEvents();
-            document.getElementById('boardContent').innerHTML = '<div class="loading-text">載入資料庫中...</div>';
-            loadAllStops(function() {
-                fetchPublicHolidays();
-                fetchWeather();
-                
-                if (currentTab === 'R') {
-                    fetchRecycleInfo();
-                }
-                
-                if (useLocation && locationMode === 'gps' && navigator.geolocation) {
-                    navigator.geolocation.getCurrentPosition(function(pos) {
-                        savedLat = pos.coords.latitude; savedLon = pos.coords.longitude;
-                        fetchNearbyStopsData(function() { checkAndRenderCurrentTab(); });
-                    }, function() {
-                        fetchNearbyStopsData(function() { checkAndRenderCurrentTab(); });
-                    });
-                } else {
-                    fetchNearbyStopsData(function() { checkAndRenderCurrentTab(); });
-                }
-                startTimers();
-            });
+            
+            startTimers();
+            fetchPublicHolidays();
+            fetchWeather();
+
+            if (currentTab === 'R') {
+                fetchAndParseRecycleData();
+                loadAllStops();
+            } else {
+                document.getElementById('boardContent').innerHTML = '<div class="loading-text">載入資料庫中...</div>';
+                loadAllStops(function() {
+                    checkAndRenderCurrentTab();
+                });
+            }
         }
 
         function startTimers() {
             if (intervalTimer) clearInterval(intervalTimer);
             if (clockTimer) clearInterval(clockTimer);
-            if (recycleTimer) clearInterval(recycleTimer);
 
             clockTimer = setInterval(updateClockDisplay, 1000);
             updateClockDisplay();
@@ -1069,11 +1111,6 @@
             intervalTimer = setInterval(function() { 
                 if (currentTab !== 'R') { fetchAllETAs(); fetchWeather(); }
             }, updateInterval * 1000);
-            
-            // 每 15 分鐘自動刷新回收資訊
-            recycleTimer = setInterval(function() { 
-                fetchRecycleInfo(); 
-            }, 15 * 60 * 1000);
         }
 
         function handleRouteFilter() {
@@ -1106,7 +1143,7 @@
                         if (b.category.toUpperCase().indexOf(q) !== -1 ||
                             b.type.toUpperCase().indexOf(q) !== -1 ||
                             b.overflow.toUpperCase().indexOf(q) !== -1 ||
-                            b.status.toUpperCase().indexOf(q) !== -1) {
+                            b.updatedat.toUpperCase().indexOf(q) !== -1) {
                             matchBin = true;
                             break;
                         }
@@ -1123,27 +1160,51 @@
             var recycleHtml = '<div class="station-section">' +
                 '<div class="station-title" style="justify-content: space-between; align-items:center;">' +
                     '<span>♻️ 智能回收點: <a href="' + cheungFatRecycleData.sourceUrl + '" target="_blank" style="color:var(--accent-color); text-decoration:underline;" title="點擊前往香港減廢網站檢視原始資料">' + cheungFatRecycleData.name + ' 🔗</a></span>' +
-                    '<span style="font-size:10px; color:var(--text-muted); font-weight:normal;">官方站點更新: ' + cheungFatRecycleData.lastUpdate + '</span>' +
                 '</div>' +
                 '<div class="board-grid">';
             
             for (var rb = 0; rb < cheungFatRecycleData.bins.length; rb++) {
                 var bin = cheungFatRecycleData.bins[rb];
-                var isNormal = (bin.overflow === '提供服務');
-                var statusColor = isNormal ? '#4ade80' : '#f87171';
                 
-                recycleHtml += '<div class="route-card" onclick="fetchRecycleInfo()" title="點擊卡片手動重新整理回收狀態">' +
+                var statusText = bin.overflow;
+                var barColor = '#4ade80';
+                var fillPercent = '35%';
+
+                if (statusText.indexOf('快將滿溢') !== -1) {
+                    barColor = '#f59e0b';
+                    fillPercent = '80%';
+                } else if (statusText.indexOf('已滿') !== -1) {
+                    barColor = '#f87171';
+                    fillPercent = '100%';
+                } else if (statusText.indexOf('維修中') !== -1) {
+                    barColor = '#64748b';
+                    fillPercent = '100%';
+                } else {
+                    barColor = '#4ade80';
+                    fillPercent = '35%';
+                }
+
+                // 根據香港環境保護署標準三色回收箱顏色指引定義：藍廢紙、黃金屬、啡塑膠
+                var badgeStyle = 'background: #8b5cf6; color: #fff;';
+                if (bin.type.indexOf('廢紙') !== -1) {
+                    badgeStyle = 'background: #3b82f6; color: #fff;'; // 藍色（廢紙）
+                } else if (bin.type.indexOf('金屬') !== -1) {
+                    badgeStyle = 'background: #eab308; color: #000;'; // 黃色（金屬，配黑字更清晰）
+                } else if (bin.type.indexOf('塑膠') !== -1) {
+                    badgeStyle = 'background: #b45309; color: #fff;'; // 啡色（塑膠）
+                }
+                
+                recycleHtml += '<div class="route-card" onclick="fetchAndParseRecycleData()" title="點擊卡片重新抓取最新網頁資料">' +
                     '<div class="route-info">' +
                         '<div class="route-header-line">' +
                             '<span class="route-num">' + bin.category + '</span>' +
-                            '<span class="company-badge badge-recycle">回收</span>' +
-                            '<span class="route-pole-source" style="background:' + (isNormal ? 'rgba(56,189,248,0.1)' : 'rgba(239,68,68,0.15)') + '; color:' + (isNormal ? '#38bdf8' : '#f87171') + ';">狀況: ' + bin.overflow + '</span>' +
+                            '<span class="company-badge" style="' + badgeStyle + '">' + bin.type + '</span>' +
                         '</div>' +
-                        '<span class="route-dest">回收物: ' + bin.type + '</span>' +
                     '</div>' +
-                    '<div style="color:' + statusColor + '; font-size:12px; font-weight:600; text-align:right; flex-shrink:0;">' +
-                        '<div>' + bin.status + '</div>' +
-                        '<div class="eta-exact" style="margin-top:2px;">更新: ' + bin.updateTime + '</div>' +
+                    '<div style="text-align:right; flex-shrink:0;">' +
+                        '<div style="color:' + barColor + '; font-size:11px; font-weight:600;">' + statusText + '</div>' +
+                        '<div class="energy-bar-container"><div class="energy-bar-fill" style="width:' + fillPercent + '; background:' + barColor + ';"></div></div>' +
+                        '<div class="eta-exact" style="margin-top:2px;">更新: ' + bin.updatedat + '</div>' +
                     '</div>' +
                 '</div>';
             }
@@ -1152,6 +1213,7 @@
         }
 
         function getEffectiveGroups(callback) {
+            updateGpsGroups();
             var baseGroups = gpsGroups.concat(targetGroups);
             
             if (savedLat && savedLon) {
@@ -1284,7 +1346,7 @@
             var content = document.getElementById('boardContent');
             getEffectiveGroups(function(allGroupsToFetch) {
                 if (allGroupsToFetch.length === 0) {
-                    content.innerHTML = '<div class="loading-text">找不到相關的全港路線，請嘗試正確路線編號。</div>';
+                    content.innerHTML = '<div class="loading-text">尚未設定監控車站或未啟用附近車站定位，請前往設定新增車站或啟用定位。</div>';
                     return;
                 }
 
@@ -1476,9 +1538,14 @@
             document.getElementById('tab-' + dir).classList.add('active');
             
             if (dir === 'R') {
-                fetchRecycleInfo();
+                fetchAndParseRecycleData();
             } else {
-                fetchAllETAs();
+                if (allStopsData.length === 0) {
+                    document.getElementById('boardContent').innerHTML = '<div class="loading-text">載入資料庫中...</div>';
+                    loadAllStops(function() { fetchAllETAs(); });
+                } else {
+                    fetchAllETAs();
+                }
             }
         }
 
