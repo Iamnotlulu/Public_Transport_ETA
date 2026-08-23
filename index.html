@@ -353,10 +353,6 @@
             display: none;
         }
         
-        .eta-item-row {
-            display: inline;
-        }
-        
         .eta-exact {
             font-size: 10px;
             color: var(--text-muted);
@@ -523,7 +519,7 @@
             <div class="header">
                 <div class="header-title-area">
                     <h2>🚏 綜合巴士、小巴與回收點資訊版</h2>
-                    <span class="version-tag" id="appVersionMain">v1.8.15</span>
+                    <span class="version-tag" id="appVersionMain">v1.8.16</span>
                 </div>
                 <div class="header-right">
                     <div class="info-panel">
@@ -556,7 +552,7 @@
         <div class="settings-container">
             <div class="settings-header">
                 <h3>⚙️ 系統設定</h3>
-                <span class="settings-version" id="appVersionSettings">v1.8.15</span>
+                <span class="settings-version" id="appVersionSettings">v1.8.16</span>
             </div>
             
             <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:12px; border-radius:10px; margin-bottom:12px;">
@@ -612,7 +608,7 @@
     </div>
 
     <script>
-        var APP_VERSION = "v1.8.15";
+        var APP_VERSION = "v1.8.16";
 
         var targetGroups = []; 
         var gpsGroups = []; 
@@ -1433,10 +1429,14 @@
                                                 timeDisplay = '已開出';
                                             }
 
-                                            etaTexts.push('<span class="eta-item-row">' + timeDisplay + ' <span class="eta-exact">(' + exactTimeStr + ')</span></span>');
+                                            // 上下方式標示：上方預報時間，下方確實時間
+                                            etaTexts.push('<div style="display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.15; vertical-align: middle;">' +
+                                                '<span style="color: #4ade80; font-weight: 700; font-size: 12px;">' + timeDisplay + '</span>' +
+                                                '<span class="eta-exact" style="font-size: 10px; color: var(--text-muted);">' + exactTimeStr + '</span>' +
+                                            '</div>');
                                         }
                                         
-                                        var displayEta = etaTexts.length > 0 ? etaTexts.join(' <span style="color:#475569; font-weight:normal; margin: 0 4px;">|</span> ') : '<span style="color:#475569;">--</span>';
+                                        var displayEta = etaTexts.length > 0 ? etaTexts.join(' <span style="color:#475569; font-weight:normal; margin: 0 6px; display:inline-block; vertical-align:middle;">|</span> ') : '<span style="color:#475569;">--</span>';
                                         
                                         var badgeClass = r.co === 'KMB' ? 'badge-kmb' : (r.co === 'CTB' ? 'badge-ctb' : 'badge-gmb');
                                         var polesArr = Object.keys(r.polesSet);
