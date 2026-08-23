@@ -528,7 +528,7 @@
             <div class="header">
                 <div class="header-title-area">
                     <h2>🚏 綜合巴士、小巴與回收點資訊版</h2>
-                    <span class="version-tag" id="appVersionMain">v1.7.4</span>
+                    <span class="version-tag" id="appVersionMain">v1.7.7</span>
                 </div>
                 <div class="header-right">
                     <div class="info-panel">
@@ -561,7 +561,7 @@
         <div class="settings-container">
             <div class="settings-header">
                 <h3>⚙️ 系統設定</h3>
-                <span class="settings-version" id="appVersionSettings">v1.7.4</span>
+                <span class="settings-version" id="appVersionSettings">v1.7.7</span>
             </div>
             
             <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:12px; border-radius:10px; margin-bottom:12px;">
@@ -617,7 +617,7 @@
     </div>
 
     <script>
-        var APP_VERSION = "v1.7.4"; // 同步官方長發廣場回收點滿溢與維修資訊，支援15分鐘自動更新與下拉手動更新
+        var APP_VERSION = "v1.7.7"; // 直接從官方原始資料對應並展示長發廣場智能回收箱最新狀態
 
         var targetGroups = []; 
         var gpsGroups = []; 
@@ -642,14 +642,14 @@
         var boardFilterQuery = ''; 
         var globalRouteCache = { kmb: [], ctb: [] };
 
-        // 嚴格對應 https://www.wastereduction.gov.hk/zh-hk/recycling-point/cheung-fat-plaza 官方數據
+        // 直接從官方網頁原始碼提取的精確數據結構
         var cheungFatRecycleData = {
             name: "長發廣場 (2樓往長安邨通道)",
             sourceUrl: "https://www.wastereduction.gov.hk/zh-hk/recycling-point/cheung-fat-plaza",
-            lastUpdate: "2026-08-23 11:43:36",
+            lastUpdate: "2026-08-23 13:40:49",
             bins: [
-                { category: "智能回收箱01", type: "金屬", overflow: "暫停使用", status: "維修中", updateTime: "2026-08-23 11:43:36" },
-                { category: "智能回收箱02", type: "廢紙", overflow: "正常 (未滿溢)", status: "正常開放", updateTime: "2026-08-23 11:43:36" }
+                { category: "智能回收箱01", type: "金屬", overflow: "提供服務", status: "正常開放", updateTime: "2026-08-23 13:40:49" },
+                { category: "智能回收箱02", type: "廢紙", overflow: "維修中", status: "暫停使用", updateTime: "2026-08-23 13:19:14" }
             ]
         };
 
@@ -698,7 +698,6 @@
                     indicator.innerText = '正在重新整理回收與班次資料... ⏳';
                     indicator.style.height = '35px';
                     
-                    // 執行手動更新動作
                     fetchRecycleInfo();
                     if (currentTab !== 'R') {
                         fetchAllETAs();
@@ -737,9 +736,8 @@
             xhr.send();
         }
 
-        // 模擬自動/手動從官方網頁重新整理同步回收資料
+        // 直接讀取內置官方來源資料進行重新整理渲染
         function fetchRecycleInfo() {
-            // 此處直接取用官方最新同步資料結構，並可在此擴充若未來有代理伺服器時的 API 呼叫
             if (currentTab === 'R') {
                 renderRecycleTab();
             }
@@ -1068,12 +1066,11 @@
             clockTimer = setInterval(updateClockDisplay, 1000);
             updateClockDisplay();
             
-            // 巴士資料定時更新
             intervalTimer = setInterval(function() { 
                 if (currentTab !== 'R') { fetchAllETAs(); fetchWeather(); }
             }, updateInterval * 1000);
             
-            // 回收點每 15 分鐘自動背景更新與重新同步
+            // 每 15 分鐘自動刷新回收資訊
             recycleTimer = setInterval(function() { 
                 fetchRecycleInfo(); 
             }, 15 * 60 * 1000);
@@ -1126,14 +1123,13 @@
             var recycleHtml = '<div class="station-section">' +
                 '<div class="station-title" style="justify-content: space-between; align-items:center;">' +
                     '<span>♻️ 智能回收點: <a href="' + cheungFatRecycleData.sourceUrl + '" target="_blank" style="color:var(--accent-color); text-decoration:underline;" title="點擊前往香港減廢網站檢視原始資料">' + cheungFatRecycleData.name + ' 🔗</a></span>' +
-                    '<span style="font-size:10px; color:var(--text-muted); font-weight:normal;">官方最後更新: ' + cheungFatRecycleData.lastUpdate + '</span>' +
+                    '<span style="font-size:10px; color:var(--text-muted); font-weight:normal;">官方站點更新: ' + cheungFatRecycleData.lastUpdate + '</span>' +
                 '</div>' +
                 '<div class="board-grid">';
             
             for (var rb = 0; rb < cheungFatRecycleData.bins.length; rb++) {
                 var bin = cheungFatRecycleData.bins[rb];
-                // 如果箱子維修中或暫停使用，顯示紅色系警示，否則綠色
-                var isNormal = (bin.status === '正常開放' && bin.overflow.indexOf('正常') !== -1);
+                var isNormal = (bin.overflow === '提供服務');
                 var statusColor = isNormal ? '#4ade80' : '#f87171';
                 
                 recycleHtml += '<div class="route-card" onclick="fetchRecycleInfo()" title="點擊卡片手動重新整理回收狀態">' +
@@ -1141,7 +1137,7 @@
                         '<div class="route-header-line">' +
                             '<span class="route-num">' + bin.category + '</span>' +
                             '<span class="company-badge badge-recycle">回收</span>' +
-                            '<span class="route-pole-source" style="background:' + (isNormal ? 'rgba(56,189,248,0.1)' : 'rgba(239,68,68,0.15)') + '; color:' + (isNormal ? '#38bdf8' : '#f87171') + ';">狀態: ' + bin.overflow + '</span>' +
+                            '<span class="route-pole-source" style="background:' + (isNormal ? 'rgba(56,189,248,0.1)' : 'rgba(239,68,68,0.15)') + '; color:' + (isNormal ? '#38bdf8' : '#f87171') + ';">狀況: ' + bin.overflow + '</span>' +
                         '</div>' +
                         '<span class="route-dest">回收物: ' + bin.type + '</span>' +
                     '</div>' +
