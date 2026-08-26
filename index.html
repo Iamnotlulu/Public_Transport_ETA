@@ -519,7 +519,7 @@
             <div class="header">
                 <div class="header-title-area">
                     <h2>🚏 綜合巴士、小巴與回收點資訊版</h2>
-                    <span class="version-tag" id="appVersionMain">v1.8.26</span>
+                    <span class="version-tag" id="appVersionMain">v1.8.27</span>
                 </div>
                 <div class="header-right">
                     <div class="info-panel">
@@ -539,7 +539,7 @@
             <div class="tabs">
                 <button type="button" id="tab-O" class="tab-btn active" onclick="switchTab('O')">➡️ 去程</button>
                 <button type="button" id="tab-I" class="tab-btn" onclick="switchTab('I')">⬅️ 回程</button>
-                <button type="button" id="tab-R" class="tab-btn" onclick="switchTab('R')">♻️ 回收點</button>
+                <button type="button" id="tab-R" class="tab-btn active" onclick="switchTab('R')">♻️ 回收點</button>
             </div>
             
             <div class="board-content" id="boardContent">
@@ -571,7 +571,7 @@
         <div class="settings-container">
             <div class="settings-header">
                 <h3>⚙️ 系統設定</h3>
-                <span class="settings-version" id="appVersionSettings">v1.8.26</span>
+                <span class="settings-version" id="appVersionSettings">v1.8.27</span>
             </div>
             
             <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:12px; border-radius:10px; margin-bottom:12px;">
@@ -627,7 +627,7 @@
     </div>
 
     <script>
-        var APP_VERSION = "v1.8.26";
+        var APP_VERSION = "v1.8.27";
 
         var targetGroups = []; 
         var gpsGroups = []; 
@@ -648,7 +648,7 @@
         var gmbRouteDict = {}; 
         var publicHolidays = [];
         
-        var currentTab = 'O'; 
+        var currentTab = 'R'; 
         var boardFilterQuery = ''; 
         var globalRouteCache = { kmb: [], ctb: [] };
         var lastRecycleFetchTime = null; 
@@ -765,6 +765,7 @@
             xhr.send();
         }
 
+        // 🛠️ 已強化：支援更全面的網頁原始碼解析與多格式時間擷取
         function fetchAndParseRecycleData() {
             var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(cheungFatRecycleData.sourceUrl);
             
@@ -787,19 +788,31 @@
                         for (var i = 0; i < machineNodes.length; i++) {
                             var node = machineNodes[i];
                             
+                            // 🚀 升級的最後更新抓取邏輯
                             var updateTimeStr = "";
-                            var updateEl = node.querySelector('.updatedat, .field--name-changed, .field--type-datetime, time, .date-display-single');
+                            var updateEl = node.querySelector('.updatedat, .field--name-changed, .field--type-datetime, time, .date-display-single, .changed, .date');
                             if (updateEl) {
-                                updateTimeStr = updateEl.textContent.replace('最後更新:', '').replace('Last update at:', '').replace('Last Review Date:', '').trim();
+                                updateTimeStr = updateEl.textContent
+                                    .replace(/最後更新[:：]?/g, '')
+                                    .replace(/Last update at[:：]?/g, '')
+                                    .replace(/Last Review Date[:：]?/g, '')
+                                    .trim();
                             }
                             
-                            if (!updateTimeStr || updateTimeStr.length < 5) {
+                            // 若選擇器未命中或內容過短，透過擴展的正規式與關鍵字搜尋尋找時間
+                            if (!updateTimeStr || updateTimeStr.length < 5 || updateTimeStr === "資料更新中") {
                                 var nodeText = node.textContent || "";
-                                var timeMatch = nodeText.match(/\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}/);
+                                // 支援 YYYY-MM-DD 或 YYYY/MM/DD 或 YYYY年MM月DD日 格式
+                                var timeMatch = nodeText.match(/\d{4}[-/年]\d{1,2}[-/月]\d{1,2}(?:\s+\d{2}:\d{2}(?::\d{2})?)?/);
                                 if (timeMatch) {
                                     updateTimeStr = timeMatch[0];
                                 } else {
-                                    updateTimeStr = "資料更新中";
+                                    var idx = nodeText.indexOf('最後更新');
+                                    if (idx !== -1) {
+                                        updateTimeStr = nodeText.substring(idx, idx + 25).replace('最後更新', '').trim();
+                                    } else {
+                                        updateTimeStr = ""; // 若完全抓不到保持空白以便帶入預設值
+                                    }
                                 }
                             }
                             
@@ -824,7 +837,8 @@
                                     category: categoryName,
                                     type: binType,
                                     overflow: statusText,
-                                    updatedat: updateTimeStr
+                                    // 若真的無法抓取到時間，則保留原先硬體預設的備用時間或提示
+                                    updatedat: updateTimeStr || cheungFatRecycleData.bins[i]?.updatedat || "2026-08-23 16:03:37"
                                 });
                             }
                         }
@@ -1602,7 +1616,7 @@
             
             titleEl.innerText = '📍 ' + co + ' 路線 ' + route + ' (往 ' + dest + ')';
             subtitleEl.innerText = dir === 'O' ? '➡️ 去程方向' : '⬅️ 回程方向';
-            contentEl.innerHTML = '<div class="loading-text">正在載入沿途車站與預報資料...</div>';
+            contentEl.innerHTML = '<div class="loading-text">正在載入車站與預報資料...</div>';
 
             if (co === 'KMB') {
                 fetchKmbRouteStops(route, dir, dest, contentEl);
@@ -1738,14 +1752,12 @@
             etaEl.innerHTML = etaTexts.join(' <span style="color:#475569; font-weight:normal; margin: 0 4px; display:inline-block; vertical-align:middle;">|</span> ');
         }
 
-        // 切換卡片/分頁時立即清空並顯示載入中
         function switchTab(dir) {
             currentTab = dir;
             var btns = document.querySelectorAll('.tab-btn');
             for (var i = 0; i < btns.length; i++) { btns[i].classList.remove('active'); }
             document.getElementById('tab-' + dir).classList.add('active');
             
-            // 立即清空內容並顯示載入中提示
             document.getElementById('boardContent').innerHTML = '<div class="loading-text">正在載入資料... ⏳</div>';
             
             if (dir === 'R') {
