@@ -321,7 +321,6 @@
         .badge-ctb { background: var(--badge-ctb); color: #fff; }
         .badge-gmb { background: var(--badge-gmb); color: #fff; }
 
-        /* 能量條樣式 */
         .energy-bar-container {
             width: 75px;
             height: 6px;
@@ -519,7 +518,7 @@
             <div class="header">
                 <div class="header-title-area">
                     <h2>🚏 綜合巴士、小巴與回收點資訊版</h2>
-                    <span class="version-tag" id="appVersionMain">v1.8.28</span>
+                    <span class="version-tag" id="appVersionMain">v1.8.32</span>
                 </div>
                 <div class="header-right">
                     <div class="info-panel">
@@ -539,7 +538,7 @@
             <div class="tabs">
                 <button type="button" id="tab-O" class="tab-btn active" onclick="switchTab('O')">➡️ 去程</button>
                 <button type="button" id="tab-I" class="tab-btn" onclick="switchTab('I')">⬅️ 回程</button>
-                <button type="button" id="tab-R" class="tab-btn" onclick="switchTab('R')">♻️ 回收點</button>
+                <button type="button" id="tab-R" class="tab-btn active" onclick="switchTab('R')">♻️ 回收點</button>
             </div>
             
             <div class="board-content" id="boardContent">
@@ -571,7 +570,7 @@
         <div class="settings-container">
             <div class="settings-header">
                 <h3>⚙️ 系統設定</h3>
-                <span class="settings-version" id="appVersionSettings">v1.8.28</span>
+                <span class="settings-version" id="appVersionSettings">v1.8.32</span>
             </div>
             
             <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:12px; border-radius:10px; margin-bottom:12px;">
@@ -627,7 +626,7 @@
     </div>
 
     <script>
-        var APP_VERSION = "v1.8.28";
+        var APP_VERSION = "v1.8.32";
 
         var targetGroups = []; 
         var gpsGroups = []; 
@@ -658,8 +657,8 @@
             name: "長發廣場 (2樓往長安邨通道)",
             sourceUrl: "https://www.wastereduction.gov.hk/zh-hk/recycling-point/cheung-fat-plaza",
             bins: [
-                { category: "智能回收箱01", type: "金屬", overflow: "提供服務", updatedat: "2026-08-23 16:03:37" },
-                { category: "智能回收箱02", type: "廢紙", overflow: "維修中", updatedat: "2026-08-23 13:19:14" }
+                { category: "智能回收箱01", type: "金屬", overflow: "提供服務", updatedat: "--" },
+                { category: "智能回收箱02", type: "廢紙", overflow: "維修中", updatedat: "--" }
             ]
         };
 
@@ -765,73 +764,79 @@
             xhr.send();
         }
 
-        // 🛠️ 已嚴格限定：只在 <div class="tab-content" id="nav-tabContent"> 範圍內解析資料
+        // 🛠️ v1.8.32 全文本關鍵字正規式擷取：直接鎖定指定範圍與文本中的最後更新時間
         function fetchAndParseRecycleData() {
             var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(cheungFatRecycleData.sourceUrl);
             
             httpGetText(proxyUrl, function(err, htmlText) {
+                var nowFetchTimeStr = "";
+                var nowObj = new Date();
+                var yyyy = nowObj.getFullYear();
+                var mm = ('0' + (nowObj.getMonth() + 1)).slice(-2);
+                var dd = ('0' + nowObj.getDate()).slice(-2);
+                var hh = ('0' + nowObj.getHours()).slice(-2);
+                var min = ('0' + nowObj.getMinutes()).slice(-2);
+                var ss = ('0' + nowObj.getSeconds()).slice(-2);
+                nowFetchTimeStr = yyyy + '-' + mm + '-' + dd + ' ' + hh + ':' + min + ':' + ss;
+
                 if (!err && htmlText) {
                     var parser = new DOMParser();
                     var doc = parser.parseFromString(htmlText, 'text/html');
                     
-                    // 嚴格鎖定於指定容器範圍內
-                    var scopeRoot = doc.querySelector('div.tab-content#nav-tabContent, #nav-tabContent') || doc;
-                    
-                    var machineNodes = scopeRoot.querySelectorAll('.node--type-machine');
+                    var targetPanes = doc.querySelectorAll('#nav-1250955, #nav-1250778');
                     var binsList = [];
+                    var globalCounter = 1;
 
-                    if (machineNodes && machineNodes.length > 0) {
-                        for (var i = 0; i < machineNodes.length; i++) {
-                            var node = machineNodes[i];
+                    if (targetPanes && targetPanes.length > 0) {
+                        for (var p = 0; p < targetPanes.length; p++) {
+                            var pane = targetPanes[p];
+                            var machineNodes = pane.querySelectorAll('.node--type-machine');
                             
-                            var updateTimeStr = "";
-                            var updateEl = node.querySelector('.updatedat, .field--name-changed, .field--type-datetime, time, .date-display-single, .changed, .date');
-                            if (updateEl) {
-                                updateTimeStr = updateEl.textContent
-                                    .replace(/最後更新[:：]?/g, '')
-                                    .replace(/Last update at[:：]?/g, '')
-                                    .replace(/Last Review Date[:：]?/g, '')
-                                    .trim();
-                            }
-                            
-                            if (!updateTimeStr || updateTimeStr.length < 5 || updateTimeStr === "資料更新中") {
+                            for (var i = 0; i < machineNodes.length; i++) {
+                                var node = machineNodes[i];
                                 var nodeText = node.textContent || "";
-                                var timeMatch = nodeText.match(/\d{4}[-/年]\d{1,2}[-/月]\d{1,2}(?:\s+\d{2}:\d{2}(?::\d{2})?)?/);
-                                if (timeMatch) {
-                                    updateTimeStr = timeMatch[0];
+                                
+                                var updateTimeStr = "";
+                                // 透過精準正規式直接在節點完整文字中尋找「最後更新」或「Last update」後方的時間
+                                var timeMatch = nodeText.match(/(?:最後更新|Last update|Review Date)[:：]?\s*(\d{4}[-/年]\d{1,2}[-/月]\d{1,2}(?:\s+\d{2}:\d{2}(?::\d{2})?)?)/i);
+                                if (timeMatch && timeMatch[1]) {
+                                    updateTimeStr = timeMatch[1].trim();
                                 } else {
-                                    var idx = nodeText.indexOf('最後更新');
-                                    if (idx !== -1) {
-                                        updateTimeStr = nodeText.substring(idx, idx + 25).replace('最後更新', '').trim();
-                                    } else {
-                                        updateTimeStr = "";
+                                    // 備用方案：尋找節點內任何符合日期格式的字串
+                                    var generalMatch = nodeText.match(/\d{4}[-/年]\d{1,2}[-/月]\d{1,2}(?:\s+\d{2}:\d{2}(?::\d{2})?)?/);
+                                    if (generalMatch) {
+                                        updateTimeStr = generalMatch[0].trim();
                                     }
                                 }
-                            }
-                            
-                            var comp = node.querySelector('.compartment');
-                            if (comp) {
-                                var typeEl = comp.querySelector('.vocabulary-recyclables .field--name-name');
-                                var binType = typeEl ? typeEl.textContent.trim() : "回收物";
                                 
-                                var statusText = "提供服務";
-                                var statusEl = comp.querySelector('.vocabulary-bin-fill-status .field--name-description');
-                                var maintEl = comp.querySelector('.maintenance');
-                                
-                                if (statusEl) {
-                                    statusText = statusEl.textContent.trim();
-                                } else if (maintEl) {
-                                    statusText = maintEl.textContent.trim();
+                                var comp = node.querySelector('.compartment');
+                                if (comp) {
+                                    var typeEl = comp.querySelector('.vocabulary-recyclables .field--name-name');
+                                    var binType = typeEl ? typeEl.textContent.trim() : "回收物";
+                                    
+                                    var statusText = "提供服務";
+                                    var statusEl = comp.querySelector('.vocabulary-bin-fill-status .field--name-description');
+                                    var maintEl = comp.querySelector('.maintenance');
+                                    
+                                    if (statusEl) {
+                                        statusText = statusEl.textContent.trim();
+                                    } else if (maintEl) {
+                                        statusText = maintEl.textContent.trim();
+                                    }
+                                    
+                                    var numStr = globalCounter < 10 ? ("0" + globalCounter) : globalCounter;
+                                    var categoryName = "智能回收箱" + numStr;
+                                    
+                                    var finalUpdateTime = (updateTimeStr && updateTimeStr.length >= 5) ? updateTimeStr : nowFetchTimeStr;
+                                    
+                                    binsList.push({
+                                        category: categoryName,
+                                        type: binType,
+                                        overflow: statusText,
+                                        updatedat: finalUpdateTime
+                                    });
+                                    globalCounter++;
                                 }
-                                
-                                var categoryName = "智能回收箱0" + (i + 1);
-                                
-                                binsList.push({
-                                    category: categoryName,
-                                    type: binType,
-                                    overflow: statusText,
-                                    updatedat: updateTimeStr || cheungFatRecycleData.bins[i]?.updatedat || "2026-08-23 16:03:37"
-                                });
                             }
                         }
                         if (binsList.length > 0) {
