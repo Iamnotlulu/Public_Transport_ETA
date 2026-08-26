@@ -518,7 +518,7 @@
             <div class="header">
                 <div class="header-title-area">
                     <h2>🚏 綜合巴士、小巴與回收點資訊版</h2>
-                    <span class="version-tag" id="appVersionMain">v1.8.32</span>
+                    <span class="version-tag" id="appVersionMain">v1.8.35</span>
                 </div>
                 <div class="header-right">
                     <div class="info-panel">
@@ -570,7 +570,7 @@
         <div class="settings-container">
             <div class="settings-header">
                 <h3>⚙️ 系統設定</h3>
-                <span class="settings-version" id="appVersionSettings">v1.8.32</span>
+                <span class="settings-version" id="appVersionSettings">v1.8.35</span>
             </div>
             
             <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:12px; border-radius:10px; margin-bottom:12px;">
@@ -626,7 +626,7 @@
     </div>
 
     <script>
-        var APP_VERSION = "v1.8.32";
+        var APP_VERSION = "v1.8.35";
 
         var targetGroups = []; 
         var gpsGroups = []; 
@@ -764,7 +764,7 @@
             xhr.send();
         }
 
-        // 🛠️ v1.8.32 全文本關鍵字正規式擷取：直接鎖定指定範圍與文本中的最後更新時間
+        // 🛠️ v1.8.35 極致強化版：通用 DOM 解析器 (徹底移除硬編碼的 ID 依賴)
         function fetchAndParseRecycleData() {
             var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(cheungFatRecycleData.sourceUrl);
             
@@ -783,65 +783,85 @@
                     var parser = new DOMParser();
                     var doc = parser.parseFromString(htmlText, 'text/html');
                     
-                    var targetPanes = doc.querySelectorAll('#nav-1250955, #nav-1250778');
                     var binsList = [];
                     var globalCounter = 1;
 
-                    if (targetPanes && targetPanes.length > 0) {
-                        for (var p = 0; p < targetPanes.length; p++) {
-                            var pane = targetPanes[p];
-                            var machineNodes = pane.querySelectorAll('.node--type-machine');
-                            
-                            for (var i = 0; i < machineNodes.length; i++) {
-                                var node = machineNodes[i];
-                                var nodeText = node.textContent || "";
-                                
-                                var updateTimeStr = "";
-                                // 透過精準正規式直接在節點完整文字中尋找「最後更新」或「Last update」後方的時間
-                                var timeMatch = nodeText.match(/(?:最後更新|Last update|Review Date)[:：]?\s*(\d{4}[-/年]\d{1,2}[-/月]\d{1,2}(?:\s+\d{2}:\d{2}(?::\d{2})?)?)/i);
-                                if (timeMatch && timeMatch[1]) {
-                                    updateTimeStr = timeMatch[1].trim();
-                                } else {
-                                    // 備用方案：尋找節點內任何符合日期格式的字串
-                                    var generalMatch = nodeText.match(/\d{4}[-/年]\d{1,2}[-/月]\d{1,2}(?:\s+\d{2}:\d{2}(?::\d{2})?)?/);
-                                    if (generalMatch) {
-                                        updateTimeStr = generalMatch[0].trim();
+                    // 1. 全域抽取所有日期字串 (作為備用，以防結構太散亂)
+                    var bodyText = (doc.body.textContent || "").replace(/\u00A0/g, ' ');
+                    var allDates = bodyText.match(/\d{4}[-/年]\d{1,2}[-/月]\d{1,2}(?:\s+\d{2}:\d{2}(?::\d{2})?)?/g) || [];
+
+                    // 2. 尋找所有可能是機器資訊的容器 (直接掃描全站，不依賴外層的 ID)
+                    var machineNodes = doc.querySelectorAll('.node--type-machine');
+                    
+                    // 如果政府網站拿掉了 class，退而尋求 .compartment 或其他常見容器
+                    if (machineNodes.length === 0) {
+                        machineNodes = doc.querySelectorAll('.compartment');
+                    }
+                    
+                    var targetNodes = [];
+                    if (machineNodes.length > 0) {
+                        targetNodes = Array.prototype.slice.call(machineNodes);
+                    } else {
+                        // 3. 終極備案：如果網頁結構大改，我們尋找含有特定狀態文字的最小容器
+                        var allElements = doc.querySelectorAll('td, div, li, span');
+                        for (var i = 0; i < allElements.length; i++) {
+                            var elText = allElements[i].textContent || "";
+                            if (elText.indexOf('提供服務') !== -1 || elText.indexOf('維修中') !== -1 || elText.indexOf('已滿') !== -1) {
+                                // 確認是最深層次的文字節點，再往上找其容器
+                                if (!allElements[i].children.length || allElements[i].tagName === 'TD') {
+                                    var parent = allElements[i].closest('tr, .tab-pane, fieldset, div.row, div') || allElements[i].parentNode;
+                                    if (targetNodes.indexOf(parent) === -1) {
+                                        targetNodes.push(parent);
                                     }
-                                }
-                                
-                                var comp = node.querySelector('.compartment');
-                                if (comp) {
-                                    var typeEl = comp.querySelector('.vocabulary-recyclables .field--name-name');
-                                    var binType = typeEl ? typeEl.textContent.trim() : "回收物";
-                                    
-                                    var statusText = "提供服務";
-                                    var statusEl = comp.querySelector('.vocabulary-bin-fill-status .field--name-description');
-                                    var maintEl = comp.querySelector('.maintenance');
-                                    
-                                    if (statusEl) {
-                                        statusText = statusEl.textContent.trim();
-                                    } else if (maintEl) {
-                                        statusText = maintEl.textContent.trim();
-                                    }
-                                    
-                                    var numStr = globalCounter < 10 ? ("0" + globalCounter) : globalCounter;
-                                    var categoryName = "智能回收箱" + numStr;
-                                    
-                                    var finalUpdateTime = (updateTimeStr && updateTimeStr.length >= 5) ? updateTimeStr : nowFetchTimeStr;
-                                    
-                                    binsList.push({
-                                        category: categoryName,
-                                        type: binType,
-                                        overflow: statusText,
-                                        updatedat: finalUpdateTime
-                                    });
-                                    globalCounter++;
                                 }
                             }
                         }
-                        if (binsList.length > 0) {
-                            cheungFatRecycleData.bins = binsList;
+                    }
+
+                    // 4. 解析被標定的目標容器
+                    for (var n = 0; n < targetNodes.length; n++) {
+                        var node = targetNodes[n];
+                        var nodeText = (node.textContent || "").replace(/\u00A0/g, ' ');
+                        
+                        // 解析狀態
+                        var statusText = "提供服務";
+                        if (nodeText.indexOf('維修中') !== -1 || nodeText.toUpperCase().indexOf('MAINTENANCE') !== -1) statusText = '維修中';
+                        else if (nodeText.indexOf('已滿') !== -1) statusText = '已滿';
+                        else if (nodeText.indexOf('快將滿溢') !== -1) statusText = '快將滿溢';
+
+                        // 判斷是否為無效雜訊 (如果不包含任何狀態關鍵字就跳過)
+                        if (nodeText.indexOf('提供服務') === -1 && statusText === "提供服務") {
+                            continue;
                         }
+
+                        // 解析時間
+                        var updateTimeStr = nowFetchTimeStr;
+                        var timeMatch = nodeText.match(/(?:最後更新|Last update|更新)[^\d]*(\d{4}[-/年]\d{1,2}[-/月]\d{1,2}(?:\s+\d{2}:\d{2}(?::\d{2})?)?)/i);
+                        if (timeMatch && timeMatch[1]) {
+                            updateTimeStr = timeMatch[1].trim();
+                        } else if (allDates[binsList.length]) {
+                            updateTimeStr = allDates[binsList.length].trim(); // 對應第 N 個箱子的時間
+                        }
+
+                        // 解析物料種類
+                        var binType = "回收物";
+                        if (nodeText.indexOf('廢紙') !== -1) binType = '廢紙';
+                        else if (nodeText.indexOf('金屬') !== -1) binType = '金屬';
+                        else if (nodeText.indexOf('塑膠') !== -1) binType = '塑膠';
+                        else if (nodeText.indexOf('玻璃') !== -1) binType = '玻璃';
+
+                        var numStr = globalCounter < 10 ? ("0" + globalCounter) : globalCounter;
+                        binsList.push({
+                            category: "智能回收箱" + numStr,
+                            type: binType,
+                            overflow: statusText,
+                            updatedat: updateTimeStr
+                        });
+                        globalCounter++;
+                    }
+
+                    if (binsList.length > 0) {
+                        cheungFatRecycleData.bins = binsList;
                     }
                 }
                 lastRecycleFetchTime = new Date(); 
@@ -1121,6 +1141,24 @@
             }, { timeout: 10000 });
         }
 
+        function initAutoGPSOnStartup() {
+            if (useLocation && navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(pos) {
+                    savedLat = pos.coords.latitude;
+                    savedLon = pos.coords.longitude;
+                    locationMode = 'gps';
+                    localStorage.setItem('bus_savedLat', savedLat);
+                    localStorage.setItem('bus_savedLon', savedLon);
+                    localStorage.setItem('bus_locationMode', 'gps');
+                    if (currentTab !== 'R') {
+                        fetchAllETAs();
+                    }
+                }, function(err) {
+                    // 略過錯誤，退回使用快取座標
+                }, { timeout: 10000, maximumAge: 60000 });
+            }
+        }
+
         function fetchWeather() {
             var weatherEl = document.getElementById('weatherText');
             httpGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc', function(err, data) {
@@ -1157,6 +1195,8 @@
             startTimers();
             fetchPublicHolidays();
             fetchWeather();
+
+            initAutoGPSOnStartup();
 
             if (currentTab === 'R') {
                 fetchAndParseRecycleData();
@@ -1269,6 +1309,8 @@
                     badgeStyle = 'background: #eab308; color: #000;'; 
                 } else if (bin.type.indexOf('塑膠') !== -1) {
                     badgeStyle = 'background: #b45309; color: #fff;'; 
+                } else if (bin.type.indexOf('玻璃') !== -1) {
+                    badgeStyle = 'background: #059669; color: #fff;'; 
                 }
                 
                 recycleHtml += '<div class="route-card" onclick="fetchAndParseRecycleData()" title="點擊卡片重新抓取最新網頁資料">' +
