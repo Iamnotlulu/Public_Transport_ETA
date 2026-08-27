@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>綜合巴士、小巴與回收點資訊版</title>
     
-    <!-- 網頁應用程式圖標 (Favicon & Pinned Tab Icon) -->
+    <!-- 網頁應用程式圖標 -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚏</text></svg>">
     <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚏</text></svg>">
 
@@ -45,7 +45,6 @@
             margin: auto;
         }
 
-        /* 下拉重新整理提示動態區塊 */
         #pullRefreshIndicator {
             text-align: center;
             height: 0;
@@ -60,12 +59,8 @@
             gap: 4px;
         }
 
-        .view-section {
-            display: none;
-        }
-        .view-section.active {
-            display: block;
-        }
+        .view-section { display: none; }
+        .view-section.active { display: block; }
 
         .header {
             display: flex;
@@ -79,19 +74,8 @@
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
         
-        .header-title-area {
-            display: flex;
-            flex-direction: column;
-            gap: 1px;
-        }
-        
-        h2 { 
-            margin: 0; 
-            font-size: 16px; 
-            font-weight: 700;
-            color: var(--accent-color);
-            letter-spacing: 0.3px;
-        }
+        .header-title-area { display: flex; flex-direction: column; gap: 1px; }
+        h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--accent-color); letter-spacing: 0.3px; }
         
         .version-tag { 
             font-size: 10px; 
@@ -102,21 +86,47 @@
             width: fit-content;
         }
 
-        .header-right { 
-            display: flex; 
-            align-items: center; 
-            gap: 8px; 
-        }
+        .header-right { display: flex; align-items: center; gap: 8px; overflow: hidden; flex: 1; justify-content: flex-end; }
+        .info-panel { text-align: right; font-size: 10px; color: var(--text-muted); line-height: 1.3; max-width: 100%; overflow: hidden; }
         
-        .info-panel { 
-            text-align: right; 
-            font-size: 10px; 
-            color: var(--text-muted); 
-            line-height: 1.3;
-        }
+        .weather-info { color: #22d3ee; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
         
-        .weather-info { color: #22d3ee; font-weight: 600; }
+        /* 🛠️ v1.8.58：天文台警告圖標樣式 */
+        .warning-icon-container { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; margin-left: 4px; }
+        .warning-icon-img { width: 22px; height: 22px; object-fit: contain; vertical-align: middle; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5)); }
+
         .holiday-info { color: #fb923c; font-weight: 600; }
+
+        .marquee-container {
+            display: none;
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            box-sizing: border-box;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 4px;
+            padding: 2px 0;
+            margin-top: 3px;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marqueeAnim 18s linear infinite;
+            color: #fbbf24;
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        .marquee-container:hover .marquee-content {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeAnim {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
         
         .settings-btn {
             background: var(--border-color);
@@ -133,164 +143,71 @@
             display: flex;
             align-items: center;
             gap: 3px;
+            flex-shrink: 0;
         }
-        .settings-btn:active, .settings-btn:hover {
-            background: var(--accent-color);
-            color: #000;
-        }
+        .settings-btn:active, .settings-btn:hover { background: var(--accent-color); color: #000; }
         
-        .search-bar-container {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 8px;
-        }
-        
+        .search-bar-container { display: flex; gap: 6px; margin-bottom: 8px; }
         .search-bar-container input {
-            flex: 1;
-            padding: 8px 12px;
-            background: var(--card-bg);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 13px;
-            font-family: inherit;
-            -webkit-appearance: none;
-            transition: border-color 0.2s;
-            user-select: text;
-            -webkit-user-select: text;
+            flex: 1; padding: 8px 12px; background: var(--card-bg); color: var(--text-main);
+            border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px;
+            font-family: inherit; -webkit-appearance: none; transition: border-color 0.2s;
+            user-select: text; -webkit-user-select: text;
         }
-        
-        .search-bar-container input:focus {
-            border-color: var(--accent-color);
-            outline: none;
-            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15);
-        }
+        .search-bar-container input:focus { border-color: var(--accent-color); outline: none; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15); }
         
         .btn-clear-search {
-            background: var(--card-bg);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            padding: 0 12px;
-            cursor: pointer;
-            border-radius: 8px;
-            font-size: 12px;
-            -webkit-appearance: none;
-            transition: all 0.2s;
+            background: var(--card-bg); color: var(--text-muted); border: 1px solid var(--border-color);
+            padding: 0 12px; cursor: pointer; border-radius: 8px; font-size: 12px;
+            -webkit-appearance: none; transition: all 0.2s;
         }
-        .btn-clear-search:hover {
-            color: var(--text-main);
-            background: var(--border-color);
-        }
+        .btn-clear-search:hover { color: var(--text-main); background: var(--border-color); }
 
-        .tabs { 
-            display: flex; 
-            gap: 6px;
-            margin-bottom: 8px; 
-        }
-        
+        .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
         .tab-btn {
-            flex: 1;
-            background: var(--card-bg);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            padding: 8px;
-            font-size: 14px;
-            cursor: pointer;
-            font-weight: 600;
-            border-radius: 8px;
-            -webkit-appearance: none;
-            transition: all 0.2s;
-            text-align: center;
+            flex: 1; background: var(--card-bg); color: var(--text-muted);
+            border: 1px solid var(--border-color); padding: 8px; font-size: 14px;
+            cursor: pointer; font-weight: 600; border-radius: 8px; -webkit-appearance: none;
+            transition: all 0.2s; text-align: center;
         }
-        
         .tab-btn.active {
-            background: var(--accent-color);
-            color: #000;
-            border-color: var(--accent-color);
+            background: var(--accent-color); color: #000; border-color: var(--accent-color);
             box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
         }
 
-        .board-content {
-            padding-bottom: 30px;
-            -webkit-overflow-scrolling: touch;
-        }
+        .board-content { padding-bottom: 30px; -webkit-overflow-scrolling: touch; }
         
         .station-section {
-            margin-bottom: 10px;
-            background: rgba(19, 28, 46, 0.4);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 8px;
+            margin-bottom: 10px; background: rgba(19, 28, 46, 0.4);
+            border: 1px solid var(--border-color); border-radius: 8px; padding: 8px;
         }
         
         .station-title {
-            background: transparent;
-            color: var(--accent-color);
-            font-weight: 700;
-            font-size: 14px;
-            padding: 2px 2px 6px 2px;
-            margin-bottom: 6px;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            gap: 4px;
+            background: transparent; color: var(--accent-color); font-weight: 700;
+            font-size: 14px; padding: 2px 2px 6px 2px; margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 4px;
         }
 
-        .board-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 6px;
-        }
+        .board-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 
-        @media (min-width: 1024px) {
-            .board-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-        }
-
+        @media (min-width: 1024px) { .board-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
         @media (max-width: 768px) {
-            .board-grid {
-                grid-template-columns: 1fr;
-            }
-            .header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 6px;
-            }
-            .header-right {
-                width: 100%;
-                justify-content: space-between;
-            }
-            .info-panel {
-                text-align: left;
-            }
+            .board-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; align-items: flex-start; gap: 6px; }
+            .header-right { width: 100%; justify-content: space-between; }
+            .info-panel { text-align: left; width: 100%; }
         }
 
         .route-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 6px 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-radius: 6px;
-            box-sizing: border-box;
-            transition: transform 0.15s ease, border-color 0.2s, box-shadow 0.2s;
-            cursor: pointer;
-            gap: 4px;
+            background: var(--card-bg); border: 1px solid var(--border-color); padding: 6px 8px;
+            display: flex; justify-content: space-between; align-items: center; border-radius: 6px;
+            box-sizing: border-box; transition: transform 0.15s ease, border-color 0.2s, box-shadow 0.2s;
+            cursor: pointer; gap: 4px;
         }
-        
-        .route-card:hover {
-            border-color: rgba(245, 158, 11, 0.5);
-            transform: translateY(-1px);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
+        .route-card:hover { border-color: rgba(245, 158, 11, 0.5); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
 
-        /* 點擊卡片更新時的閃爍動畫 */
         .route-card.updating {
-            border-color: var(--accent-color);
-            opacity: 0.7;
-            pointer-events: none;
+            border-color: var(--accent-color); opacity: 0.7; pointer-events: none;
             animation: pulse 1s infinite alternate;
         }
 
@@ -299,231 +216,62 @@
             100% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
         }
 
-        .route-info {
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            margin-right: 4px;
-            flex: 1;
-            min-width: 0;
-        }
+        .route-info { display: flex; flex-direction: column; overflow: hidden; margin-right: 4px; flex: 1; min-width: 0; }
+        .route-header-line { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+        .route-num { font-size: 15px; font-weight: 700; color: var(--text-main); letter-spacing: 0.2px; line-height: 1.1; }
         
-        .route-header-line {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            flex-wrap: wrap;
-        }
-        
-        .route-num {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--text-main);
-            letter-spacing: 0.2px;
-            line-height: 1.1;
-        }
-        
-        .company-badge {
-            font-size: 9px;
-            padding: 1px 4px;
-            border-radius: 3px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-        }
+        .company-badge { font-size: 9px; padding: 1px 4px; border-radius: 3px; font-weight: 700; letter-spacing: 0.3px; }
         .badge-kmb { background: var(--badge-kmb); color: #fff; }
         .badge-ctb { background: var(--badge-ctb); color: #fff; }
         .badge-gmb { background: var(--badge-gmb); color: #fff; }
 
-        .energy-bar-container {
-            width: 75px;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 3px;
-            overflow: hidden;
-            margin-top: 3px;
-            margin-left: auto;
-        }
-        .energy-bar-fill {
-            height: 100%;
-            border-radius: 3px;
-            transition: width 0.3s ease;
-        }
+        .energy-bar-container { width: 75px; height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 3px; overflow: hidden; margin-top: 3px; margin-left: auto; }
+        .energy-bar-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
         
         .eta-time {
-            color: #4ade80;
-            font-weight: 700;
-            font-size: 12px;
-            text-align: right;
-            white-space: nowrap; 
-            flex-shrink: 0;
-            max-width: 65%; 
-            overflow-x: auto; 
-            scrollbar-width: none;
-            -ms-overflow-style: none;
+            color: #4ade80; font-weight: 700; font-size: 12px; text-align: right;
+            white-space: nowrap; flex-shrink: 0; max-width: 65%; overflow-x: auto;
+            scrollbar-width: none; -ms-overflow-style: none;
         }
-        .eta-time::-webkit-scrollbar {
-            display: none;
-        }
-        
-        .eta-exact {
-            font-size: 10px;
-            color: var(--text-muted);
-            font-weight: normal;
-        }
-        
-        .loading-text { 
-            text-align: center; 
-            color: var(--text-muted); 
-            padding: 30px; 
-            font-size: 13px;
-        }
+        .eta-time::-webkit-scrollbar { display: none; }
+        .eta-exact { font-size: 10px; color: var(--text-muted); font-weight: normal; }
+        .loading-text { text-align: center; color: var(--text-muted); padding: 30px; font-size: 13px; }
 
-        .settings-container {
-            max-width: 600px;
-            margin: auto;
-            padding-bottom: 30px;
-            -webkit-overflow-scrolling: touch;
-        }
-        
-        .settings-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 10px 14px;
-            border-radius: 10px;
-        }
-        
+        .settings-container { max-width: 600px; margin: auto; padding-bottom: 30px; -webkit-overflow-scrolling: touch; }
+        .settings-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; background: var(--card-bg); border: 1px solid var(--border-color); padding: 10px 14px; border-radius: 10px; }
         h3 { margin: 0; color: var(--accent-color); font-size: 15px; }
         .settings-version { font-size: 11px; color: var(--text-muted); }
 
-        .form-group { 
-            margin-bottom: 10px; 
-            display: flex; 
-            align-items: center; 
-            gap: 6px; 
-            flex-wrap: wrap; 
-        }
-        
-        .form-group label {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-        
+        .form-group { margin-bottom: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .form-group label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
         .form-group input[type="number"], .form-group select { 
-            width: 100%; 
-            padding: 10px; 
-            background: var(--bg-color); 
-            color: var(--text-main); 
-            border: 1px solid var(--border-color); 
-            border-radius: 8px; 
-            -webkit-appearance: none; 
-            font-size: 14px;
-            font-family: inherit;
+            width: 100%; padding: 10px; background: var(--bg-color); color: var(--text-main); 
+            border: 1px solid var(--border-color); border-radius: 8px; -webkit-appearance: none; font-size: 14px; font-family: inherit;
         }
-        
-        .form-group input[type="checkbox"] { 
-            width: 18px; 
-            height: 18px; 
-            margin: 0; 
-            cursor: pointer; 
-            accent-color: var(--accent-color);
-        }
-        
-        .stop-list-container { 
-            max-height: 150px; 
-            overflow-y: auto; 
-            background: var(--bg-color); 
-            border: 1px solid var(--border-color); 
-            padding: 4px; 
-            margin-bottom: 12px; 
-            border-radius: 8px; 
-            -webkit-overflow-scrolling: touch; 
-        }
-        
-        .stop-item { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            padding: 8px 10px; 
-            border-bottom: 1px solid var(--border-color); 
-            font-size: 12px; 
-        }
-        
+        .form-group input[type="checkbox"] { width: 18px; height: 18px; margin: 0; cursor: pointer; accent-color: var(--accent-color); }
+        .stop-list-container { max-height: 150px; overflow-y: auto; background: var(--bg-color); border: 1px solid var(--border-color); padding: 4px; margin-bottom: 12px; border-radius: 8px; -webkit-overflow-scrolling: touch; }
+        .stop-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--border-color); font-size: 12px; }
         .stop-item:last-child { border-bottom: none; }
         
         .btn-delete { 
-            background: rgba(239, 68, 68, 0.15); 
-            color: #f87171; 
-            border: 1px solid rgba(239, 68, 68, 0.3); 
-            padding: 4px 10px; 
-            cursor: pointer; 
-            border-radius: 6px; 
-            font-size: 11px; 
-            font-weight: 600;
-            -webkit-appearance: none; 
-            transition: all 0.2s;
+            background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 4px 10px; cursor: pointer; border-radius: 6px; font-size: 11px; font-weight: 600;
+            -webkit-appearance: none; transition: all 0.2s;
         }
-        .btn-delete:hover {
-            background: #ef4444;
-            color: #fff;
-        }
+        .btn-delete:hover { background: #ef4444; color: #fff; }
 
-        #mapContainer { 
-            display: none; 
-            margin-top: 10px; 
-            border: 1px solid var(--border-color); 
-            padding: 4px; 
-            background: var(--bg-color); 
-            border-radius: 8px; 
-        }
-        
+        #mapContainer { display: none; margin-top: 10px; border: 1px solid var(--border-color); padding: 4px; background: var(--bg-color); border-radius: 8px; }
         #map { height: 180px; width: 100%; background: #1a1a1a; z-index: 1; border-radius: 6px; }
         .leaflet-control-zoom { display: none; }
         
-        .btn-action {
-            background: var(--accent-color); 
-            color: #000; 
-            border: none; 
-            width: 100%; 
-            padding: 12px; 
-            font-weight: 700; 
-            border-radius: 8px; 
-            cursor: pointer; 
-            font-size: 15px; 
-            -webkit-appearance: none; 
-            text-align: center;
-            transition: background 0.2s;
-        }
-        .btn-action:hover {
-            background: var(--accent-hover);
-        }
-        
-        .btn-secondary {
-            background: var(--border-color); 
-            color: var(--text-main); 
-            border: none; 
-            padding: 12px; 
-            border-radius: 8px; 
-            cursor: pointer; 
-            font-size: 15px; 
-            font-weight: 600;
-            -webkit-appearance: none; 
-            text-align: center; 
-            flex: 1;
-            transition: background 0.2s;
-        }
-        .btn-secondary:hover {
-            background: #334155;
-        }
+        .btn-action { background: var(--accent-color); color: #000; border: none; width: 100%; padding: 12px; font-weight: 700; border-radius: 8px; cursor: pointer; font-size: 15px; -webkit-appearance: none; text-align: center; transition: background 0.2s; }
+        .btn-action:hover { background: var(--accent-hover); }
+        .btn-secondary { background: var(--border-color); color: var(--text-main); border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: 600; -webkit-appearance: none; text-align: center; flex: 1; transition: background 0.2s; }
+        .btn-secondary:hover { background: #334155; }
     </style>
 </head>
 <body>
 
-    <!-- 主頁面看板 -->
     <div id="mainView" class="view-section active">
         <div class="container">
             <div id="pullRefreshIndicator">⬇️ 下拉即可重新整理</div>
@@ -531,13 +279,17 @@
             <div class="header">
                 <div class="header-title-area">
                     <h2>🚏 綜合巴士、小巴與回收點資訊版</h2>
-                    <span class="version-tag" id="appVersionMain">v1.8.37</span>
+                    <span class="version-tag" id="appVersionMain">v1.8.58</span>
                 </div>
                 <div class="header-right">
                     <div class="info-panel">
                         <div id="updateTime">--/--/---- (--) --:--:--</div>
                         <div class="holiday-info" id="holidayText">公眾假期載入中...</div>
                         <div class="weather-info" id="weatherText">氣溫載入中...</div>
+                        
+                        <div id="marqueeBox" class="marquee-container">
+                            <div id="marqueeContent" class="marquee-content">--</div>
+                        </div>
                     </div>
                     <button type="button" class="settings-btn" onclick="switchView('settings')">⚙️ 設定</button>
                 </div>
@@ -560,7 +312,6 @@
         </div>
     </div>
 
-    <!-- 路線詳細資料頁面 -->
     <div id="routeDetailView" class="view-section">
         <div class="container">
             <div class="header">
@@ -578,12 +329,11 @@
         </div>
     </div>
 
-    <!-- 設定頁面 -->
     <div id="settingsView" class="view-section">
         <div class="settings-container">
             <div class="settings-header">
                 <h3>⚙️ 系統設定</h3>
-                <span class="settings-version" id="appVersionSettings">v1.8.37</span>
+                <span class="settings-version" id="appVersionSettings">v1.8.58</span>
             </div>
             
             <div style="background:var(--card-bg); border: 1px solid var(--border-color); padding:12px; border-radius:10px; margin-bottom:12px;">
@@ -639,7 +389,7 @@
     </div>
 
     <script>
-        var APP_VERSION = "v1.8.37";
+        var APP_VERSION = "v1.8.58";
 
         var targetGroups = []; 
         var gpsGroups = []; 
@@ -664,7 +414,35 @@
         var boardFilterQuery = ''; 
         var globalRouteCache = { kmb: [], ctb: [] };
         var lastRecycleFetchTime = null; 
-        var currentDetailRoute = null;
+
+        var hkoStations = [
+            { name: '香港天文台', lat: 22.302, lon: 114.174 },
+            { name: '京士柏', lat: 22.312, lon: 114.173 },
+            { name: '黃竹坑', lat: 22.248, lon: 114.174 },
+            { name: '打鼓嶺', lat: 22.528, lon: 114.156 },
+            { name: '流浮山', lat: 22.469, lon: 113.983 },
+            { name: '大埔', lat: 22.448, lon: 114.177 },
+            { name: '沙田', lat: 22.402, lon: 114.210 },
+            { name: '屯門', lat: 22.386, lon: 113.977 },
+            { name: '將軍澳', lat: 22.315, lon: 114.256 },
+            { name: '葵涌', lat: 22.357, lon: 114.126 },
+            { name: '青衣', lat: 22.344, lon: 114.110 },
+            { name: '荃灣', lat: 22.375, lon: 114.115 },
+            { name: '赤鱲角', lat: 22.309, lon: 113.921 },
+            { name: '長洲', lat: 22.201, lon: 114.026 },
+            { name: '坪洲', lat: 22.291, lon: 114.043 },
+            { name: '九龍城', lat: 22.335, lon: 114.185 },
+            { name: '觀塘', lat: 22.318, lon: 114.225 },
+            { name: '深水埗', lat: 22.336, lon: 114.137 },
+            { name: '黃大仙', lat: 22.341, lon: 114.194 },
+            { name: '赤柱', lat: 22.214, lon: 114.218 },
+            { name: '石崗', lat: 22.436, lon: 114.084 },
+            { name: '上水', lat: 22.502, lon: 114.111 },
+            { name: '西貢', lat: 22.375, lon: 114.274 },
+            { name: '筲箕灣', lat: 22.282, lon: 114.236 },
+            { name: '跑馬地', lat: 22.270, lon: 114.184 },
+            { name: '香港公園', lat: 22.278, lon: 114.162 }
+        ];
 
         var cheungFatRecycleData = {
             name: "長發廣場 (2樓往長安邨通道)",
@@ -725,6 +503,7 @@
                     } else {
                         fetchAllETAs();
                         fetchWeather();
+                        fetchWeatherWarningsAndSwt();
                     }
 
                     setTimeout(function() {
@@ -777,210 +556,185 @@
             xhr.send();
         }
 
-        // 修改更新單一卡片的邏輯
+        function fetchRecycleHtml(targetUrl, callback) {
+            var proxyChain = [
+                { type: 'json_allorigins', url: "https://api.allorigins.win/get?url=" + encodeURIComponent(targetUrl) + "&_t=" + new Date().getTime() },
+                { type: 'raw', url: "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(targetUrl) },
+                { type: 'raw', url: "https://thingproxy.freeboard.io/fetch/" + encodeURIComponent(targetUrl) },
+                { type: 'raw', url: "https://corsproxy.io/?" + encodeURIComponent(targetUrl) }
+            ];
+
+            var isValidHtml = function(text) {
+                if (!text || text.length < 300) return false;
+                var low = text.toLowerCase();
+                if (low.indexOf('just a moment') !== -1 || low.indexOf('cloudflare') !== -1 || low.indexOf('challenge-running') !== -1) {
+                    return false;
+                }
+                return true;
+            };
+
+            var tryNext = function(index) {
+                if (index >= proxyChain.length) {
+                    callback(new Error("所有公共代理均受阻"), null);
+                    return;
+                }
+                
+                var p = proxyChain[index];
+                if (p.type === 'json_allorigins') {
+                    httpGet(p.url, function(err, jsonResp) {
+                        if (!err && jsonResp && jsonResp.contents && isValidHtml(jsonResp.contents)) {
+                            callback(null, jsonResp.contents);
+                        } else {
+                            tryNext(index + 1);
+                        }
+                    });
+                } else {
+                    httpGetText(p.url, function(err, rawText) {
+                        if (!err && isValidHtml(rawText)) {
+                            callback(null, rawText);
+                        } else {
+                            tryNext(index + 1);
+                        }
+                    });
+                }
+            };
+
+            tryNext(0);
+        }
+
+        function parseRecycleHtml(htmlText) {
+            if (!htmlText) return { globalTime: "--", bins: [] };
+
+            var globalTime = "--";
+            
+            var classMatch = htmlText.match(/class=["'][^"']*updatedat[^"']*["'][^>]*>([\s\S]*?)<\/[a-z0-9]+>/i);
+            if (classMatch && classMatch[1]) {
+                var cleaned1 = classMatch[1].replace(/<[^>]+>/g, '').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+                if (cleaned1 && cleaned1 !== "--") globalTime = cleaned1;
+            }
+
+            if (globalTime === "--") {
+                var dateMatch = htmlText.match(/(\d{2,4}[-\/]\d{1,2}[-\/]\d{2,4}\s+\d{1,2}:\d{2}(?::\d{2})?)/);
+                if (dateMatch && dateMatch[1]) {
+                    globalTime = dateMatch[1].trim();
+                }
+            }
+
+            var binsFound = [];
+            try {
+                var parser = new DOMParser();
+                var doc = parser.parseFromString(htmlText, 'text/html');
+                var allEls = doc.body ? doc.body.querySelectorAll('*') : [];
+
+                for (var i = 0; i < allEls.length; i++) {
+                    var el = allEls[i];
+                    var text = (el.textContent || "").trim();
+                    
+                    var statusText = "";
+                    if (text.indexOf('維修中') !== -1 || text.toUpperCase().indexOf('MAINTENANCE') !== -1) statusText = '維修中';
+                    else if (text.indexOf('快將滿溢') !== -1) statusText = '快將滿溢';
+                    else if (text.indexOf('已滿') !== -1) statusText = '已滿';
+                    else if (text.indexOf('提供服務') !== -1) statusText = '提供服務';
+
+                    if (statusText && el.children.length <= 1) {
+                        var card = el.closest('.node--type-machine, .compartment, tr, .views-row, li, .card, .machine-item, .tab-pane, .field, div');
+                        if (card && !card.hasAttribute('data-parsed-bin')) {
+                            card.setAttribute('data-parsed-bin', 'true');
+                            var cardText = (card.textContent || "").replace(/\u00A0/g, ' ');
+                            
+                            var binType = "回收物";
+                            if (cardText.indexOf('廢紙') !== -1) binType = '廢紙';
+                            else if (cardText.indexOf('金屬') !== -1) binType = '金屬';
+                            else if (cardText.indexOf('塑膠') !== -1) binType = '塑膠';
+                            else if (cardText.indexOf('玻璃') !== -1) binType = '玻璃';
+                            
+                            var binUpdateTime = globalTime;
+                            var localUpdated = card.querySelector('.updatedat');
+                            if (localUpdated) {
+                                var lTxt = (localUpdated.textContent || "").replace(/<[^>]+>/g, '').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+                                if (lTxt) binUpdateTime = lTxt;
+                            }
+
+                            var numStr = (binsFound.length + 1 < 10) ? ("0" + (binsFound.length + 1)) : (binsFound.length + 1);
+                            binsFound.push({
+                                category: "智能回收箱" + numStr,
+                                type: binType,
+                                overflow: statusText,
+                                updatedat: binUpdateTime
+                            });
+                        }
+                    }
+                }
+            } catch(e) {}
+
+            return { globalTime: globalTime, bins: binsFound };
+        }
+
         function updateSingleRecycleBin(cardElement, binCategory) {
-            // 標記卡片為更新中
             cardElement.classList.add('updating');
             
-            // 找到該卡片的狀態文字區域，顯示正在更新
             var statusDiv = cardElement.querySelector('.eta-exact');
-            var originalStatusHtml = statusDiv.innerHTML;
-            statusDiv.innerHTML = '⏳ 擷取中...';
+            var originalStatusHtml = statusDiv ? statusDiv.innerHTML : '';
+            if (statusDiv) statusDiv.innerHTML = '⏳ 擷取中...';
 
-            var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(cheungFatRecycleData.sourceUrl);
-            
-            httpGetText(proxyUrl, function(err, htmlText) {
+            fetchRecycleHtml(cheungFatRecycleData.sourceUrl, function(err, htmlText) {
+                cardElement.classList.remove('updating');
                 if (err || !htmlText) {
-                    // 如果失敗，恢復原本狀態
-                    cardElement.classList.remove('updating');
-                    statusDiv.innerHTML = originalStatusHtml;
+                    if (statusDiv) statusDiv.innerHTML = originalStatusHtml;
                     return;
                 }
 
-                var nowObj = new Date();
-                var yyyy = nowObj.getFullYear();
-                var mm = ('0' + (nowObj.getMonth() + 1)).slice(-2);
-                var dd = ('0' + nowObj.getDate()).slice(-2);
-                var hh = ('0' + nowObj.getHours()).slice(-2);
-                var min = ('0' + nowObj.getMinutes()).slice(-2);
-                var ss = ('0' + nowObj.getSeconds()).slice(-2);
-                var nowFetchTimeStr = yyyy + '-' + mm + '-' + dd + ' ' + hh + ':' + min + ':' + ss;
-
-                var parser = new DOMParser();
-                var doc = parser.parseFromString(htmlText, 'text/html');
+                var parsedData = parseRecycleHtml(htmlText);
                 
-                var bodyText = (doc.body.textContent || "").replace(/\u00A0/g, ' ');
-                var allDates = bodyText.match(/\d{4}[-/年]\d{1,2}[-/月]\d{1,2}(?:\s+\d{2}:\d{2}(?::\d{2})?)?/g) || [];
-
-                var machineNodes = doc.querySelectorAll('.node--type-machine');
-                if (machineNodes.length === 0) {
-                    machineNodes = doc.querySelectorAll('.compartment');
-                }
-                
-                var targetNodes = [];
-                if (machineNodes.length > 0) {
-                    targetNodes = Array.prototype.slice.call(machineNodes);
-                } else {
-                    var allElements = doc.querySelectorAll('td, div, li, span');
-                    for (var i = 0; i < allElements.length; i++) {
-                        var elText = allElements[i].textContent || "";
-                        if (elText.indexOf('提供服務') !== -1 || elText.indexOf('維修中') !== -1 || elText.indexOf('已滿') !== -1) {
-                            if (!allElements[i].children.length || allElements[i].tagName === 'TD') {
-                                var parent = allElements[i].closest('tr, .tab-pane, fieldset, div.row, div') || allElements[i].parentNode;
-                                if (targetNodes.indexOf(parent) === -1) {
-                                    targetNodes.push(parent);
+                if (parsedData.bins && parsedData.bins.length > 0) {
+                    for (var i = 0; i < parsedData.bins.length; i++) {
+                        var pb = parsedData.bins[i];
+                        if (pb.category === binCategory) {
+                            for (var bi = 0; bi < cheungFatRecycleData.bins.length; bi++) {
+                                if (cheungFatRecycleData.bins[bi].category === binCategory) {
+                                    cheungFatRecycleData.bins[bi].overflow = pb.overflow;
+                                    cheungFatRecycleData.bins[bi].updatedat = pb.updatedat;
+                                    cheungFatRecycleData.bins[bi].type = pb.type;
+                                    break;
                                 }
                             }
+                            break;
+                        }
+                    }
+                } else if (parsedData.globalTime !== "--") {
+                    for (var bi2 = 0; bi2 < cheungFatRecycleData.bins.length; bi2++) {
+                        if (cheungFatRecycleData.bins[bi2].category === binCategory) {
+                            cheungFatRecycleData.bins[bi2].updatedat = parsedData.globalTime;
+                            break;
                         }
                     }
                 }
 
-                var globalCounter = 1;
-                for (var n = 0; n < targetNodes.length; n++) {
-                    var node = targetNodes[n];
-                    var nodeText = (node.textContent || "").replace(/\u00A0/g, ' ');
-                    
-                    var statusText = "提供服務";
-                    if (nodeText.indexOf('維修中') !== -1 || nodeText.toUpperCase().indexOf('MAINTENANCE') !== -1) statusText = '維修中';
-                    else if (nodeText.indexOf('已滿') !== -1) statusText = '已滿';
-                    else if (nodeText.indexOf('快將滿溢') !== -1) statusText = '快將滿溢';
-
-                    if (nodeText.indexOf('提供服務') === -1 && statusText === "提供服務") {
-                        continue;
-                    }
-
-                    var updateTimeStr = nowFetchTimeStr;
-                    var timeMatch = nodeText.match(/(?:最後更新|Last update|更新)[^\d]*(\d{4}[-/年]\d{1,2}[-/月]\d{1,2}(?:\s+\d{2}:\d{2}(?::\d{2})?)?)/i);
-                    if (timeMatch && timeMatch[1]) {
-                        updateTimeStr = timeMatch[1].trim();
-                    } else if (allDates[globalCounter - 1]) {
-                        updateTimeStr = allDates[globalCounter - 1].trim(); 
-                    }
-
-                    var binType = "回收物";
-                    if (nodeText.indexOf('廢紙') !== -1) binType = '廢紙';
-                    else if (nodeText.indexOf('金屬') !== -1) binType = '金屬';
-                    else if (nodeText.indexOf('塑膠') !== -1) binType = '塑膠';
-                    else if (nodeText.indexOf('玻璃') !== -1) binType = '玻璃';
-
-                    var numStr = globalCounter < 10 ? ("0" + globalCounter) : globalCounter;
-                    var currentCategory = "智能回收箱" + numStr;
-
-                    // 如果找到我們點擊的那個箱子，就更新資料陣列並重繪
-                    if (currentCategory === binCategory) {
-                        for (var bi = 0; bi < cheungFatRecycleData.bins.length; bi++) {
-                            if (cheungFatRecycleData.bins[bi].category === binCategory) {
-                                cheungFatRecycleData.bins[bi].overflow = statusText;
-                                cheungFatRecycleData.bins[bi].updatedat = updateTimeStr;
-                                cheungFatRecycleData.bins[bi].type = binType;
-                                break;
-                            }
-                        }
-                        
-                        lastRecycleFetchTime = new Date();
-                        // 解除更新中狀態，並重新渲染整個回收面板
-                        cardElement.classList.remove('updating');
-                        renderRecycleTab();
-                        return; // 更新完畢直接離開
-                    }
-                    
-                    globalCounter++;
-                }
-
-                // 如果跑完了都沒找到 (可能網頁結構大變)，還是要解除更新中狀態並還原
-                cardElement.classList.remove('updating');
-                statusDiv.innerHTML = originalStatusHtml;
+                lastRecycleFetchTime = new Date();
+                renderRecycleTab();
             });
         }
 
-        // 全局重新整理回收點資料 (下拉時使用)
         function fetchAndParseRecycleData() {
-            var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(cheungFatRecycleData.sourceUrl);
-            
-            httpGetText(proxyUrl, function(err, htmlText) {
-                var nowFetchTimeStr = "";
-                var nowObj = new Date();
-                var yyyy = nowObj.getFullYear();
-                var mm = ('0' + (nowObj.getMonth() + 1)).slice(-2);
-                var dd = ('0' + nowObj.getDate()).slice(-2);
-                var hh = ('0' + nowObj.getHours()).slice(-2);
-                var min = ('0' + nowObj.getMinutes()).slice(-2);
-                var ss = ('0' + nowObj.getSeconds()).slice(-2);
-                nowFetchTimeStr = yyyy + '-' + mm + '-' + dd + ' ' + hh + ':' + min + ':' + ss;
-
+            fetchRecycleHtml(cheungFatRecycleData.sourceUrl, function(err, htmlText) {
                 if (!err && htmlText) {
-                    var parser = new DOMParser();
-                    var doc = parser.parseFromString(htmlText, 'text/html');
-                    
-                    var binsList = [];
-                    var globalCounter = 1;
+                    var parsedData = parseRecycleHtml(htmlText);
 
-                    var bodyText = (doc.body.textContent || "").replace(/\u00A0/g, ' ');
-                    var allDates = bodyText.match(/\d{4}[-/年]\d{1,2}[-/月]\d{1,2}(?:\s+\d{2}:\d{2}(?::\d{2})?)?/g) || [];
-
-                    var machineNodes = doc.querySelectorAll('.node--type-machine');
-                    
-                    if (machineNodes.length === 0) {
-                        machineNodes = doc.querySelectorAll('.compartment');
-                    }
-                    
-                    var targetNodes = [];
-                    if (machineNodes.length > 0) {
-                        targetNodes = Array.prototype.slice.call(machineNodes);
+                    if (parsedData.bins && parsedData.bins.length > 0) {
+                        cheungFatRecycleData.bins = parsedData.bins;
+                    } else if (parsedData.globalTime !== "--") {
+                        for (var b = 0; b < cheungFatRecycleData.bins.length; b++) {
+                            cheungFatRecycleData.bins[b].updatedat = parsedData.globalTime;
+                        }
                     } else {
-                        var allElements = doc.querySelectorAll('td, div, li, span');
-                        for (var i = 0; i < allElements.length; i++) {
-                            var elText = allElements[i].textContent || "";
-                            if (elText.indexOf('提供服務') !== -1 || elText.indexOf('維修中') !== -1 || elText.indexOf('已滿') !== -1) {
-                                if (!allElements[i].children.length || allElements[i].tagName === 'TD') {
-                                    var parent = allElements[i].closest('tr, .tab-pane, fieldset, div.row, div') || allElements[i].parentNode;
-                                    if (targetNodes.indexOf(parent) === -1) {
-                                        targetNodes.push(parent);
-                                    }
-                                }
-                            }
+                        for (var b3 = 0; b3 < cheungFatRecycleData.bins.length; b3++) {
+                            cheungFatRecycleData.bins[b3].updatedat = "動態載入中";
                         }
                     }
-
-                    for (var n = 0; n < targetNodes.length; n++) {
-                        var node = targetNodes[n];
-                        var nodeText = (node.textContent || "").replace(/\u00A0/g, ' ');
-                        
-                        var statusText = "提供服務";
-                        if (nodeText.indexOf('維修中') !== -1 || nodeText.toUpperCase().indexOf('MAINTENANCE') !== -1) statusText = '維修中';
-                        else if (nodeText.indexOf('已滿') !== -1) statusText = '已滿';
-                        else if (nodeText.indexOf('快將滿溢') !== -1) statusText = '快將滿溢';
-
-                        if (nodeText.indexOf('提供服務') === -1 && statusText === "提供服務") {
-                            continue;
-                        }
-
-                        var updateTimeStr = nowFetchTimeStr;
-                        var timeMatch = nodeText.match(/(?:最後更新|Last update|更新)[^\d]*(\d{4}[-/年]\d{1,2}[-/月]\d{1,2}(?:\s+\d{2}:\d{2}(?::\d{2})?)?)/i);
-                        if (timeMatch && timeMatch[1]) {
-                            updateTimeStr = timeMatch[1].trim();
-                        } else if (allDates[binsList.length]) {
-                            updateTimeStr = allDates[binsList.length].trim(); 
-                        }
-
-                        var binType = "回收物";
-                        if (nodeText.indexOf('廢紙') !== -1) binType = '廢紙';
-                        else if (nodeText.indexOf('金屬') !== -1) binType = '金屬';
-                        else if (nodeText.indexOf('塑膠') !== -1) binType = '塑膠';
-                        else if (nodeText.indexOf('玻璃') !== -1) binType = '玻璃';
-
-                        var numStr = globalCounter < 10 ? ("0" + globalCounter) : globalCounter;
-                        binsList.push({
-                            category: "智能回收箱" + numStr,
-                            type: binType,
-                            overflow: statusText,
-                            updatedat: updateTimeStr
-                        });
-                        globalCounter++;
-                    }
-
-                    if (binsList.length > 0) {
-                        cheungFatRecycleData.bins = binsList;
+                } else {
+                    for (var b2 = 0; b2 < cheungFatRecycleData.bins.length; b2++) {
+                        cheungFatRecycleData.bins[b2].overflow = "網路連線受阻";
+                        cheungFatRecycleData.bins[b2].updatedat = "無回應";
                     }
                 }
                 lastRecycleFetchTime = new Date(); 
@@ -1159,6 +913,20 @@
             return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
         }
 
+        function getNearestWeatherStation(lat, lon) {
+            if (lat === null || lon === null) return null;
+            var minD = 9999;
+            var nearest = null;
+            for (var i = 0; i < hkoStations.length; i++) {
+                var d = getDistance(lat, lon, hkoStations[i].lat, hkoStations[i].lon);
+                if (d < minD) {
+                    minD = d;
+                    nearest = hkoStations[i].name;
+                }
+            }
+            return nearest;
+        }
+
         function getGroupMinDistance(kmbStops, ctbStops, lat, lon) {
             if (lat === null || lon === null) return 9999;
             var minD = 9999;
@@ -1248,6 +1016,8 @@
             leafletMap.setView([lat, lon]);
             var modeText = (mode === 'manual') ? '🖐 手動定位' : '📡 自動GPS';
             document.getElementById('gpsStatusText').innerText = '狀態: ' + modeText + ' (' + lat.toFixed(4) + ', ' + lon.toFixed(4) + ')';
+            
+            fetchWeather();
         }
 
         function triggerGPSLocation() {
@@ -1269,11 +1039,12 @@
                     localStorage.setItem('bus_savedLat', savedLat);
                     localStorage.setItem('bus_savedLon', savedLon);
                     localStorage.setItem('bus_locationMode', 'gps');
+                    
+                    fetchWeather();
                     if (currentTab !== 'R') {
                         fetchAllETAs();
                     }
                 }, function(err) {
-                    // 略過錯誤，退回使用快取座標
                 }, { timeout: 10000, maximumAge: 60000 });
             }
         }
@@ -1281,28 +1052,117 @@
         function fetchWeather() {
             var weatherEl = document.getElementById('weatherText');
             httpGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc', function(err, data) {
-                if (err || !data) {
-                    weatherEl.innerText = '';
-                    return;
-                }
-                var tempStr = '', humidityStr = '';
-                if (data.temperature && data.temperature.data) {
+                if (err || !data) { weatherEl.innerHTML = ''; return; }
+                
+                var targetStation = (useLocation && savedLat && savedLon) ? getNearestWeatherStation(savedLat, savedLon) : '香港天文台';
+                if (!targetStation) targetStation = '香港天文台';
+
+                var tempStr = '', humidityStr = '', actualStation = targetStation;
+                
+                if (data.temperature && data.temperature.data && data.temperature.data.length > 0) {
+                    var tObj = null;
                     for (var i = 0; i < data.temperature.data.length; i++) {
-                        if (data.temperature.data[i].place === '香港天文台') {
-                            tempStr = data.temperature.data[i].value + '°C';
+                        if (data.temperature.data[i].place === targetStation) {
+                            tObj = data.temperature.data[i];
                             break;
                         }
                     }
+                    if (!tObj) {
+                        for (var j = 0; j < data.temperature.data.length; j++) {
+                            if (data.temperature.data[j].place === '香港天文台') {
+                                tObj = data.temperature.data[j];
+                                break;
+                            }
+                        }
+                        if (!tObj) tObj = data.temperature.data[0];
+                    }
+                    if (tObj && tObj.value !== undefined) {
+                        tempStr = tObj.value + '°C';
+                        actualStation = tObj.place;
+                    }
                 }
-                if (data.humidity && data.humidity.data) {
-                    for (var j = 0; j < data.humidity.data.length; j++) {
-                        if (data.humidity.data[j].place === '香港天文台') {
-                            humidityStr = '濕度 ' + data.humidity.data[j].value + '%';
+                
+                if (data.humidity && data.humidity.data && data.humidity.data.length > 0) {
+                    var hObj = null;
+                    for (var k = 0; k < data.humidity.data.length; k++) {
+                        if (data.humidity.data[k].place === actualStation) {
+                            hObj = data.humidity.data[k];
                             break;
                         }
                     }
+                    if (!hObj) {
+                        for (var m = 0; m < data.humidity.data.length; m++) {
+                            if (data.humidity.data[m].place === '香港天文台') {
+                                hObj = data.humidity.data[m];
+                                break;
+                            }
+                        }
+                        if (!hObj) hObj = data.humidity.data[0];
+                    }
+                    if (hObj && hObj.value !== undefined) humidityStr = '濕度 ' + hObj.value + '%';
                 }
-                weatherEl.innerText = (tempStr || humidityStr) ? ('氣溫 ' + tempStr + '  ' + humidityStr) : '氣溫資料暫不可用';
+                
+                var locationLabel = (useLocation && savedLat && savedLon) ? ('📍' + actualStation) : actualStation;
+                var baseText = (tempStr || humidityStr) ? (locationLabel + ': ' + tempStr + '  ' + humidityStr) : '氣溫資料暫不可用';
+                
+                var iconContainer = document.getElementById('warningIconContainer');
+                var iconHtml = iconContainer ? iconContainer.outerHTML : '';
+                weatherEl.innerHTML = baseText + iconHtml;
+            });
+        }
+
+        // 🛠️ v1.8.58：將天氣警告改以香港天文台官方圖示呈現
+        function fetchWeatherWarningsAndSwt() {
+            httpGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc', function(err, data) {
+                var weatherEl = document.getElementById('weatherText');
+                var iconHtmlList = [];
+                
+                if (!err && data) {
+                    var keys = Object.keys(data);
+                    for (var i = 0; i < keys.length; i++) {
+                        var codeKey = keys[i];
+                        var wObj = data[codeKey];
+                        if (wObj && wObj.code) {
+                            var lowerCode = wObj.code.toLowerCase();
+                            var iconUrl = 'https://www.hko.gov.hk/images/HKOWarningIcons/' + lowerCode + '.png';
+                            var warningName = wObj.name || codeKey;
+                            iconHtmlList.push('<img src="' + iconUrl + '" alt="' + warningName + '" title="' + warningName + '" class="warning-icon-img" onerror="this.style.display=\'none\'">');
+                        }
+                    }
+                }
+
+                var existingContainer = document.getElementById('warningIconContainer');
+                if (existingContainer) existingContainer.remove();
+
+                if (iconHtmlList.length > 0) {
+                    var container = document.createElement('span');
+                    container.id = 'warningIconContainer';
+                    container.className = 'warning-icon-container';
+                    container.innerHTML = iconHtmlList.join('');
+                    weatherEl.appendChild(container);
+                }
+            });
+
+            // 特別天氣提示維持走馬燈展示
+            httpGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=swt&lang=tc', function(err, data) {
+                var marqueeBox = document.getElementById('marqueeBox');
+                var marqueeContent = document.getElementById('marqueeContent');
+                if (!err && data && data.swt && data.swt.length > 0) {
+                    var swtList = [];
+                    for (var j = 0; j < data.swt.length; j++) {
+                        var item = data.swt[j];
+                        if (item.desc) {
+                            var updateTimeStr = item.updateTime ? (' (' + new Date(item.updateTime).toLocaleTimeString('zh-HK', { hour12: is12HourFormat, hour: 'numeric', minute: 'numeric' }) + ')') : '';
+                            swtList.push('⚠️ ' + item.desc + updateTimeStr);
+                        }
+                    }
+                    if (swtList.length > 0) {
+                        marqueeContent.innerHTML = swtList.join(' &nbsp;&nbsp;&nbsp;◆&nbsp;&nbsp;&nbsp; ');
+                        marqueeBox.style.display = 'block';
+                        return;
+                    }
+                }
+                marqueeBox.style.display = 'none';
             });
         }
 
@@ -1314,6 +1174,7 @@
             startTimers();
             fetchPublicHolidays();
             fetchWeather();
+            fetchWeatherWarningsAndSwt();
 
             initAutoGPSOnStartup();
 
@@ -1337,7 +1198,11 @@
             updateClockDisplay();
             
             intervalTimer = setInterval(function() { 
-                if (currentTab !== 'R') { fetchAllETAs(); fetchWeather(); }
+                if (currentTab !== 'R') { 
+                    fetchAllETAs(); 
+                    fetchWeather(); 
+                    fetchWeatherWarningsAndSwt();
+                }
             }, updateInterval * 1000);
 
             recycleIntervalTimer = setInterval(function() {
@@ -1416,6 +1281,9 @@
                 } else if (statusText.indexOf('維修中') !== -1) {
                     barColor = '#64748b';
                     fillPercent = '100%';
+                } else if (statusText.indexOf('受阻') !== -1 || statusText.indexOf('連線') !== -1) {
+                    barColor = '#f87171';
+                    fillPercent = '0%';
                 } else {
                     barColor = '#4ade80';
                     fillPercent = '35%';
@@ -1432,7 +1300,6 @@
                     badgeStyle = 'background: #059669; color: #fff;'; 
                 }
                 
-                // 改為呼叫 updateSingleRecycleBin 並且把 bin.category 傳進去
                 recycleHtml += '<div class="route-card" onclick="updateSingleRecycleBin(this, \'' + bin.category + '\')" title="點擊卡片重新抓取此回收箱資料">' +
                     '<div class="route-info">' +
                         '<div class="route-header-line">' +
