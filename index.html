@@ -1693,6 +1693,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     transitPageIdx: 0,
     transitPagePaused: false,
     transitPageTimer: null,
+    transitFetchSeq: 0,
     wxTimer: null,
     newsTimer: null,
     ctbStopCache: {},
@@ -2513,11 +2514,36 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
   /* =========================================================
      9. Public Transit ETA (KMB + Citybus + GMB — No MTR, No Location Banner)
      ========================================================= */
+  function parseIsoMs(str) {
+    if (!str) return NaN;
+    var s = String(str).replace(/^\s+|\s+$/g, '');
+    var m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(?:(Z)|([+-])(\d{2}):?(\d{2}))?$/.exec(s);
+    if (m) {
+      var utcMs = Date.UTC(
+        parseInt(m[1], 10),
+        parseInt(m[2], 10) - 1,
+        parseInt(m[3], 10),
+        parseInt(m[4], 10),
+        parseInt(m[5], 10),
+        parseInt(m[6], 10)
+      );
+      if (m[7] === 'Z') return utcMs;
+      if (m[8]) {
+        var sign = m[8] === '+' ? 1 : -1;
+        var offMin = parseInt(m[9], 10) * 60 + parseInt(m[10], 10);
+        return utcMs - sign * offMin * 60000;
+      }
+      /* Default HK UTC+8 if offset omitted */
+      return utcMs - 8 * 3600000;
+    }
+    return Date.parse(s);
+  }
+
   function buildEtaBadgesFromTimestamps(arr, nowMs) {
     var parsed = [], i;
     for (i = 0; i < arr.length; i++) {
       if (!arr[i] || !arr[i].eta) continue;
-      var etaMs = Date.parse(arr[i].eta);
+      var etaMs = parseIsoMs(arr[i].eta);
       if (isNaN(etaMs)) continue;
       var diffMin = Math.round((etaMs - nowMs) / 60000);
       if (diffMin < -1) continue;
@@ -2698,6 +2724,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
   }
 
   function fetchTransit() {
+    var mySeq = ++state.transitFetchSeq;
     var statusEl = document.getElementById('transitStatus');
     statusEl.className = 'status-tag';
     statusEl.innerHTML = '更新中...';
@@ -2709,6 +2736,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     var transitBuckets = { kmb: [], ctb: [], gmb: [] };
 
     function renderGroupedTransit() {
+      if (mySeq !== state.transitFetchSeq) return;
       var all = [];
       var i;
       for (i = 0; i < transitBuckets.kmb.length; i++) all.push(transitBuckets.kmb[i]);
@@ -2852,16 +2880,17 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
           }
           if (kmbDone === kmbRoutes.length) finishKmb();
         },
-        function () {
+        function (errMsg) {
           kmbDone++;
+          var errHint = (errMsg === 'HTTP 0' || errMsg === 'network error') ? '無法連線（網絡／舊版TLS限制）' : ('暫時無法連線（' + (errMsg || '逾時') + '）');
           kmbRouteRecords.push({
             op: 'kmb',
             opLabel: '九巴',
             route: routeNo,
             dir: 'O',
             dest: '',
-            statusText: '暫時無法連線',
-            stopName: '九巴（離線）',
+            statusText: errHint,
+            stopName: '九巴（連線失敗）',
             dist: 999999,
             etaHtml: '<span class="eta-sub">--</span>'
           });
@@ -2899,7 +2928,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
         var allStops = nearby;
         var stopItems = {}, stopsDone = 0, nextIdx = 0;
 
-        function doneNearbyStops() {
+        function collectCurrentStops() {
           var seenRouteDir = {}, collected = [], ti, ri;
           for (ti = 0; ti < allStops.length; ti++) {
             var list = stopItems[ti] || [];
@@ -2910,6 +2939,12 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
               collected.push(item.rec);
             }
           }
+          return collected;
+        }
+
+        function doneNearbyStops() {
+          if (mySeq !== state.transitFetchSeq) return;
+          var collected = collectCurrentStops();
           if (collected.length === 0) {
             fallbackToManualKmb();
             return;
@@ -2919,12 +2954,13 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
         }
 
         function runNextStop() {
-          if (nextIdx >= allStops.length) return;
+          if (mySeq !== state.transitFetchSeq || nextIdx >= allStops.length) return;
           var sIdx = nextIdx++;
           var stObj = allStops[sIdx];
           xhrGetJson(
             'https://data.etabus.gov.hk/v1/transport/kmb/stop-eta/' + encodeURIComponent(stObj.stop),
             function (data) {
+              if (mySeq !== state.transitFetchSeq) return;
               stopsDone++;
               var items = [];
               if (data && data.data && data.data.length > 0) {
@@ -2959,15 +2995,20 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
                 }
               }
               stopItems[sIdx] = items;
+              if (items.length > 0 && stopsDone < allStops.length) {
+                transitBuckets.kmb = collectCurrentStops();
+                renderGroupedTransit();
+              }
               if (stopsDone === allStops.length) doneNearbyStops();
               else runNextStop();
             },
             function () {
+              if (mySeq !== state.transitFetchSeq) return;
               stopsDone++; stopItems[sIdx] = [];
               if (stopsDone === allStops.length) doneNearbyStops();
               else runNextStop();
             },
-            15000
+            10000
           );
         }
 
@@ -2975,34 +3016,30 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
         for (wi = 0; wi < workers; wi++) runNextStop();
       }
 
-      function loadAllKmbStops(attempt) {
+      function loadAllKmbStops() {
         xhrGetJson(
           'https://data.etabus.gov.hk/v1/transport/kmb/stop',
           function (data) {
+            if (mySeq !== state.transitFetchSeq) return;
             if (data && data.data && data.data.length > 0) {
               state.kmbStopsCache = data.data;
               useStopsList(state.kmbStopsCache);
-            } else if (attempt < 1) {
-              window.setTimeout(function () { loadAllKmbStops(attempt + 1); }, 600);
             } else {
               fallbackToManualKmb();
             }
           },
           function () {
-            if (attempt < 1) {
-              window.setTimeout(function () { loadAllKmbStops(attempt + 1); }, 600);
-            } else {
-              fallbackToManualKmb();
-            }
+            if (mySeq !== state.transitFetchSeq) return;
+            fallbackToManualKmb();
           },
-          30000
+          10000
         );
       }
 
       if (state.kmbStopsCache) {
         useStopsList(state.kmbStopsCache);
       } else {
-        loadAllKmbStops(0);
+        loadAllKmbStops();
       }
     }
 
