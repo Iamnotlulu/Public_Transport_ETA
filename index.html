@@ -305,6 +305,7 @@ html, body {
   -webkit-flex-direction: column;
   flex-direction: column;
   min-height: 0;
+  overflow: hidden;
 }
 
 /* Portrait Layout (Full-Width Vertical Stack Filling 100% Height) */
@@ -369,11 +370,99 @@ html, body {
   overflow: hidden;
 }
 .transit-scroll {
-  -webkit-flex: 1;
-  flex: 1;
+  -webkit-flex: 1 1 0%;
+  flex: 1 1 0%;
   min-height: 0;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
+  position: relative;
+}
+.transit-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.transit-pager {
+  display: none;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  padding: 5px 2px 2px 2px;
+  border-top: 1px solid #1e2d4a;
+  margin-top: 4px;
+}
+.transit-pager.active {
+  display: -webkit-flex;
+  display: flex;
+}
+.pager-dots {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+}
+.pager-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #334155;
+  margin-right: 5px;
+  cursor: pointer;
+}
+.pager-dot.active {
+  width: 18px;
+  border-radius: 4px;
+  background-color: #38bdf8;
+}
+.pager-info {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-left: 4px;
+}
+.pager-controls {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+}
+.pager-controls .btn {
+  margin-left: 4px;
+}
+.stop-group {
+  margin-bottom: 8px;
+}
+.stop-group:last-child {
+  margin-bottom: 0;
+}
+.stop-group-header {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+  background-color: #1a2844;
+  border-left: 3px solid #38bdf8;
+  border-radius: 5px;
+}
+.stop-group-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stop-group-count {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-left: 8px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
 }
 .card-header {
   -webkit-flex-shrink: 0;
@@ -539,7 +628,7 @@ html, body {
   color: #38bdf8;
   margin-left: 6px;
 }
-.cal-table-wrap {
+.daily-cal-wrap {
   -webkit-flex: 1;
   flex: 1;
   min-height: 0;
@@ -547,6 +636,26 @@ html, body {
   display: flex;
   -webkit-flex-direction: column;
   flex-direction: column;
+  background-color: #0f172a;
+  border: 1px solid #243356;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.cal-table-wrap {
+  -webkit-flex: 1;
+  flex: 1;
+  min-height: 0;
+  display: none;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+.cal-table-wrap.active {
+  display: -webkit-flex;
+  display: flex;
+}
+.daily-cal-wrap.hidden {
+  display: none;
 }
 .cal-table {
   width: 100%;
@@ -574,20 +683,9 @@ html, body {
 }
 .cal-table td:hover { background-color: #1c2a47; }
 .cal-table td.other-month { opacity: 0.32; }
-.cal-table td.is-today {
-  background-color: #0c4a6e;
-  border: 1px solid #38bdf8;
-}
-.cal-table td.is-selected {
-  background-color: #1e3a5f;
-  border: 1px solid #f59e0b;
-}
-.cal-gday {
-  font-size: 13px;
-  font-weight: 700;
-  color: #f1f5f9;
-  line-height: 1.2;
-}
+.cal-table td.is-today { background-color: #0c4a6e; border: 1px solid #38bdf8; }
+.cal-table td.is-selected { background-color: #1e3a5f; border: 1px solid #f59e0b; }
+.cal-gday { font-size: 13px; font-weight: 700; color: #f1f5f9; line-height: 1.2; }
 .cal-table td.is-holiday .cal-gday,
 .cal-table td.is-sun .cal-gday { color: #f87171; }
 .cal-lday {
@@ -598,9 +696,158 @@ html, body {
   text-overflow: ellipsis;
   line-height: 1.2;
 }
-.cal-table td.is-holiday .cal-lday {
-  color: #fca5a5;
+.cal-table td.is-holiday .cal-lday { color: #fca5a5; font-weight: 600; }
+.daily-cal-wrap.is-red {
+  border-color: #7f1d1d;
+}
+.daily-cal-top {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background-color: #1e293b;
+  border-bottom: 1px solid #243356;
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+}
+.daily-cal-wrap.is-red .daily-cal-top {
+  background-color: #450a0a;
+  border-bottom-color: #7f1d1d;
+}
+.daily-cal-ym {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e2e8f0;
+  letter-spacing: 0.5px;
+}
+.daily-cal-en {
+  font-size: 11px;
   font-weight: 600;
+  color: #94a3b8;
+  margin-left: 8px;
+  letter-spacing: 1px;
+}
+.daily-cal-wrap.is-red .daily-cal-en { color: #fca5a5; }
+.daily-cal-wk {
+  font-size: 15px;
+  font-weight: 700;
+  color: #38bdf8;
+}
+.daily-cal-wrap.is-red .daily-cal-wk { color: #fca5a5; }
+.daily-cal-body {
+  -webkit-flex: 1;
+  flex: 1;
+  min-height: 0;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-around;
+  justify-content: space-around;
+  padding: 10px 16px;
+}
+.daily-cal-num-box {
+  -webkit-flex: 0 0 42%;
+  flex: 0 0 42%;
+  text-align: center;
+  padding-right: 16px;
+  border-right: 1px solid #1e293b;
+}
+.daily-cal-num {
+  font-size: 112px;
+  font-weight: 800;
+  line-height: 0.95;
+  color: #f8fafc;
+  letter-spacing: -3px;
+}
+.daily-cal-wrap.is-red .daily-cal-num {
+  color: #f87171;
+}
+.daily-cal-today-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 1px 10px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  background-color: #0c4a6e;
+  color: #7dd3fc;
+  border: 1px solid #38bdf8;
+}
+.daily-cal-meta {
+  -webkit-flex: 1;
+  flex: 1;
+  padding-left: 20px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-justify-content: center;
+  justify-content: center;
+}
+.daily-cal-clock-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: baseline;
+  align-items: baseline;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #1e293b;
+}
+.daily-cal-clock {
+  font-size: 36px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.daily-cal-clock-sec {
+  font-size: 16px;
+  font-weight: 600;
+  color: #38bdf8;
+  margin-left: 3px;
+}
+.daily-cal-lunar-lbl {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 2px;
+}
+.daily-cal-lunar {
+  font-size: 26px;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+.daily-cal-ganzhi {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-top: 4px;
+}
+.daily-cal-badge-row {
+  margin-top: 10px;
+}
+.daily-cal-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+}
+.daily-cal-badge.hol {
+  background-color: #7f1d1d;
+  color: #fecaca;
+  border-color: #ef4444;
+}
+.daily-cal-badge.sun {
+  background-color: #450a0a;
+  color: #fca5a5;
+  border-color: #b91c1c;
 }
 .cal-detail-bar {
   -webkit-flex-shrink: 0;
@@ -785,6 +1032,28 @@ body.theme-light .wx-day-date { color: #64748b; }
 body.theme-light .wx-day-temp { color: #0f172a; }
 body.theme-light .wx-day-psr { color: #0284c7; }
 body.theme-light .cal-month-inline { color: #0284c7; }
+body.theme-light .daily-cal-wrap { background-color: #ffffff; border-color: #cbd5e1; }
+body.theme-light .daily-cal-wrap.is-red { border-color: #fca5a5; }
+body.theme-light .daily-cal-top { background-color: #f1f5f9; border-bottom-color: #e2e8f0; }
+body.theme-light .daily-cal-wrap.is-red .daily-cal-top { background-color: #fee2e2; border-bottom-color: #fca5a5; }
+body.theme-light .daily-cal-ym { color: #0f172a; }
+body.theme-light .daily-cal-en { color: #64748b; }
+body.theme-light .daily-cal-wrap.is-red .daily-cal-en { color: #b91c1c; }
+body.theme-light .daily-cal-wk { color: #0284c7; }
+body.theme-light .daily-cal-wrap.is-red .daily-cal-wk { color: #dc2626; }
+body.theme-light .daily-cal-num-box { border-right-color: #e2e8f0; }
+body.theme-light .daily-cal-num { color: #0f172a; }
+body.theme-light .daily-cal-wrap.is-red .daily-cal-num { color: #dc2626; }
+body.theme-light .daily-cal-today-tag { background-color: #e0f2fe; color: #0369a1; border-color: #38bdf8; }
+body.theme-light .daily-cal-clock-row { border-bottom-color: #e2e8f0; }
+body.theme-light .daily-cal-clock { color: #0f172a; }
+body.theme-light .daily-cal-clock-sec { color: #0284c7; }
+body.theme-light .daily-cal-lunar-lbl { color: #64748b; }
+body.theme-light .daily-cal-lunar { color: #0f172a; }
+body.theme-light .daily-cal-ganzhi { color: #475569; }
+body.theme-light .daily-cal-badge { background-color: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+body.theme-light .daily-cal-badge.hol { background-color: #fee2e2; color: #b91c1c; border-color: #f87171; }
+body.theme-light .daily-cal-badge.sun { background-color: #fef2f2; color: #dc2626; border-color: #fca5a5; }
 body.theme-light .cal-table th { color: #64748b; border-bottom-color: #e2e8f0; }
 body.theme-light .cal-table th.sun { color: #dc2626; }
 body.theme-light .cal-gday { color: #0f172a; }
@@ -804,6 +1073,13 @@ body.theme-light .eta-min.soon { background-color: #d1fae5; border-color: #10b98
 body.theme-light .transit-label.kmb-lbl { color: #b91c1c; }
 body.theme-light .transit-label.ctb-lbl { color: #b45309; }
 body.theme-light .transit-label.gmb-lbl { color: #047857; }
+body.theme-light .stop-group-header { background-color: #e2e8f0; border-left-color: #0284c7; }
+body.theme-light .stop-group-name { color: #0f172a; }
+body.theme-light .stop-group-count { color: #475569; }
+body.theme-light .transit-pager { border-top-color: #e2e8f0; }
+body.theme-light .pager-dot { background-color: #cbd5e1; }
+body.theme-light .pager-dot.active { background-color: #0284c7; }
+body.theme-light .pager-info { color: #64748b; }
 body.theme-light .auto-bar { border-top-color: #e2e8f0; color: #64748b; }
 body.theme-light .modal-box { background-color: #ffffff; border-color: #cbd5e1; color: #0f172a; }
 body.theme-light .modal-header, body.theme-light .modal-footer, body.theme-light .form-section-title { border-color: #e2e8f0; }
@@ -952,11 +1228,13 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
 
   <!-- Header Bar (Top-right ONLY 全部更新 & 設定) -->
   <div class="topbar">
-    <div class="clock-block">
-      <div class="clock-time"><span id="clockHM">--:--</span><span class="clock-sec" id="clockSec">--</span></div>
-      <div class="date-meta">
-        <div class="date-greg" id="headerGregDate">載入中...</div>
-        <div class="date-lunar" id="headerLunarDate">農曆載入中...</div>
+    <div class="ticker-left">
+      <span class="ticker-brand">RTHK 新聞</span>
+      <div class="news-tabs" id="newsTabs">
+        <button type="button" class="news-tab active" data-cat="local">本地</button>
+        <button type="button" class="news-tab" data-cat="finance">財經</button>
+        <button type="button" class="news-tab" data-cat="international">國際</button>
+        <button type="button" class="news-tab" data-cat="greaterchina">大中華</button>
       </div>
     </div>
     <div class="topbar-actions">
@@ -967,15 +1245,6 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
 
   <!-- Full-Width News Marquee Ticker Bar -->
   <div class="ticker-bar">
-    <div class="ticker-left">
-      <span class="ticker-brand">RTHK 新聞</span>
-      <div class="news-tabs" id="newsTabs">
-        <button type="button" class="news-tab active" data-cat="local">本地</button>
-        <button type="button" class="news-tab" data-cat="finance">財經</button>
-        <button type="button" class="news-tab" data-cat="international">國際</button>
-        <button type="button" class="news-tab" data-cat="greaterchina">大中華</button>
-      </div>
-    </div>
     <div class="ticker-viewport" id="tickerViewport">
       <div class="ticker-track" id="tickerTrack">
         <span class="ticker-item">正在讀取香港電台即時新聞...</span>
@@ -991,7 +1260,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
   <!-- Main Dashboard -->
   <div class="dashboard">
     <!-- Left Column: Weather (with Moon Phase & 9-day row) + Calendar -->
-    <div class="col-left">
+    <div class="col-left" id="colLeft">
       <!-- Weather Card -->
       <div class="card card-wx">
         <div class="card-header">
@@ -1028,24 +1297,51 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
         <div class="wx-9day-grid" id="wx9DayGrid"></div>
       </div>
 
-      <!-- Perpetual Calendar Card -->
+      <!-- Perpetual Calendar Card (Daily Tear-Off Calendar Format) -->
       <div class="card card-cal">
         <div class="card-header">
           <div>
-            <span class="card-title">萬年曆</span>
+            <span class="card-title">萬年日曆</span>
             <span class="cal-month-inline" id="calMonthLabel">----年 --月</span>
             <span class="card-sub" id="calGanZhiLabel" style="margin-left: 4px;"></span>
           </div>
           <div>
-            <button type="button" class="btn btn-sm" id="btnCalPrevYear">«</button>
-            <button type="button" class="btn btn-sm" id="btnCalPrevMonth">‹</button>
+            <button type="button" class="btn btn-sm" id="btnCalPrevMonth" title="上一個月／上一年">«</button>
+            <button type="button" class="btn btn-sm" id="btnCalPrevDay" title="前一日／上一個月">‹</button>
             <button type="button" class="btn btn-sm btn-primary" id="btnCalToday">今天</button>
-            <button type="button" class="btn btn-sm" id="btnCalNextMonth">›</button>
-            <button type="button" class="btn btn-sm" id="btnCalNextYear">»</button>
+            <button type="button" class="btn btn-sm" id="btnCalNextDay" title="下一日／下一個月">›</button>
+            <button type="button" class="btn btn-sm" id="btnCalNextMonth" title="下一個月／下一年">»</button>
+            <button type="button" class="btn btn-sm" id="btnCalViewToggle" style="margin-left: 4px;">月曆</button>
           </div>
         </div>
 
-        <div class="cal-table-wrap">
+        <div class="daily-cal-wrap" id="dailyCalWrap" title="點擊切換為月曆顯示">
+          <div class="daily-cal-top">
+            <div>
+              <span class="daily-cal-ym" id="dailyCalYm">----年 --月</span>
+              <span class="daily-cal-en" id="dailyCalEn">---</span>
+            </div>
+            <div class="daily-cal-wk" id="dailyCalWk">星期-</div>
+          </div>
+          <div class="daily-cal-body">
+            <div class="daily-cal-num-box">
+              <div class="daily-cal-num" id="dailyCalNum">--</div>
+              <div id="dailyCalTodayTag" class="daily-cal-today-tag" style="display:none;">今天</div>
+            </div>
+            <div class="daily-cal-meta">
+              <div class="daily-cal-clock-row">
+                <span class="daily-cal-clock" id="clockHM">--:--</span>
+                <span class="daily-cal-clock-sec" id="clockSec">:--</span>
+              </div>
+              <div class="daily-cal-lunar-lbl">農曆日期</div>
+              <div class="daily-cal-lunar" id="dailyCalLunar">----</div>
+              <div class="daily-cal-ganzhi" id="dailyCalGanZhi">----</div>
+              <div class="daily-cal-badge-row" id="dailyCalBadgeRow"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cal-table-wrap" id="monthlyCalWrap">
           <table class="cal-table">
             <thead>
               <tr>
@@ -1063,16 +1359,16 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
         </div>
 
         <div class="cal-detail-bar" id="calDetailBar">
-          <span id="calDetailLeft">請點選日期查看詳情</span>
-          <span id="calDetailRight"></span>
+          <span id="calDetailLeft">--</span>
+          <span id="calDetailRight">--</span>
         </div>
       </div>
     </div>
 
     <!-- Right Column: Public Transit (KMB + Citybus + GMB, No MTR, No Location Info) -->
-    <div class="col-right">
-      <div class="card card-transit">
-        <div class="card-header">
+    <div class="col-right" id="colRight">
+      <div class="card card-transit" id="transitCard">
+        <div class="card-header" id="transitCardHeader">
           <div>
             <span class="card-title">附近公共交通到站</span>
             <span class="card-sub">九巴・城巴・專線小巴</span>
@@ -1083,32 +1379,21 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
           </div>
         </div>
 
-        <div class="transit-scroll">
-          <!-- KMB Section -->
-          <div class="transit-section">
-            <div class="transit-label kmb-lbl">
-              <span>九巴 KMB 即時到站</span>
-              <span class="card-sub" id="kmbUpdateTime"></span>
-            </div>
-            <div id="kmbList"></div>
+        <div class="transit-scroll" id="transitScroll">
+          <div id="transitGroupedList">
+            <div class="eta-row"><span class="eta-sub">正在讀取附近車站到站資料...</span></div>
           </div>
+        </div>
 
-          <!-- Citybus Section -->
-          <div class="transit-section">
-            <div class="transit-label ctb-lbl">
-              <span>城巴 Citybus 即時到站</span>
-              <span class="card-sub" id="ctbUpdateTime"></span>
-            </div>
-            <div id="ctbList"></div>
+        <div class="transit-pager" id="transitPager">
+          <div class="pager-dots">
+            <span id="transitPagerDots"></span>
+            <span class="pager-info" id="transitPagerInfo">第 1 / 1 頁</span>
           </div>
-
-          <!-- GMB Section -->
-          <div class="transit-section">
-            <div class="transit-label gmb-lbl">
-              <span>專線小巴 GMB 即時到站</span>
-              <span class="card-sub" id="gmbUpdateTime"></span>
-            </div>
-            <div id="gmbList"></div>
+          <div class="pager-controls">
+            <button type="button" class="btn btn-sm" id="btnTransitAutoPlay">自動翻頁</button>
+            <button type="button" class="btn btn-sm" id="btnTransitPrev">‹</button>
+            <button type="button" class="btn btn-sm" id="btnTransitNext">›</button>
           </div>
         </div>
 
@@ -1154,7 +1439,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
       <div class="form-row">
         <select id="cfgLocMode" class="form-select" style="width: 56%;">
           <option value="manual">手動指定路線與氣象站</option>
-          <option value="gps">地圖定位（自動搜尋附近氣象站與九巴站）</option>
+          <option value="gps">地圖定位（自動搜尋附近氣象站、九巴站與最近城巴站）</option>
         </select>
         <span style="font-size: 11px; margin: 0 4px;">半徑：</span>
         <select id="cfgGpsRadius" class="form-select">
@@ -1338,7 +1623,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     return out.length > 0 ? out : fallbackArr;
   }
 
-  function xhrGetJson(url, onSuccess, onError) {
+  function xhrGetJson(url, onSuccess, onError, timeoutMs) {
     var xhr = new XMLHttpRequest();
     var settled = false;
     function fail(msg) {
@@ -1347,7 +1632,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
       onError(msg);
     }
     xhr.open('GET', url, true);
-    xhr.timeout = 12000;
+    xhr.timeout = timeoutMs || 15000;
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4 && !settled) {
         if (xhr.status >= 200 && xhr.status < 300) {
@@ -1383,7 +1668,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     wxRefreshMin: 10,
     newsRefreshMin: 15,
     newsCat: 'local',
-    locMode: 'manual',
+    locMode: 'gps',
     gpsRadiusM: 500,
     manualLat: 22.3442,
     manualLng: 114.1100
@@ -1392,6 +1677,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
   var cfg = loadConfig();
   var state = {
     calYear: new Date().getFullYear(),
+    calView: 'daily',
     calMonth: new Date().getMonth(),
     lastTodayStr: '',
     selectedDateStr: '',
@@ -1402,6 +1688,11 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     tickerX: 0,
     tickerTimer: null,
     transitTimer: null,
+    transitGroups: [],
+    transitPages: [],
+    transitPageIdx: 0,
+    transitPagePaused: false,
+    transitPageTimer: null,
     wxTimer: null,
     newsTimer: null,
     ctbStopCache: {},
@@ -1444,12 +1735,68 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
   /* =========================================================
      2. Viewport Height & Orientation Sync (Zero Bottom Black Gap)
      ========================================================= */
+  function syncTransitHeight() {
+    var shell = document.getElementById('appShell');
+    var colLeft = document.getElementById('colLeft');
+    var colRight = document.getElementById('colRight');
+    var transitCard = document.getElementById('transitCard');
+    var transitHeader = document.getElementById('transitCardHeader');
+    var transitScroll = document.getElementById('transitScroll');
+    if (!shell || !colLeft || !colRight || !transitCard || !transitScroll) return;
+
+    var isLandscape = shell.className.indexOf('orient-landscape') !== -1;
+    var footerEl = transitCard.getElementsByClassName('auto-bar')[0];
+    var pagerEl = document.getElementById('transitPager');
+    var pagerH = (pagerEl && pagerEl.className.indexOf('active') !== -1) ? (pagerEl.offsetHeight + 4) : 0;
+
+    if (isLandscape) {
+      colRight.style.height = '';
+      colRight.style.maxHeight = '';
+      transitCard.style.height = '';
+      transitCard.style.maxHeight = '';
+      transitScroll.style.height = '';
+      transitScroll.style.maxHeight = '';
+
+      var leftH = colLeft.offsetHeight;
+      if (leftH > 120) {
+        colRight.style.height = leftH + 'px';
+        colRight.style.maxHeight = leftH + 'px';
+        transitCard.style.height = leftH + 'px';
+        transitCard.style.maxHeight = leftH + 'px';
+        var headerH = transitHeader ? transitHeader.offsetHeight : 30;
+        var footerH = footerEl ? footerEl.offsetHeight : 22;
+        var scrollH = Math.max(80, leftH - headerH - footerH - pagerH - 34);
+        transitScroll.style.height = scrollH + 'px';
+        transitScroll.style.maxHeight = scrollH + 'px';
+      }
+    } else {
+      colRight.style.height = '';
+      colRight.style.maxHeight = '';
+      transitCard.style.height = '';
+      transitCard.style.maxHeight = '';
+      transitScroll.style.height = '';
+      transitScroll.style.maxHeight = '';
+      var cardH = transitCard.clientHeight;
+      if (cardH > 100) {
+        var pHeaderH = transitHeader ? transitHeader.offsetHeight : 30;
+        var pFooterH = footerEl ? footerEl.offsetHeight : 22;
+        var pScrollH = Math.max(80, cardH - pHeaderH - pFooterH - pagerH - 28);
+        transitScroll.style.height = pScrollH + 'px';
+        transitScroll.style.maxHeight = pScrollH + 'px';
+      }
+    }
+  }
+
   function syncViewportLayout() {
     var shell = document.getElementById('appShell');
     var h = window.innerHeight || document.documentElement.clientHeight || 768;
     var w = window.innerWidth || document.documentElement.clientWidth || 1024;
     shell.style.height = h + 'px';
     shell.className = 'app-shell ' + (w >= h ? 'orient-landscape' : 'orient-portrait');
+    syncTransitHeight();
+    if (state.transitGroups && state.transitGroups.length > 0 && typeof paginateAndRenderTransit === 'function') {
+      paginateAndRenderTransit();
+    }
   }
 
   /* =========================================================
@@ -1747,92 +2094,160 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     }
     state.lastTodayStr = todayStr;
 
-    var hol = getHolidayName(y, m, d);
-    var holHtml = hol ? '<span class="holiday-pill">' + escapeHtml(hol) + '</span>' : '';
-    document.getElementById('headerGregDate').innerHTML = y + '年' + m + '月' + d + '日 ' + WEEKDAYS[now.getDay()] + holHtml;
-
-    var lunar = solarToLunar(y, m, d);
-    document.getElementById('headerLunarDate').innerHTML =
-      '農曆 ' + lunar.ganZhi + '年（' + lunar.zodiac + '年）' + lunar.monthStr + lunar.dayStr;
-
     applyTheme(now);
     applySleepState(now);
   }
 
   /* =========================================================
-     6. Perpetual Calendar Rendering
+     6. Perpetual Daily Calendar Rendering
      ========================================================= */
+  var EN_MONTHS = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+
+  function findNextHkHoliday(fromDt) {
+    var base = new Date(fromDt.getFullYear(), fromDt.getMonth(), fromDt.getDate());
+    var i;
+    for (i = 1; i <= 366; i++) {
+      var check = new Date(base.getTime() + i * 86400000);
+      var name = getHolidayName(check.getFullYear(), check.getMonth() + 1, check.getDate());
+      if (name) {
+        return {
+          name: name,
+          month: check.getMonth() + 1,
+          day: check.getDate(),
+          daysAway: i
+        };
+      }
+    }
+    return null;
+  }
+
+  function shiftSelectedDate(deltaDays, deltaMonths) {
+    var parts = (state.selectedDateStr || '').split('-');
+    var now = new Date();
+    var y = parts.length === 3 ? parseInt(parts[0], 10) : now.getFullYear();
+    var m = parts.length === 3 ? parseInt(parts[1], 10) - 1 : now.getMonth();
+    var d = parts.length === 3 ? parseInt(parts[2], 10) : now.getDate();
+    var target;
+    if (deltaMonths) {
+      var targetMonthStart = new Date(y, m + deltaMonths, 1);
+      var maxDay = new Date(targetMonthStart.getFullYear(), targetMonthStart.getMonth() + 1, 0).getDate();
+      target = new Date(targetMonthStart.getFullYear(), targetMonthStart.getMonth(), Math.min(d, maxDay));
+    } else {
+      target = new Date(y, m, d + (deltaDays || 0));
+    }
+    state.calYear = target.getFullYear();
+    state.calMonth = target.getMonth();
+    state.selectedDateStr = target.getFullYear() + '-' + pad2(target.getMonth() + 1) + '-' + pad2(target.getDate());
+    renderCalendar();
+  }
+
   function renderCalendar() {
-    var y = state.calYear, m = state.calMonth;
     var now = new Date();
     var todayStr = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
     if (!state.selectedDateStr) state.selectedDateStr = todayStr;
 
-    document.getElementById('calMonthLabel').innerHTML = y + '年 ' + (m + 1) + '月';
-    var midLunar = solarToLunar(y, m + 1, 15);
-    document.getElementById('calGanZhiLabel').innerHTML = midLunar.ganZhi + '年（' + midLunar.zodiac + '年）';
-
-    var firstDay = new Date(y, m, 1).getDay();
-    var daysInMonth = new Date(y, m + 1, 0).getDate();
-    var prevMonthDays = new Date(y, m, 0).getDate();
-
-    var html = '';
-    var cellIdx = 0;
-    var row, col;
-    for (row = 0; row < 6; row++) {
-      var rowHtml = '<tr>';
-      var hasCurrentMonth = false;
-      for (col = 0; col < 7; col++) {
-        var cy = y, cm = m + 1, cd = 0, isOther = false;
-        if (cellIdx < firstDay) {
-          isOther = true; cd = prevMonthDays - firstDay + cellIdx + 1; cm = m;
-          if (cm === 0) { cm = 12; cy = y - 1; }
-        } else if (cellIdx >= firstDay + daysInMonth) {
-          isOther = true; cd = cellIdx - (firstDay + daysInMonth) + 1; cm = m + 2;
-          if (cm === 13) { cm = 1; cy = y + 1; }
-        } else {
-          cd = cellIdx - firstDay + 1; hasCurrentMonth = true;
-        }
-
-        var dStr = cy + '-' + pad2(cm) + '-' + pad2(cd);
-        var lunar = solarToLunar(cy, cm, cd);
-        var hol = getHolidayName(cy, cm, cd);
-        var subLabel = hol ? hol : (lunar.day === 1 ? lunar.monthStr : lunar.dayStr);
-
-        var cls = [];
-        if (isOther) cls.push('other-month');
-        if (col === 0) cls.push('is-sun');
-        if (hol) cls.push('is-holiday');
-        if (dStr === todayStr) cls.push('is-today');
-        if (dStr === state.selectedDateStr) cls.push('is-selected');
-
-        rowHtml += '<td class="' + cls.join(' ') + '" data-date="' + dStr + '">' +
-          '<div class="cal-gday">' + cd + '</div>' +
-          '<div class="cal-lday">' + escapeHtml(subLabel) + '</div>' +
-          '</td>';
-        cellIdx++;
-      }
-      rowHtml += '</tr>';
-      if (row < 5 || hasCurrentMonth) html += rowHtml;
-    }
-    document.getElementById('calBody').innerHTML = html;
-    renderSelectedDayDetail();
-  }
-
-  function renderSelectedDayDetail() {
     var parts = state.selectedDateStr.split('-');
-    if (parts.length !== 3) return;
     var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+    if (isNaN(y) || isNaN(m) || isNaN(d)) {
+      y = now.getFullYear(); m = now.getMonth() + 1; d = now.getDate();
+      state.selectedDateStr = todayStr;
+    }
+    state.calYear = y;
+    state.calMonth = m - 1;
+
     var dt = new Date(y, m - 1, d);
+    var wk = dt.getDay();
     var lunar = solarToLunar(y, m, d);
     var hol = getHolidayName(y, m, d);
+    var isRed = !!(hol || wk === 0);
+    var isToday = (state.selectedDateStr === todayStr);
 
-    document.getElementById('calDetailLeft').innerHTML =
-      '<strong>' + y + '年' + m + '月' + d + '日 ' + WEEKDAYS[dt.getDay()] + '</strong>・農曆 ' +
-      lunar.ganZhi + '年 ' + lunar.monthStr + lunar.dayStr;
-    document.getElementById('calDetailRight').innerHTML = hol
-      ? '<span style="color:#ef4444;font-weight:700;">公眾假期：' + escapeHtml(hol) + '</span>'
-      : (dt.getDay() === 0 ? '<span style="color:#ef4444;">星期日</span>' : '<span style="color:#94a3b8;">平日</span>');
+    document.getElementById('calMonthLabel').innerHTML = y + '年 ' + m + '月';
+    document.getElementById('calGanZhiLabel').innerHTML = lunar.ganZhi + '年（' + lunar.zodiac + '年）';
+
+    var wrapEl = document.getElementById('dailyCalWrap');
+    var monthWrapEl = document.getElementById('monthlyCalWrap');
+    var toggleBtn = document.getElementById('btnCalViewToggle');
+
+    if (state.calView === 'monthly') {
+      wrapEl.className = (isRed ? 'daily-cal-wrap is-red' : 'daily-cal-wrap') + ' hidden';
+      monthWrapEl.className = 'cal-table-wrap active';
+      if (toggleBtn) toggleBtn.innerHTML = '日曆';
+
+      var firstDay = new Date(y, m - 1, 1).getDay();
+      var daysInMonth = new Date(y, m, 0).getDate();
+      var prevMonthDays = new Date(y, m - 1, 0).getDate();
+      var html = '', cellIdx = 0, row, col;
+      for (row = 0; row < 6; row++) {
+        var rowHtml = '<tr>';
+        var hasCurrentMonth = false;
+        for (col = 0; col < 7; col++) {
+          var cy = y, cm = m, cd = 0, isOther = false;
+          if (cellIdx < firstDay) {
+            isOther = true; cd = prevMonthDays - firstDay + cellIdx + 1; cm = m - 1;
+            if (cm === 0) { cm = 12; cy = y - 1; }
+          } else if (cellIdx >= firstDay + daysInMonth) {
+            isOther = true; cd = cellIdx - (firstDay + daysInMonth) + 1; cm = m + 1;
+            if (cm === 13) { cm = 1; cy = y + 1; }
+          } else {
+            cd = cellIdx - firstDay + 1; hasCurrentMonth = true;
+          }
+          var dStr = cy + '-' + pad2(cm) + '-' + pad2(cd);
+          var cLunar = solarToLunar(cy, cm, cd);
+          var cHol = getHolidayName(cy, cm, cd);
+          var subLabel = cHol ? cHol : (cLunar.day === 1 ? cLunar.monthStr : cLunar.dayStr);
+          var cls = [];
+          if (isOther) cls.push('other-month');
+          if (col === 0) cls.push('is-sun');
+          if (cHol) cls.push('is-holiday');
+          if (dStr === todayStr) cls.push('is-today');
+          if (dStr === state.selectedDateStr) cls.push('is-selected');
+          rowHtml += '<td class="' + cls.join(' ') + '" data-date="' + dStr + '">' +
+            '<div class="cal-gday">' + cd + '</div>' +
+            '<div class="cal-lday">' + escapeHtml(subLabel) + '</div>' +
+            '</td>';
+          cellIdx++;
+        }
+        rowHtml += '</tr>';
+        if (row < 5 || hasCurrentMonth) html += rowHtml;
+      }
+      document.getElementById('calBody').innerHTML = html;
+      document.getElementById('calDetailLeft').innerHTML =
+        '<strong>' + y + '年' + m + '月' + d + '日 ' + WEEKDAYS[wk] + '</strong>・農曆 ' + lunar.monthStr + lunar.dayStr;
+      document.getElementById('calDetailRight').innerHTML = '點選任意日期返回日曆';
+    } else {
+      wrapEl.className = isRed ? 'daily-cal-wrap is-red' : 'daily-cal-wrap';
+      monthWrapEl.className = 'cal-table-wrap';
+      if (toggleBtn) toggleBtn.innerHTML = '月曆';
+
+      document.getElementById('dailyCalYm').innerHTML = y + '年 ' + m + '月';
+      document.getElementById('dailyCalEn').innerHTML = EN_MONTHS[m - 1] || '';
+      document.getElementById('dailyCalWk').innerHTML = WEEKDAYS[wk];
+      document.getElementById('dailyCalNum').innerHTML = String(d);
+      document.getElementById('dailyCalTodayTag').style.display = isToday ? 'inline-block' : 'none';
+      document.getElementById('dailyCalLunar').innerHTML = lunar.monthStr + lunar.dayStr;
+      document.getElementById('dailyCalGanZhi').innerHTML = '農曆 ' + lunar.ganZhi + '年（' + lunar.zodiac + '年）';
+
+      var badgeHtml = '';
+      if (hol) {
+        badgeHtml = '<span class="daily-cal-badge hol">香港公眾假期：' + escapeHtml(hol) + '</span>';
+      } else if (wk === 0) {
+        badgeHtml = '<span class="daily-cal-badge sun">星期日</span>';
+      } else {
+        badgeHtml = '<span class="daily-cal-badge">香港平日</span>';
+      }
+      document.getElementById('dailyCalBadgeRow').innerHTML = badgeHtml;
+
+      var startOfYear = new Date(y, 0, 1);
+      var dayOfYear = Math.floor((dt.getTime() - startOfYear.getTime()) / 86400000) + 1;
+      var weekNum = Math.ceil((dayOfYear + startOfYear.getDay()) / 7);
+      document.getElementById('calDetailLeft').innerHTML = y + '年 第 ' + dayOfYear + ' 天・第 ' + weekNum + ' 週';
+
+      var nextHol = findNextHkHoliday(dt);
+      document.getElementById('calDetailRight').innerHTML = nextHol
+        ? ('下個公眾假期：<strong>' + escapeHtml(nextHol.name) + '</strong>（' + nextHol.month + '月' + nextHol.day + '日，尚餘 ' + nextHol.daysAway + ' 日）')
+        : '';
+    }
   }
 
   /* =========================================================
@@ -2099,18 +2514,187 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
      9. Public Transit ETA (KMB + Citybus + GMB — No MTR, No Location Banner)
      ========================================================= */
   function buildEtaBadgesFromTimestamps(arr, nowMs) {
-    var html = '', i;
-    for (i = 0; i < arr.length && i < 3; i++) {
-      if (arr[i].eta) {
-        var etaMs = Date.parse(arr[i].eta);
-        var diffMin = Math.round((etaMs - nowMs) / 60000);
-        if (isNaN(diffMin)) continue;
-        var soonCls = diffMin <= 3 ? ' soon' : '';
-        var lbl = diffMin <= 0 ? '即將到站' : (diffMin + ' 分鐘');
-        html += '<span class="eta-min' + soonCls + '">' + lbl + '</span>';
-      }
+    var parsed = [], i;
+    for (i = 0; i < arr.length; i++) {
+      if (!arr[i] || !arr[i].eta) continue;
+      var etaMs = Date.parse(arr[i].eta);
+      if (isNaN(etaMs)) continue;
+      var diffMin = Math.round((etaMs - nowMs) / 60000);
+      if (diffMin < -1) continue;
+      parsed.push({ etaStr: String(arr[i].eta), etaMs: etaMs, diffMin: diffMin < 0 ? 0 : diffMin });
+    }
+    parsed.sort(function (a, b) { return a.etaMs - b.etaMs; });
+
+    var html = '', seenMin = {}, seenIso = {};
+    for (i = 0; i < parsed.length; i++) {
+      var p = parsed[i];
+      if (seenIso[p.etaStr] || seenMin[p.diffMin]) continue;
+      seenIso[p.etaStr] = true;
+      seenMin[p.diffMin] = true;
+      var soonCls = p.diffMin <= 3 ? ' soon' : '';
+      var lbl = p.diffMin <= 0 ? '即將到站' : (p.diffMin + ' 分鐘');
+      html += '<span class="eta-min' + soonCls + '">' + lbl + '</span>';
     }
     return html;
+  }
+
+  function parseRouteSortKey(routeStr) {
+    var s = String(routeStr || '').replace(/^\s+|\s+$/g, '').toUpperCase();
+    var m = /^([A-Z]*)(\d+)(.*)$/.exec(s);
+    if (m) {
+      return {
+        hasPrefix: m[1] ? 1 : 0,
+        prefix: m[1] || '',
+        num: parseInt(m[2], 10) || 0,
+        suffix: m[3] || '',
+        raw: s
+      };
+    }
+    return { hasPrefix: 2, prefix: s, num: 999999, suffix: '', raw: s };
+  }
+
+  function compareRouteNo(a, b) {
+    var ka = parseRouteSortKey(a);
+    var kb = parseRouteSortKey(b);
+    if (ka.hasPrefix !== kb.hasPrefix) return ka.hasPrefix - kb.hasPrefix;
+    if (ka.prefix !== kb.prefix) return ka.prefix < kb.prefix ? -1 : 1;
+    if (ka.num !== kb.num) return ka.num - kb.num;
+    if (ka.suffix !== kb.suffix) return ka.suffix < kb.suffix ? -1 : 1;
+    return ka.raw < kb.raw ? -1 : (ka.raw > kb.raw ? 1 : 0);
+  }
+
+  function startTransitPageTimer() {
+    if (state.transitPageTimer) {
+      window.clearInterval(state.transitPageTimer);
+      state.transitPageTimer = null;
+    }
+    if (state.transitPages.length <= 1 || state.transitPagePaused) return;
+    state.transitPageTimer = window.setInterval(function () {
+      if (state.transitPages.length <= 1 || state.transitPagePaused) return;
+      state.transitPageIdx = (state.transitPageIdx + 1) % state.transitPages.length;
+      renderTransitPage();
+    }, 10000);
+  }
+
+  function renderTransitPage() {
+    var listEl = document.getElementById('transitGroupedList');
+    var pagerEl = document.getElementById('transitPager');
+    var dotsEl = document.getElementById('transitPagerDots');
+    var infoEl = document.getElementById('transitPagerInfo');
+    var autoBtn = document.getElementById('btnTransitAutoPlay');
+    var totalPages = state.transitPages.length;
+
+    if (totalPages === 0) {
+      listEl.innerHTML = '<div class="eta-row"><span class="eta-sub">暫無實時到站班次</span></div>';
+      pagerEl.className = 'transit-pager';
+      return;
+    }
+    if (state.transitPageIdx >= totalPages) state.transitPageIdx = 0;
+    if (state.transitPageIdx < 0) state.transitPageIdx = totalPages - 1;
+
+    var pageGroups = state.transitPages[state.transitPageIdx];
+    var html = '', gi, ri;
+    for (gi = 0; gi < pageGroups.length; gi++) {
+      var grp = pageGroups[gi];
+      var titleSuffix = grp.isCont ? '（續）' : '';
+      html += '<div class="stop-group">' +
+        '<div class="stop-group-header">' +
+          '<span class="stop-group-name">' + escapeHtml(grp.stopName + titleSuffix) + '</span>' +
+          '<span class="stop-group-count">' + grp.totalCount + ' 條路線</span>' +
+        '</div>';
+
+      for (ri = 0; ri < grp.items.length; ri++) {
+        var item = grp.items[ri];
+        var badgeCls = item.op === 'ctb' ? 'badge-ctb' : (item.op === 'gmb' ? 'badge-gmb' : 'badge-kmb');
+        var destLine = item.dest ? ('往 ' + escapeHtml(item.dest)) : escapeHtml(item.statusText || '暫無班次');
+        html += '<div class="eta-row">' +
+          '<div class="eta-left">' +
+            '<span class="route-badge ' + badgeCls + '">' + escapeHtml(item.route) + '</span>' +
+            '<div>' +
+              '<div class="eta-dest">' + destLine + '</div>' +
+              '<div class="eta-sub">' + escapeHtml(item.opLabel) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="eta-times">' + item.etaHtml + '</div>' +
+        '</div>';
+      }
+      html += '</div>';
+    }
+    listEl.innerHTML = html;
+
+    if (totalPages > 1) {
+      pagerEl.className = 'transit-pager active';
+      var dotsHtml = '', p;
+      for (p = 0; p < totalPages; p++) {
+        dotsHtml += '<span class="pager-dot' + (p === state.transitPageIdx ? ' active' : '') + '" data-page="' + p + '"></span>';
+      }
+      dotsEl.innerHTML = dotsHtml;
+      infoEl.innerHTML = '第 ' + (state.transitPageIdx + 1) + ' / ' + totalPages + ' 頁';
+      if (autoBtn) autoBtn.innerHTML = state.transitPagePaused ? '已暫停' : '自動翻頁';
+    } else {
+      pagerEl.className = 'transit-pager';
+    }
+    syncTransitHeight();
+  }
+
+  function paginateAndRenderTransit() {
+    var groups = state.transitGroups || [];
+    if (groups.length === 0) {
+      state.transitPages = [];
+      renderTransitPage();
+      startTransitPageTimer();
+      return;
+    }
+
+    syncTransitHeight();
+    var scrollEl = document.getElementById('transitScroll');
+    var availH = (scrollEl && scrollEl.clientHeight > 80) ? scrollEl.clientHeight : 420;
+    var HEADER_H = 30;
+    var ROW_H = 42;
+    var GROUP_GAP = 8;
+
+    function packIntoPages(maxH) {
+      var pages = [], curPage = [], curH = 0, gi, ri;
+      for (gi = 0; gi < groups.length; gi++) {
+        var g = groups[gi];
+        var idx = 0;
+        var isCont = false;
+        while (idx < g.items.length) {
+          var neededMin = HEADER_H + ROW_H + (curPage.length > 0 ? GROUP_GAP : 0);
+          if (curPage.length > 0 && curH + neededMin > maxH) {
+            pages.push(curPage);
+            curPage = [];
+            curH = 0;
+          }
+          var usedGap = curPage.length > 0 ? GROUP_GAP : 0;
+          var remain = maxH - curH - usedGap - HEADER_H;
+          var fitCount = Math.max(1, Math.floor(remain / ROW_H));
+          var sliceItems = g.items.slice(idx, idx + fitCount);
+          curPage.push({
+            stopName: g.stopName,
+            totalCount: g.items.length,
+            isCont: isCont,
+            items: sliceItems
+          });
+          curH += usedGap + HEADER_H + sliceItems.length * ROW_H;
+          idx += sliceItems.length;
+          isCont = true;
+        }
+      }
+      if (curPage.length > 0) pages.push(curPage);
+      return pages;
+    }
+
+    var pages = packIntoPages(availH);
+    if (pages.length > 1) {
+      /* Reserve ~34px for the sleek pager bar at the bottom */
+      pages = packIntoPages(Math.max(110, availH - 34));
+    }
+
+    state.transitPages = pages;
+    if (state.transitPageIdx >= pages.length) state.transitPageIdx = 0;
+    renderTransitPage();
+    startTransitPageTimer();
   }
 
   function fetchTransit() {
@@ -2122,9 +2706,58 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     var nowHM = pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds());
     var anyOk = false, groupsDone = 0;
 
+    var transitBuckets = { kmb: [], ctb: [], gmb: [] };
+
+    function renderGroupedTransit() {
+      var all = [];
+      var i;
+      for (i = 0; i < transitBuckets.kmb.length; i++) all.push(transitBuckets.kmb[i]);
+      for (i = 0; i < transitBuckets.ctb.length; i++) all.push(transitBuckets.ctb[i]);
+      for (i = 0; i < transitBuckets.gmb.length; i++) all.push(transitBuckets.gmb[i]);
+
+      if (all.length === 0) {
+        document.getElementById('transitGroupedList').innerHTML =
+          '<div class="eta-row"><span class="eta-sub">暫無實時到站班次</span></div>';
+        syncTransitHeight();
+        return;
+      }
+
+      var groupMap = {}, groupList = [];
+      for (i = 0; i < all.length; i++) {
+        var rec = all[i];
+        var sName = rec.stopName || '未指定車站';
+        if (!groupMap[sName]) {
+          groupMap[sName] = { stopName: sName, minDist: rec.dist, items: [] };
+          groupList.push(groupMap[sName]);
+        } else if (rec.dist < groupMap[sName].minDist) {
+          groupMap[sName].minDist = rec.dist;
+        }
+        groupMap[sName].items.push(rec);
+      }
+
+      groupList.sort(function (a, b) {
+        if (a.minDist !== b.minDist) return a.minDist - b.minDist;
+        return a.stopName < b.stopName ? -1 : (a.stopName > b.stopName ? 1 : 0);
+      });
+
+      var gi;
+      for (gi = 0; gi < groupList.length; gi++) {
+        groupList[gi].items.sort(function (a, b) {
+          var rc = compareRouteNo(a.route, b.route);
+          if (rc !== 0) return rc;
+          if (a.dir !== b.dir) return a.dir < b.dir ? -1 : 1;
+          return a.op < b.op ? -1 : (a.op > b.op ? 1 : 0);
+        });
+      }
+
+      state.transitGroups = groupList;
+      paginateAndRenderTransit();
+    }
+
     function markGroupDone(ok) {
       if (ok) anyOk = true;
       groupsDone++;
+      renderGroupedTransit();
       if (groupsDone >= 3) {
         statusEl.className = anyOk ? 'status-tag' : 'status-tag warn';
         statusEl.innerHTML = anyOk ? '即時到站' : '暫時無法連線';
@@ -2134,21 +2767,17 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
 
     /* --- 9A. KMB --- */
     var kmbRoutes = parseRoutes(cfg.kmbRoutes, ['249M', '279X']);
-    var kmbMap = {}, kmbDone = 0, kmbOk = false;
+    var kmbRouteRecords = [], kmbDone = 0, kmbOk = false;
 
     function finishKmb() {
-      var out = '', k;
-      for (k = 0; k < kmbRoutes.length; k++) out += kmbMap[k] || '';
-      document.getElementById('kmbList').innerHTML = out || '<div class="eta-row"><span class="eta-sub">暫無九巴班次</span></div>';
-      document.getElementById('kmbUpdateTime').innerHTML = '更新 ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+      transitBuckets.kmb = kmbRouteRecords;
       markGroupDone(kmbOk);
     }
 
-    function ensureKmbOrigin(routeNo, dirCode, elemId) {
+    function ensureKmbOrigin(rec, routeNo, dirCode) {
       var cacheKey = routeNo + '_' + dirCode;
       if (state.kmbOriginCache[cacheKey]) {
-        var cachedEl = document.getElementById(elemId);
-        if (cachedEl) cachedEl.innerHTML = '車站：' + escapeHtml(state.kmbOriginCache[cacheKey]);
+        rec.stopName = state.kmbOriginCache[cacheKey];
         return;
       }
       var bound = dirCode === 'I' ? 'inbound' : 'outbound';
@@ -2158,21 +2787,20 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
           var orig = (rData && rData.data) ? (rData.data.orig_tc || rData.data.orig_en || '') : '';
           if (orig) {
             state.kmbOriginCache[cacheKey] = orig;
-            var el = document.getElementById(elemId);
-            if (el) el.innerHTML = '車站：' + escapeHtml(orig);
+            rec.stopName = orig;
+            renderGroupedTransit();
           }
         },
         function () {}
       );
     }
 
-    function queryKmb(routeNo, idx) {
+    function queryKmb(routeNo) {
       xhrGetJson(
         'https://data.etabus.gov.hk/v1/transport/kmb/route-eta/' + encodeURIComponent(routeNo) + '/1',
         function (data) {
           kmbDone++;
-          var html = '';
-          var pendingOrigins = [];
+          var added = false;
           if (data && data.data && data.data.length > 0) {
             kmbOk = true;
             var byDir = {}, j;
@@ -2181,7 +2809,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
               if (row.seq === 1) {
                 var dk = row.dir || 'O';
                 if (!byDir[dk]) byDir[dk] = [];
-                if (byDir[dk].length < 3) byDir[dk].push(row);
+                byDir[dk].push(row);
               }
             }
             var dirs = ['O', 'I'], d, nowMs = new Date().getTime();
@@ -2189,127 +2817,192 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
               var dirCode = dirs[d];
               var grp = byDir[dirCode];
               if (grp && grp.length > 0) {
+                added = true;
                 var dest = grp[0].dest_tc || grp[0].dest_en || '';
                 var tHtml = buildEtaBadgesFromTimestamps(grp, nowMs);
                 if (!tHtml) tHtml = '<span class="eta-sub">' + escapeHtml(grp[0].rmk_tc || '暫無班次') + '</span>';
-                var stopElemId = 'kmbStop_' + idx + '_' + dirCode;
                 var cachedStop = state.kmbOriginCache[routeNo + '_' + dirCode];
-                var stopLabel = cachedStop ? ('車站：' + escapeHtml(cachedStop)) : '車站：總站載入中...';
-                if (!cachedStop) pendingOrigins.push({ dirCode: dirCode, elemId: stopElemId });
-                html += '<div class="eta-row">' +
-                  '<div class="eta-left">' +
-                    '<span class="route-badge badge-kmb">' + escapeHtml(routeNo) + '</span>' +
-                    '<div><div class="eta-dest">往 ' + escapeHtml(dest) + '</div><div class="eta-sub" id="' + stopElemId + '">' + stopLabel + '</div></div>' +
-                  '</div>' +
-                  '<div class="eta-times">' + tHtml + '</div>' +
-                '</div>';
+                var rec = {
+                  op: 'kmb',
+                  opLabel: '九巴',
+                  route: routeNo,
+                  dir: dirCode,
+                  dest: dest,
+                  stopName: cachedStop || '九巴總站',
+                  dist: 999999,
+                  etaHtml: tHtml
+                };
+                kmbRouteRecords.push(rec);
+                if (!cachedStop) ensureKmbOrigin(rec, routeNo, dirCode);
               }
             }
           }
-          if (!html) html = '<div class="eta-row"><span class="route-badge badge-kmb">' + escapeHtml(routeNo) + '</span><span class="eta-sub">查無實時班次</span></div>';
-          kmbMap[idx] = html;
-          if (kmbDone === kmbRoutes.length) finishKmb();
-          var pi;
-          for (pi = 0; pi < pendingOrigins.length; pi++) {
-            ensureKmbOrigin(routeNo, pendingOrigins[pi].dirCode, pendingOrigins[pi].elemId);
+          if (!added) {
+            kmbRouteRecords.push({
+              op: 'kmb',
+              opLabel: '九巴',
+              route: routeNo,
+              dir: 'O',
+              dest: '',
+              statusText: '查無實時班次',
+              stopName: '九巴路線',
+              dist: 999999,
+              etaHtml: '<span class="eta-sub">--</span>'
+            });
           }
+          if (kmbDone === kmbRoutes.length) finishKmb();
         },
         function () {
           kmbDone++;
-          kmbMap[idx] = '<div class="eta-row"><span class="route-badge badge-kmb">' + escapeHtml(routeNo) + '</span><span class="eta-sub">暫時無法連線</span></div>';
+          kmbRouteRecords.push({
+            op: 'kmb',
+            opLabel: '九巴',
+            route: routeNo,
+            dir: 'O',
+            dest: '',
+            statusText: '暫時無法連線',
+            stopName: '九巴（離線）',
+            dist: 999999,
+            etaHtml: '<span class="eta-sub">--</span>'
+          });
           if (kmbDone === kmbRoutes.length) finishKmb();
         }
       );
     }
 
     function fetchNearbyKmbByGps() {
+      function fallbackToManualKmb() {
+        var fi;
+        for (fi = 0; fi < kmbRoutes.length; fi++) queryKmb(kmbRoutes[fi]);
+      }
+
       function useStopsList(stops) {
         var radius = parseInt(cfg.gpsRadiusM, 10) || 500;
-        var nearby = [], si;
+        var nearby = [], wider = [], si;
         for (si = 0; si < stops.length; si++) {
           var st = stops[si];
           var slat = parseFloat(st.lat), slng = parseFloat(st.long);
           if (isNaN(slat) || isNaN(slng)) continue;
           var d = haversineMeters(state.gpsLat, state.gpsLng, slat, slng);
-          if (d <= radius) nearby.push({ stop: st.stop, name: st.name_tc || st.name_en || '', dist: Math.round(d) });
+          if (d <= radius) {
+            nearby.push({ stop: st.stop, name: st.name_tc || st.name_en || '巴士站', dist: Math.round(d) });
+          } else if (d <= Math.max(radius * 2, 1200)) {
+            wider.push({ stop: st.stop, name: st.name_tc || st.name_en || '巴士站', dist: Math.round(d) });
+          }
         }
+        if (nearby.length === 0) nearby = wider;
         nearby.sort(function (a, b) { return a.dist - b.dist; });
         if (nearby.length === 0) {
-          var fi;
-          for (fi = 0; fi < kmbRoutes.length; fi++) queryKmb(kmbRoutes[fi], fi);
+          fallbackToManualKmb();
           return;
         }
-        var topStops = nearby.slice(0, 2);
-        var stopRows = {}, stopsDone = 0;
+        var allStops = nearby;
+        var stopItems = {}, stopsDone = 0, nextIdx = 0;
+
         function doneNearbyStops() {
-          var out = '', ti;
-          for (ti = 0; ti < topStops.length; ti++) out += stopRows[ti] || '';
-          document.getElementById('kmbList').innerHTML = out || '<div class="eta-row"><span class="eta-sub">暫無即將到站九巴班次</span></div>';
-          document.getElementById('kmbUpdateTime').innerHTML = '更新 ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+          var seenRouteDir = {}, collected = [], ti, ri;
+          for (ti = 0; ti < allStops.length; ti++) {
+            var list = stopItems[ti] || [];
+            for (ri = 0; ri < list.length; ri++) {
+              var item = list[ri];
+              if (seenRouteDir[item.dedupeKey]) continue;
+              seenRouteDir[item.dedupeKey] = true;
+              collected.push(item.rec);
+            }
+          }
+          if (collected.length === 0) {
+            fallbackToManualKmb();
+            return;
+          }
+          transitBuckets.kmb = collected;
           markGroupDone(kmbOk);
         }
-        function queryStopEta(stObj, sIdx) {
+
+        function runNextStop() {
+          if (nextIdx >= allStops.length) return;
+          var sIdx = nextIdx++;
+          var stObj = allStops[sIdx];
           xhrGetJson(
             'https://data.etabus.gov.hk/v1/transport/kmb/stop-eta/' + encodeURIComponent(stObj.stop),
             function (data) {
               stopsDone++;
-              var html = '';
+              var items = [];
               if (data && data.data && data.data.length > 0) {
                 kmbOk = true;
                 var byRoute = {}, routeOrder = [], j;
                 for (j = 0; j < data.data.length; j++) {
                   var row = data.data[j];
-                  var rKey = row.route + '_' + (row.dir || 'O');
+                  var rowDest = row.dest_tc || row.dest_en || '';
+                  var rKey = row.route + '_' + (row.dir || 'O') + '_' + rowDest;
                   if (!byRoute[rKey]) { byRoute[rKey] = []; routeOrder.push(rKey); }
-                  if (byRoute[rKey].length < 3) byRoute[rKey].push(row);
+                  byRoute[rKey].push(row);
                 }
                 var nowMs = new Date().getTime(), rIdx;
-                for (rIdx = 0; rIdx < routeOrder.length && rIdx < 3; rIdx++) {
-                  var grp = byRoute[routeOrder[rIdx]];
+                for (rIdx = 0; rIdx < routeOrder.length; rIdx++) {
+                  var rk = routeOrder[rIdx];
+                  var grp = byRoute[rk];
                   var tHtml = buildEtaBadgesFromTimestamps(grp, nowMs);
                   if (!tHtml) continue;
-                  html += '<div class="eta-row">' +
-                    '<div class="eta-left">' +
-                      '<span class="route-badge badge-kmb">' + escapeHtml(grp[0].route) + '</span>' +
-                      '<div><div class="eta-dest">往 ' + escapeHtml(grp[0].dest_tc || grp[0].dest_en || '') + '</div>' +
-                      '<div class="eta-sub">車站：' + escapeHtml(stObj.name || '巴士站') + '</div></div>' +
-                    '</div>' +
-                    '<div class="eta-times">' + tHtml + '</div>' +
-                  '</div>';
+                  items.push({
+                    dedupeKey: rk,
+                    rec: {
+                      op: 'kmb',
+                      opLabel: '九巴',
+                      route: grp[0].route,
+                      dir: grp[0].dir || 'O',
+                      dest: grp[0].dest_tc || grp[0].dest_en || '',
+                      stopName: stObj.name || '巴士站',
+                      dist: stObj.dist,
+                      etaHtml: tHtml
+                    }
+                  });
                 }
               }
-              stopRows[sIdx] = html;
-              if (stopsDone === topStops.length) doneNearbyStops();
+              stopItems[sIdx] = items;
+              if (stopsDone === allStops.length) doneNearbyStops();
+              else runNextStop();
             },
             function () {
-              stopsDone++; stopRows[sIdx] = '';
-              if (stopsDone === topStops.length) doneNearbyStops();
-            }
+              stopsDone++; stopItems[sIdx] = [];
+              if (stopsDone === allStops.length) doneNearbyStops();
+              else runNextStop();
+            },
+            15000
           );
         }
-        var tsi;
-        for (tsi = 0; tsi < topStops.length; tsi++) queryStopEta(topStops[tsi], tsi);
+
+        var workers = Math.min(4, allStops.length), wi;
+        for (wi = 0; wi < workers; wi++) runNextStop();
       }
 
-      if (state.kmbStopsCache) {
-        useStopsList(state.kmbStopsCache);
-      } else {
+      function loadAllKmbStops(attempt) {
         xhrGetJson(
           'https://data.etabus.gov.hk/v1/transport/kmb/stop',
           function (data) {
             if (data && data.data && data.data.length > 0) {
               state.kmbStopsCache = data.data;
               useStopsList(state.kmbStopsCache);
+            } else if (attempt < 1) {
+              window.setTimeout(function () { loadAllKmbStops(attempt + 1); }, 600);
             } else {
-              var fi;
-              for (fi = 0; fi < kmbRoutes.length; fi++) queryKmb(kmbRoutes[fi], fi);
+              fallbackToManualKmb();
             }
           },
           function () {
-            var fi;
-            for (fi = 0; fi < kmbRoutes.length; fi++) queryKmb(kmbRoutes[fi], fi);
-          }
+            if (attempt < 1) {
+              window.setTimeout(function () { loadAllKmbStops(attempt + 1); }, 600);
+            } else {
+              fallbackToManualKmb();
+            }
+          },
+          30000
         );
+      }
+
+      if (state.kmbStopsCache) {
+        useStopsList(state.kmbStopsCache);
+      } else {
+        loadAllKmbStops(0);
       }
     }
 
@@ -2317,168 +3010,280 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
       fetchNearbyKmbByGps();
     } else {
       var ki;
-      for (ki = 0; ki < kmbRoutes.length; ki++) queryKmb(kmbRoutes[ki], ki);
+      for (ki = 0; ki < kmbRoutes.length; ki++) queryKmb(kmbRoutes[ki]);
     }
 
     /* --- 9B. Citybus --- */
     var ctbRoutes = parseRoutes(cfg.ctbRoutes, ['948']);
-    var ctbMap = {}, ctbDone = 0, ctbOk = false;
+    var ctbRecords = [], ctbDone = 0, ctbOk = false;
 
     function finishCtb() {
-      var out = '', c;
-      for (c = 0; c < ctbRoutes.length; c++) out += ctbMap[c] || '';
-      document.getElementById('ctbList').innerHTML = out || '<div class="eta-row"><span class="eta-sub">暫無城巴班次</span></div>';
-      document.getElementById('ctbUpdateTime').innerHTML = '更新 ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+      transitBuckets.ctb = ctbRecords;
       markGroupDone(ctbOk);
     }
 
-    function fetchCtbEtaForStop(routeNo, stopInfo, idx) {
+    function fetchCtbEtaForStop(routeNo, stopInfo) {
       var stopId = typeof stopInfo === 'string' ? stopInfo : stopInfo.stopId;
-      var stopName = (typeof stopInfo === 'object' && stopInfo && stopInfo.stopName) ? stopInfo.stopName : '起點站';
+      var stopName = (typeof stopInfo === 'object' && stopInfo && stopInfo.stopName) ? stopInfo.stopName : '城巴起點站';
+      var stopDist = (typeof stopInfo === 'object' && stopInfo && typeof stopInfo.dist === 'number') ? stopInfo.dist : 999999;
       xhrGetJson(
         'https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/' + encodeURIComponent(stopId) + '/' + encodeURIComponent(routeNo),
         function (data) {
           ctbDone++;
-          var html = '';
           if (data && data.data && data.data.length > 0) {
             ctbOk = true;
             var nowMs = new Date().getTime(), list = data.data;
-            var dest = list[0].dest_tc || list[0].dest_en || '';
-            var tHtml = buildEtaBadgesFromTimestamps(list, nowMs);
-            if (!tHtml) tHtml = '<span class="eta-sub">' + escapeHtml(list[0].rmk_tc || '暫無班次') + '</span>';
-            html = '<div class="eta-row">' +
-              '<div class="eta-left">' +
-                '<span class="route-badge badge-ctb">' + escapeHtml(routeNo) + '</span>' +
-                '<div><div class="eta-dest">往 ' + escapeHtml(dest) + '</div><div class="eta-sub">車站：' + escapeHtml(stopName) + '</div></div>' +
-              '</div>' +
-              '<div class="eta-times">' + tHtml + '</div>' +
-            '</div>';
+            var byDir = {}, dirOrder = [], j;
+            for (j = 0; j < list.length; j++) {
+              var row = list[j];
+              var dKey = (row.dir || 'O') + '_' + (row.dest_tc || row.dest_en || '');
+              if (!byDir[dKey]) { byDir[dKey] = []; dirOrder.push(dKey); }
+              byDir[dKey].push(row);
+            }
+            var di;
+            for (di = 0; di < dirOrder.length; di++) {
+              var grp = byDir[dirOrder[di]];
+              var dest = grp[0].dest_tc || grp[0].dest_en || '';
+              var tHtml = buildEtaBadgesFromTimestamps(grp, nowMs);
+              if (!tHtml) tHtml = '<span class="eta-sub">' + escapeHtml(grp[0].rmk_tc || '暫無班次') + '</span>';
+              ctbRecords.push({
+                op: 'ctb',
+                opLabel: '城巴',
+                route: routeNo,
+                dir: grp[0].dir || 'O',
+                dest: dest,
+                stopName: stopName,
+                dist: stopDist,
+                etaHtml: tHtml
+              });
+            }
           } else {
-            html = '<div class="eta-row">' +
-              '<div class="eta-left">' +
-                '<span class="route-badge badge-ctb">' + escapeHtml(routeNo) + '</span>' +
-                '<div><div class="eta-dest">暫無實時班次</div><div class="eta-sub">車站：' + escapeHtml(stopName) + '</div></div>' +
-              '</div>' +
-              '<div class="eta-times"><span class="eta-sub">--</span></div>' +
-            '</div>';
+            ctbRecords.push({
+              op: 'ctb',
+              opLabel: '城巴',
+              route: routeNo,
+              dir: 'O',
+              dest: '',
+              statusText: '暫無實時班次',
+              stopName: stopName,
+              dist: stopDist,
+              etaHtml: '<span class="eta-sub">--</span>'
+            });
           }
-          ctbMap[idx] = html;
           if (ctbDone === ctbRoutes.length) finishCtb();
         },
         function () {
           ctbDone++;
-          ctbMap[idx] = '<div class="eta-row"><span class="route-badge badge-ctb">' + escapeHtml(routeNo) + '</span><span class="eta-sub">暫時無法連線</span></div>';
+          ctbRecords.push({
+            op: 'ctb',
+            opLabel: '城巴',
+            route: routeNo,
+            dir: 'O',
+            dest: '',
+            statusText: '暫時無法連線',
+            stopName: '城巴（離線）',
+            dist: 999999,
+            etaHtml: '<span class="eta-sub">--</span>'
+          });
           if (ctbDone === ctbRoutes.length) finishCtb();
         }
       );
     }
 
-    function queryCtb(routeNo, idx) {
-      if (state.ctbStopCache[routeNo]) {
-        fetchCtbEtaForStop(routeNo, state.ctbStopCache[routeNo], idx);
+    function resolveNearestCtbStop(routeNo, stopList, cb) {
+      var useNear = (cfg.locMode === 'gps' && state.gpsLat !== null && state.gpsLng !== null && !isNaN(state.gpsLat));
+      if (!useNear || stopList.length <= 1) {
+        var firstId = stopList[0].stop;
+        xhrGetJson(
+          'https://rt.data.gov.hk/v2/transport/citybus/stop/' + encodeURIComponent(firstId),
+          function (sData) {
+            var nm = (sData && sData.data) ? (sData.data.name_tc || sData.data.name_en || '') : '';
+            cb({ stopId: firstId, stopName: nm || '城巴起點站', dist: 999999 });
+          },
+          function () { cb({ stopId: firstId, stopName: '城巴起點站', dist: 999999 }); }
+        );
+        return;
+      }
+
+      var n = stopList.length;
+      var sampleIndices = [], step = Math.max(1, Math.floor((n - 1) / 5)), si;
+      for (si = 0; si < n; si += step) sampleIndices.push(si);
+      if (sampleIndices[sampleIndices.length - 1] !== n - 1) sampleIndices.push(n - 1);
+
+      var best = null;
+      function checkBatch(indices, onBatchDone) {
+        if (indices.length === 0) { onBatchDone(); return; }
+        var done = 0, bi;
+        for (bi = 0; bi < indices.length; bi++) {
+          (function (arrIdx) {
+            var sid = stopList[arrIdx].stop;
+            xhrGetJson(
+              'https://rt.data.gov.hk/v2/transport/citybus/stop/' + encodeURIComponent(sid),
+              function (sData) {
+                done++;
+                if (sData && sData.data) {
+                  var slat = parseFloat(sData.data.lat), slng = parseFloat(sData.data.long);
+                  var nm = sData.data.name_tc || sData.data.name_en || '巴士站';
+                  var dist = (!isNaN(slat) && !isNaN(slng)) ? Math.round(haversineMeters(state.gpsLat, state.gpsLng, slat, slng)) : 999999;
+                  if (!best || dist < best.dist) {
+                    best = { arrIdx: arrIdx, stopId: sid, stopName: nm, dist: dist };
+                  }
+                }
+                if (done === indices.length) onBatchDone();
+              },
+              function () {
+                done++;
+                if (done === indices.length) onBatchDone();
+              }
+            );
+          })(indices[bi]);
+        }
+      }
+
+      checkBatch(sampleIndices, function () {
+        if (!best) {
+          cb({ stopId: stopList[0].stop, stopName: '城巴起點站', dist: 999999 });
+          return;
+        }
+        var refine = [], lo = Math.max(0, best.arrIdx - 2), hi = Math.min(n - 1, best.arrIdx + 2), ri;
+        for (ri = lo; ri <= hi; ri++) {
+          if (sampleIndices.indexOf(ri) === -1) refine.push(ri);
+        }
+        checkBatch(refine, function () {
+          cb({ stopId: best.stopId, stopName: best.stopName || '巴士站', dist: best.dist });
+        });
+      });
+    }
+
+    function queryCtb(routeNo) {
+      var coordKey = (cfg.locMode === 'gps' && state.gpsLat !== null)
+        ? (routeNo + '_' + state.gpsLat.toFixed(3) + '_' + state.gpsLng.toFixed(3))
+        : (routeNo + '_manual');
+      if (state.ctbStopCache[coordKey]) {
+        fetchCtbEtaForStop(routeNo, state.ctbStopCache[coordKey]);
         return;
       }
       xhrGetJson(
         'https://rt.data.gov.hk/v2/transport/citybus/route-stop/CTB/' + encodeURIComponent(routeNo) + '/outbound',
         function (data) {
           if (data && data.data && data.data.length > 0 && data.data[0].stop) {
-            var stopId = data.data[0].stop;
-            xhrGetJson(
-              'https://rt.data.gov.hk/v2/transport/citybus/stop/' + encodeURIComponent(stopId),
-              function (sData) {
-                var stopName = (sData && sData.data) ? (sData.data.name_tc || sData.data.name_en || '') : '';
-                var info = { stopId: stopId, stopName: stopName || '起點站' };
-                state.ctbStopCache[routeNo] = info;
-                fetchCtbEtaForStop(routeNo, info, idx);
-              },
-              function () {
-                var info = { stopId: stopId, stopName: '起點站' };
-                state.ctbStopCache[routeNo] = info;
-                fetchCtbEtaForStop(routeNo, info, idx);
-              }
-            );
+            resolveNearestCtbStop(routeNo, data.data, function (info) {
+              state.ctbStopCache[coordKey] = info;
+              fetchCtbEtaForStop(routeNo, info);
+            });
           } else {
             ctbDone++;
-            ctbMap[idx] = '<div class="eta-row"><span class="route-badge badge-ctb">' + escapeHtml(routeNo) + '</span><span class="eta-sub">查無城巴路線</span></div>';
+            ctbRecords.push({
+              op: 'ctb',
+              opLabel: '城巴',
+              route: routeNo,
+              dir: 'O',
+              dest: '',
+              statusText: '查無城巴路線',
+              stopName: '城巴路線',
+              dist: 999999,
+              etaHtml: '<span class="eta-sub">--</span>'
+            });
             if (ctbDone === ctbRoutes.length) finishCtb();
           }
         },
         function () {
           ctbDone++;
-          ctbMap[idx] = '<div class="eta-row"><span class="route-badge badge-ctb">' + escapeHtml(routeNo) + '</span><span class="eta-sub">暫時無法連線</span></div>';
+          ctbRecords.push({
+            op: 'ctb',
+            opLabel: '城巴',
+            route: routeNo,
+            dir: 'O',
+            dest: '',
+            statusText: '暫時無法連線',
+            stopName: '城巴（離線）',
+            dist: 999999,
+            etaHtml: '<span class="eta-sub">--</span>'
+          });
           if (ctbDone === ctbRoutes.length) finishCtb();
         }
       );
     }
 
     var ci;
-    for (ci = 0; ci < ctbRoutes.length; ci++) queryCtb(ctbRoutes[ci], ci);
+    for (ci = 0; ci < ctbRoutes.length; ci++) queryCtb(ctbRoutes[ci]);
 
     /* --- 9C. Green Minibus --- */
-    var gmbRegion = (cfg.locMode === 'gps' && state.gpsLat !== null && state.gpsLng !== null && !isNaN(state.gpsLat))
-      ? inferGmbRegionFromGps(state.gpsLat, state.gpsLng)
-      : (cfg.gmbRegion || 'NT');
+    var gmbRegion = cfg.gmbRegion || 'NT';
     var gmbRoutes = parseRoutes(cfg.gmbRoutes, ['88F', '88A']);
-    var gmbMap = {}, gmbDone = 0, gmbOk = false;
+    var gmbRecords = [], gmbDone = 0, gmbOk = false;
 
     function finishGmb() {
-      var out = '', g;
-      for (g = 0; g < gmbRoutes.length; g++) out += gmbMap[g] || '';
-      document.getElementById('gmbList').innerHTML = out || '<div class="eta-row"><span class="eta-sub">暫無小巴班次</span></div>';
-      document.getElementById('gmbUpdateTime').innerHTML = '更新 ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+      transitBuckets.gmb = gmbRecords;
       markGroupDone(gmbOk);
     }
 
-    function fetchGmbEta(routeNo, meta, idx) {
+    function fetchGmbEta(routeNo, meta) {
       xhrGetJson(
         'https://data.etagmb.gov.hk/eta/route-stop/' + meta.routeId + '/1/1',
         function (data) {
           gmbDone++;
-          var html = '';
           if (data && data.data && data.data.eta && data.data.eta.length > 0) {
             gmbOk = true;
-            var etas = data.data.eta, tHtml = '', e;
-            for (e = 0; e < etas.length && e < 3; e++) {
+            var etas = data.data.eta.slice(0), tHtml = '', e, seenDiff = {};
+            etas.sort(function (a, b) { return (a.diff || 0) - (b.diff || 0); });
+            for (e = 0; e < etas.length; e++) {
               var diff = etas[e].diff;
               if (typeof diff === 'number') {
-                var soonCls = diff <= 3 ? ' soon' : '';
-                tHtml += '<span class="eta-min' + soonCls + '">' + (diff <= 0 ? '即將開出' : (diff + ' 分鐘')) + '</span>';
+                var normDiff = diff < 0 ? 0 : diff;
+                if (seenDiff[normDiff]) continue;
+                seenDiff[normDiff] = true;
+                var soonCls = normDiff <= 3 ? ' soon' : '';
+                tHtml += '<span class="eta-min' + soonCls + '">' + (normDiff <= 0 ? '即將開出' : (normDiff + ' 分鐘')) + '</span>';
               }
             }
             if (!tHtml) tHtml = '<span class="eta-sub">暫無實時班次</span>';
-            var gmbStopTxt = meta.stopName ? ('車站：' + escapeHtml(meta.stopName)) : '車站：總站';
-            html = '<div class="eta-row">' +
-              '<div class="eta-left">' +
-                '<span class="route-badge badge-gmb">' + escapeHtml(routeNo) + '</span>' +
-                '<div><div class="eta-dest">往 ' + escapeHtml(meta.dest) + '</div><div class="eta-sub">' + gmbStopTxt + '</div></div>' +
-              '</div>' +
-              '<div class="eta-times">' + tHtml + '</div>' +
-            '</div>';
+            gmbRecords.push({
+              op: 'gmb',
+              opLabel: '專線小巴',
+              route: routeNo,
+              dir: 'O',
+              dest: meta.dest,
+              stopName: meta.stopName || '小巴總站',
+              dist: 999999,
+              etaHtml: tHtml
+            });
           } else {
-            var gmbStopOff = meta.stopName ? ('車站：' + escapeHtml(meta.stopName) + ' · 非服務時間') : '非服務時間／暫無預報';
-            html = '<div class="eta-row">' +
-              '<div class="eta-left">' +
-                '<span class="route-badge badge-gmb">' + escapeHtml(routeNo) + '</span>' +
-                '<div><div class="eta-dest">往 ' + escapeHtml(meta.dest) + '</div><div class="eta-sub">' + gmbStopOff + '</div></div>' +
-              '</div>' +
-              '<div class="eta-times"><span class="eta-sub">--</span></div>' +
-            '</div>';
+            gmbRecords.push({
+              op: 'gmb',
+              opLabel: '專線小巴',
+              route: routeNo,
+              dir: 'O',
+              dest: meta.dest,
+              stopName: meta.stopName || '小巴總站',
+              dist: 999999,
+              etaHtml: '<span class="eta-sub">非服務時間</span>'
+            });
           }
-          gmbMap[idx] = html;
           if (gmbDone === gmbRoutes.length) finishGmb();
         },
         function () {
           gmbDone++;
-          gmbMap[idx] = '<div class="eta-row"><span class="route-badge badge-gmb">' + escapeHtml(routeNo) + '</span><span class="eta-sub">暫時無法連線</span></div>';
+          gmbRecords.push({
+            op: 'gmb',
+            opLabel: '專線小巴',
+            route: routeNo,
+            dir: 'O',
+            dest: '',
+            statusText: '暫時無法連線',
+            stopName: '專線小巴（離線）',
+            dist: 999999,
+            etaHtml: '<span class="eta-sub">--</span>'
+          });
           if (gmbDone === gmbRoutes.length) finishGmb();
         }
       );
     }
 
-    function queryGmb(routeNo, idx) {
+    function queryGmb(routeNo) {
       var cacheKey = gmbRegion + ':' + routeNo;
       if (state.gmbRouteCache[cacheKey]) {
-        fetchGmbEta(routeNo, state.gmbRouteCache[cacheKey], idx);
+        fetchGmbEta(routeNo, state.gmbRouteCache[cacheKey]);
         return;
       }
       xhrGetJson(
@@ -2496,32 +3301,52 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
                 if (rsData && rsData.data && rsData.data.route_stops && rsData.data.route_stops.length > 0) {
                   stopName = rsData.data.route_stops[0].name_tc || rsData.data.route_stops[0].name_en || origFallback;
                 }
-                var meta = { routeId: r0.route_id, dest: dest || routeNo, stopName: stopName || '總站' };
+                var meta = { routeId: r0.route_id, dest: dest || routeNo, stopName: stopName || '小巴總站' };
                 state.gmbRouteCache[cacheKey] = meta;
-                fetchGmbEta(routeNo, meta, idx);
+                fetchGmbEta(routeNo, meta);
               },
               function () {
-                var meta = { routeId: r0.route_id, dest: dest || routeNo, stopName: origFallback || '總站' };
+                var meta = { routeId: r0.route_id, dest: dest || routeNo, stopName: origFallback || '小巴總站' };
                 state.gmbRouteCache[cacheKey] = meta;
-                fetchGmbEta(routeNo, meta, idx);
+                fetchGmbEta(routeNo, meta);
               }
             );
           } else {
             gmbDone++;
-            gmbMap[idx] = '<div class="eta-row"><span class="route-badge badge-gmb">' + escapeHtml(routeNo) + '</span><span class="eta-sub">查無此小巴路線</span></div>';
+            gmbRecords.push({
+              op: 'gmb',
+              opLabel: '專線小巴',
+              route: routeNo,
+              dir: 'O',
+              dest: '',
+              statusText: '查無此小巴路線',
+              stopName: '專線小巴路線',
+              dist: 999999,
+              etaHtml: '<span class="eta-sub">--</span>'
+            });
             if (gmbDone === gmbRoutes.length) finishGmb();
           }
         },
         function () {
           gmbDone++;
-          gmbMap[idx] = '<div class="eta-row"><span class="route-badge badge-gmb">' + escapeHtml(routeNo) + '</span><span class="eta-sub">暫時無法連線</span></div>';
+          gmbRecords.push({
+            op: 'gmb',
+            opLabel: '專線小巴',
+            route: routeNo,
+            dir: 'O',
+            dest: '',
+            statusText: '暫時無法連線',
+            stopName: '專線小巴（離線）',
+            dist: 999999,
+            etaHtml: '<span class="eta-sub">--</span>'
+          });
           if (gmbDone === gmbRoutes.length) finishGmb();
         }
       );
     }
 
     var gi;
-    for (gi = 0; gi < gmbRoutes.length; gi++) queryGmb(gmbRoutes[gi], gi);
+    for (gi = 0; gi < gmbRoutes.length; gi++) queryGmb(gmbRoutes[gi]);
   }
 
   /* =========================================================
@@ -2716,6 +3541,57 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     });
     document.getElementById('btnRefreshWx').addEventListener('click', fetchWeather);
     document.getElementById('btnRefreshTransit').addEventListener('click', fetchTransit);
+
+    document.getElementById('btnTransitPrev').addEventListener('click', function () {
+      if (state.transitPages.length <= 1) return;
+      state.transitPageIdx = (state.transitPageIdx - 1 + state.transitPages.length) % state.transitPages.length;
+      renderTransitPage();
+      startTransitPageTimer();
+    });
+    document.getElementById('btnTransitNext').addEventListener('click', function () {
+      if (state.transitPages.length <= 1) return;
+      state.transitPageIdx = (state.transitPageIdx + 1) % state.transitPages.length;
+      renderTransitPage();
+      startTransitPageTimer();
+    });
+    document.getElementById('btnTransitAutoPlay').addEventListener('click', function () {
+      state.transitPagePaused = !state.transitPagePaused;
+      renderTransitPage();
+      startTransitPageTimer();
+    });
+    document.getElementById('transitPagerDots').addEventListener('click', function (ev) {
+      var target = ev.target;
+      if (target && target.getAttribute && target.getAttribute('data-page') !== null) {
+        var p = parseInt(target.getAttribute('data-page'), 10);
+        if (!isNaN(p)) {
+          state.transitPageIdx = p;
+          renderTransitPage();
+          startTransitPageTimer();
+        }
+      }
+    });
+
+    var touchStartX = 0, touchStartY = 0;
+    document.getElementById('transitScroll').addEventListener('touchstart', function (ev) {
+      if (ev.touches && ev.touches.length === 1) {
+        touchStartX = ev.touches[0].clientX;
+        touchStartY = ev.touches[0].clientY;
+      }
+    });
+    document.getElementById('transitScroll').addEventListener('touchend', function (ev) {
+      if (state.transitPages.length <= 1 || !ev.changedTouches || ev.changedTouches.length !== 1) return;
+      var dx = ev.changedTouches[0].clientX - touchStartX;
+      var dy = ev.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 40 || Math.abs(dy) > 40) {
+        if (dx < -40 || dy < -40) {
+          state.transitPageIdx = (state.transitPageIdx + 1) % state.transitPages.length;
+        } else {
+          state.transitPageIdx = (state.transitPageIdx - 1 + state.transitPages.length) % state.transitPages.length;
+        }
+        renderTransitPage();
+        startTransitPageTimer();
+      }
+    });
     document.getElementById('btnRefreshNews').addEventListener('click', fetchNews);
 
     document.getElementById('btnTickerToggle').addEventListener('click', function () {
@@ -2723,13 +3599,17 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
       document.getElementById('btnTickerToggle').innerHTML = state.tickerPaused ? '播放' : '暫停';
     });
 
-    document.getElementById('btnCalPrevYear').addEventListener('click', function () { state.calYear--; renderCalendar(); });
-    document.getElementById('btnCalNextYear').addEventListener('click', function () { state.calYear++; renderCalendar(); });
     document.getElementById('btnCalPrevMonth').addEventListener('click', function () {
-      state.calMonth--; if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; } renderCalendar();
+      shiftSelectedDate(0, state.calView === 'monthly' ? -12 : -1);
     });
     document.getElementById('btnCalNextMonth').addEventListener('click', function () {
-      state.calMonth++; if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; } renderCalendar();
+      shiftSelectedDate(0, state.calView === 'monthly' ? 12 : 1);
+    });
+    document.getElementById('btnCalPrevDay').addEventListener('click', function () {
+      if (state.calView === 'monthly') shiftSelectedDate(0, -1); else shiftSelectedDate(-1, 0);
+    });
+    document.getElementById('btnCalNextDay').addEventListener('click', function () {
+      if (state.calView === 'monthly') shiftSelectedDate(0, 1); else shiftSelectedDate(1, 0);
     });
     document.getElementById('btnCalToday').addEventListener('click', function () {
       var now = new Date();
@@ -2738,12 +3618,20 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
       state.selectedDateStr = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
       renderCalendar();
     });
-
+    document.getElementById('btnCalViewToggle').addEventListener('click', function () {
+      state.calView = state.calView === 'monthly' ? 'daily' : 'monthly';
+      renderCalendar();
+    });
+    document.getElementById('dailyCalWrap').addEventListener('click', function () {
+      state.calView = 'monthly';
+      renderCalendar();
+    });
     document.getElementById('calBody').addEventListener('click', function (ev) {
       var target = ev.target;
       while (target && target.nodeName !== 'TD') target = target.parentNode;
       if (target && target.getAttribute('data-date')) {
         state.selectedDateStr = target.getAttribute('data-date');
+        state.calView = 'daily';
         renderCalendar();
       }
     });
@@ -2787,6 +3675,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
       cfg.gpsRadiusM = parseInt(document.getElementById('cfgGpsRadius').value, 10) || 500;
       cfg.manualLat = state.pendingLat;
       cfg.manualLng = state.pendingLng;
+      state.ctbStopCache = {};
       applyCoordinates(cfg.manualLat, cfg.manualLng);
       cfg.kmbRoutes = document.getElementById('cfgKmbRoutes').value.replace(/^\s+|\s+$/g, '') || '249M,279X';
       cfg.ctbRoutes = document.getElementById('cfgCtbRoutes').value.replace(/^\s+|\s+$/g, '') || '948';
