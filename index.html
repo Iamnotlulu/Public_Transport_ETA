@@ -21,17 +21,17 @@ html, body {
   background-color: #0b1120;
   color: #f1f5f9;
   font-family: -apple-system, "PingFang HK", "Helvetica Neue", "Heiti TC", Arial, sans-serif;
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 13px;
+  line-height: 1.35;
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
 }
 
-/* Header */
+/* Header (Compact for No-Scroll 1024x768) */
 .topbar {
   background-color: #111a2e;
   border-bottom: 1px solid #1e2d4a;
-  padding: 10px 14px;
+  padding: 6px 12px;
   display: -webkit-flex;
   display: flex;
   -webkit-flex-wrap: wrap;
@@ -44,21 +44,21 @@ html, body {
 .clock-block {
   display: -webkit-flex;
   display: flex;
-  -webkit-align-items: baseline;
-  align-items: baseline;
+  -webkit-align-items: center;
+  align-items: center;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
 }
 .clock-time {
-  font-size: 32px;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: 1px;
   color: #ffffff;
   margin-right: 12px;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
 }
 .clock-sec {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
   color: #38bdf8;
   margin-left: 2px;
@@ -70,13 +70,15 @@ html, body {
   flex-direction: column;
 }
 .date-greg {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: #e2e8f0;
+  line-height: 1.25;
 }
 .date-lunar {
-  font-size: 12px;
+  font-size: 11px;
   color: #94a3b8;
+  line-height: 1.2;
 }
 .holiday-pill {
   display: inline-block;
@@ -84,10 +86,10 @@ html, body {
   color: #fecaca;
   border: 1px solid #ef4444;
   border-radius: 10px;
-  padding: 1px 7px;
-  font-size: 11px;
+  padding: 0 6px;
+  font-size: 10px;
   font-weight: 600;
-  margin-left: 6px;
+  margin-left: 5px;
   vertical-align: middle;
 }
 
@@ -96,19 +98,14 @@ html, body {
   display: flex;
   -webkit-align-items: center;
   align-items: center;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  margin-top: 4px;
 }
 .sched-badge {
   background-color: #172540;
   border: 1px solid #2a3f66;
   border-radius: 14px;
-  padding: 5px 10px;
-  font-size: 12px;
+  padding: 4px 10px;
+  font-size: 11px;
   color: #cbd5e1;
-  margin-right: 6px;
-  cursor: pointer;
 }
 .sched-dot {
   display: inline-block;
@@ -126,8 +123,8 @@ html, body {
   background-color: #1e2d4a;
   color: #e2e8f0;
   border: 1px solid #334a73;
-  border-radius: 8px;
-  padding: 6px 11px;
+  border-radius: 7px;
+  padding: 5px 10px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -155,36 +152,8 @@ html, body {
   border-color: #10b981;
   color: #a7f3d0;
 }
-.btn-gps.inactive {
-  background-color: #1e2d4a;
-  border-color: #334a73;
-  color: #cbd5e1;
-}
-.gps-info-bar {
-  display: none;
-  background-color: #0f2922;
-  border: 1px solid #059669;
-  color: #a7f3d0;
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-size: 12px;
-  margin-bottom: 10px;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-  -webkit-align-items: center;
-  align-items: center;
-}
-.gps-info-bar.active {
-  display: -webkit-flex;
-  display: flex;
-}
-.gps-info-bar.err {
-  background-color: #450a0a;
-  border-color: #dc2626;
-  color: #fca5a5;
-}
 .btn-sm {
-  padding: 4px 8px;
+  padding: 3px 7px;
   font-size: 11px;
   margin-left: 4px;
 }
@@ -193,7 +162,7 @@ html, body {
 .ticker-bar {
   background-color: #0f172a;
   border-bottom: 1px solid #1e2d4a;
-  padding: 7px 14px;
+  padding: 5px 12px;
   display: -webkit-flex;
   display: flex;
   -webkit-align-items: center;
@@ -206,16 +175,16 @@ html, body {
   align-items: center;
   -webkit-flex-shrink: 0;
   flex-shrink: 0;
-  margin-right: 10px;
+  margin-right: 8px;
 }
 .ticker-brand {
   background-color: #dc2626;
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
-  padding: 3px 7px;
-  border-radius: 5px;
-  margin-right: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 5px;
   white-space: nowrap;
 }
 .news-tabs {
@@ -230,9 +199,9 @@ html, body {
   color: #94a3b8;
   font-size: 11px;
   font-weight: 600;
-  padding: 3px 7px;
-  border-radius: 5px;
-  margin-right: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 3px;
   cursor: pointer;
 }
 .news-tab.active {
@@ -245,11 +214,11 @@ html, body {
   flex: 1;
   overflow: hidden;
   position: relative;
-  height: 24px;
-  line-height: 24px;
+  height: 22px;
+  line-height: 22px;
   background-color: #141e33;
   border: 1px solid #1e2d4a;
-  border-radius: 6px;
+  border-radius: 5px;
   padding: 0 8px;
 }
 .ticker-track {
@@ -257,29 +226,26 @@ html, body {
   top: 0;
   left: 0;
   white-space: nowrap;
-  height: 24px;
-  line-height: 24px;
+  height: 22px;
+  line-height: 22px;
 }
 .ticker-item {
   display: inline-block;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: #f1f5f9;
   cursor: pointer;
-  margin-right: 36px;
-}
-.ticker-item:hover {
-  color: #38bdf8;
+  margin-right: 32px;
 }
 .ticker-time {
   color: #38bdf8;
   font-size: 11px;
   font-weight: 700;
-  margin-right: 6px;
+  margin-right: 5px;
 }
 .ticker-sep {
   color: #475569;
-  margin-right: 36px;
+  margin-right: 32px;
 }
 .ticker-right {
   display: -webkit-flex;
@@ -288,37 +254,41 @@ html, body {
   align-items: center;
   -webkit-flex-shrink: 0;
   flex-shrink: 0;
-  margin-left: 8px;
+  margin-left: 6px;
 }
 
-/* Main Dashboard Grid (Flexbox for iOS 9 compatibility) */
+/* Main Dashboard Grid (Compact Single-Screen 1024x768) */
 .dashboard {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 12px;
+  padding: 8px 10px;
   display: -webkit-flex;
   display: flex;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  -webkit-align-items: flex-start;
-  align-items: flex-start;
+  -webkit-align-items: stretch;
+  align-items: stretch;
 }
 .col-left {
-  width: 49%;
-  padding-right: 6px;
+  width: 52%;
+  padding-right: 5px;
 }
 .col-right {
-  width: 51%;
-  padding-left: 6px;
+  width: 48%;
+  padding-left: 5px;
 }
 
 /* Card */
 .card {
   background-color: #141e33;
   border: 1px solid #1e2d4a;
-  border-radius: 12px;
-  padding: 12px 14px;
-  margin-bottom: 12px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+.col-left .card:last-child,
+.col-right .card:last-child {
+  margin-bottom: 0;
 }
 .card-header {
   display: -webkit-flex;
@@ -328,11 +298,11 @@ html, body {
   -webkit-justify-content: space-between;
   justify-content: space-between;
   border-bottom: 1px solid #1e2d4a;
-  padding-bottom: 8px;
-  margin-bottom: 10px;
+  padding-bottom: 5px;
+  margin-bottom: 7px;
 }
 .card-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: #f8fafc;
 }
@@ -342,9 +312,9 @@ html, body {
 }
 .status-tag {
   display: inline-block;
-  font-size: 11px;
-  padding: 2px 7px;
-  border-radius: 10px;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 9px;
   background-color: #172540;
   color: #38bdf8;
   border: 1px solid #1e3a5f;
@@ -360,7 +330,7 @@ html, body {
   border-color: #dc2626;
 }
 
-/* Weather Card */
+/* Weather Card (Single-Row 9-Day Strip) */
 .wx-current {
   display: -webkit-flex;
   display: flex;
@@ -369,9 +339,9 @@ html, body {
   -webkit-justify-content: space-between;
   justify-content: space-between;
   background-color: #192642;
-  border-radius: 10px;
-  padding: 10px 12px;
-  margin-bottom: 10px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 7px;
 }
 .wx-main {
   display: -webkit-flex;
@@ -380,101 +350,93 @@ html, body {
   align-items: center;
 }
 .wx-icon-lg {
-  font-size: 40px;
+  font-size: 32px;
   line-height: 1;
-  margin-right: 12px;
+  margin-right: 10px;
 }
 .wx-temp {
-  font-size: 34px;
+  font-size: 28px;
   font-weight: 700;
   color: #ffffff;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 .wx-desc {
-  font-size: 13px;
+  font-size: 12px;
   color: #cbd5e1;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 .wx-metrics {
   text-align: right;
-  font-size: 12px;
+  font-size: 11px;
   color: #cbd5e1;
-}
-.wx-metrics div {
-  margin-bottom: 2px;
+  line-height: 1.35;
 }
 .wx-warn-bar {
   background-color: #451a03;
   border: 1px solid #d97706;
   color: #fde68a;
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-size: 12px;
-  margin-bottom: 10px;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  margin-bottom: 6px;
   display: none;
 }
 .wx-9day-title {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   color: #94a3b8;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 .wx-9day-grid {
   display: -webkit-flex;
   display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  margin-left: -3px;
-  margin-right: -3px;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  margin-left: -2px;
+  margin-right: -2px;
 }
 .wx-day-item {
-  width: 33.333%;
-  padding: 3px;
+  width: 11.111%;
+  padding: 0 2px;
 }
 .wx-day-box {
   background-color: #10192b;
   border: 1px solid #1e2d4a;
-  border-radius: 8px;
-  padding: 6px 7px;
+  border-radius: 6px;
+  padding: 4px 2px;
   text-align: center;
 }
 .wx-day-date {
-  font-size: 11px;
+  font-size: 10px;
   color: #94a3b8;
   font-weight: 600;
+  white-space: nowrap;
 }
 .wx-day-icon {
-  font-size: 20px;
+  font-size: 16px;
   margin: 2px 0;
+  line-height: 1.1;
 }
 .wx-day-temp {
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
   color: #f8fafc;
+  white-space: nowrap;
 }
 .wx-day-psr {
-  font-size: 10px;
+  font-size: 9px;
   color: #38bdf8;
-  margin-top: 1px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* Calendar Card */
-.cal-nav {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-.cal-month-label {
-  font-size: 15px;
+/* Calendar Card (Ultra-Compact) */
+.cal-month-inline {
+  font-size: 13px;
   font-weight: 700;
-  color: #ffffff;
+  color: #38bdf8;
+  margin-left: 6px;
 }
 .cal-table {
   width: 100%;
@@ -482,10 +444,10 @@ html, body {
   table-layout: fixed;
 }
 .cal-table th {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   color: #94a3b8;
-  padding: 4px 0;
+  padding: 2px 0;
   text-align: center;
   border-bottom: 1px solid #1e2d4a;
 }
@@ -494,10 +456,10 @@ html, body {
 }
 .cal-table td {
   text-align: center;
-  padding: 4px 2px;
+  padding: 2px 1px;
   vertical-align: top;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: 5px;
   border: 1px solid transparent;
 }
 .cal-table td:hover {
@@ -515,34 +477,34 @@ html, body {
   border: 1px solid #f59e0b;
 }
 .cal-gday {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: #f1f5f9;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 .cal-table td.is-holiday .cal-gday,
 .cal-table td.is-sun .cal-gday {
   color: #f87171;
 }
 .cal-lday {
-  font-size: 10px;
+  font-size: 9px;
   color: #94a3b8;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-top: 1px;
+  line-height: 1.15;
 }
 .cal-table td.is-holiday .cal-lday {
   color: #fca5a5;
   font-weight: 600;
 }
 .cal-detail-bar {
-  margin-top: 8px;
+  margin-top: 5px;
   background-color: #10192b;
   border: 1px solid #1e2d4a;
-  border-radius: 8px;
-  padding: 7px 10px;
-  font-size: 12px;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
   color: #e2e8f0;
   display: -webkit-flex;
   display: flex;
@@ -553,17 +515,40 @@ html, body {
 }
 
 /* Transit Card */
-.transit-section {
-  margin-bottom: 12px;
+.gps-info-bar {
+  display: none;
+  background-color: #0f2922;
+  border: 1px solid #059669;
+  color: #a7f3d0;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  margin-bottom: 6px;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-align-items: center;
+  align-items: center;
 }
-.transit-section:last-child {
+.gps-info-bar.active {
+  display: -webkit-flex;
+  display: flex;
+}
+.gps-info-bar.err {
+  background-color: #450a0a;
+  border-color: #dc2626;
+  color: #fca5a5;
+}
+.transit-section {
+  margin-bottom: 8px;
+}
+.transit-section:last-of-type {
   margin-bottom: 0;
 }
 .transit-label {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   color: #38bdf8;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   display: -webkit-flex;
   display: flex;
   -webkit-justify-content: space-between;
@@ -575,9 +560,9 @@ html, body {
 .eta-row {
   background-color: #10192b;
   border: 1px solid #1e2d4a;
-  border-radius: 8px;
-  padding: 8px 10px;
-  margin-bottom: 6px;
+  border-radius: 7px;
+  padding: 5px 8px;
+  margin-bottom: 4px;
   display: -webkit-flex;
   display: flex;
   -webkit-align-items: center;
@@ -591,18 +576,18 @@ html, body {
   -webkit-align-items: center;
   align-items: center;
   min-width: 0;
-  padding-right: 8px;
+  padding-right: 6px;
 }
 .route-badge {
   display: inline-block;
-  min-width: 52px;
+  min-width: 48px;
   text-align: center;
-  padding: 3px 7px;
-  border-radius: 6px;
-  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 11px;
   font-weight: 700;
   color: #ffffff;
-  margin-right: 9px;
+  margin-right: 8px;
   -webkit-flex-shrink: 0;
   flex-shrink: 0;
 }
@@ -610,7 +595,7 @@ html, body {
 .badge-ctb { background-color: #d97706; color: #ffffff; }
 .badge-gmb { background-color: #059669; }
 .eta-dest {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: #f1f5f9;
   white-space: nowrap;
@@ -618,7 +603,7 @@ html, body {
   text-overflow: ellipsis;
 }
 .eta-sub {
-  font-size: 11px;
+  font-size: 10px;
   color: #94a3b8;
 }
 .eta-times {
@@ -633,10 +618,10 @@ html, body {
   background-color: #172540;
   border: 1px solid #2a3f66;
   color: #38bdf8;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  border-radius: 6px;
-  padding: 3px 7px;
+  border-radius: 5px;
+  padding: 2px 6px;
   margin-left: 4px;
   white-space: nowrap;
 }
@@ -646,10 +631,10 @@ html, body {
   color: #6ee7b7;
 }
 .auto-bar {
-  margin-top: 10px;
-  padding-top: 8px;
+  margin-top: 7px;
+  padding-top: 6px;
   border-top: 1px solid #1e2d4a;
-  font-size: 11px;
+  font-size: 10px;
   color: #94a3b8;
   display: -webkit-flex;
   display: flex;
@@ -657,6 +642,183 @@ html, body {
   justify-content: space-between;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
+}
+
+/* =========================================================
+   Light Theme (Daytime / Sunrise-to-Sunset Mode)
+   ========================================================= */
+body.theme-light {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+body.theme-light .topbar {
+  background-color: #ffffff;
+  border-bottom-color: #cbd5e1;
+}
+body.theme-light .clock-time { color: #0f172a; }
+body.theme-light .clock-sec { color: #0284c7; }
+body.theme-light .date-greg { color: #1e293b; }
+body.theme-light .date-lunar { color: #64748b; }
+body.theme-light .holiday-pill {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border-color: #f87171;
+}
+body.theme-light .btn {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+body.theme-light .btn-primary {
+  background-color: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+body.theme-light .btn-sleep {
+  background-color: #eef2ff;
+  border-color: #818cf8;
+  color: #3730a3;
+}
+body.theme-light .btn-gps {
+  background-color: #ecfdf5;
+  border-color: #10b981;
+  color: #065f46;
+}
+body.theme-light .ticker-bar {
+  background-color: #f8fafc;
+  border-bottom-color: #cbd5e1;
+}
+body.theme-light .news-tab {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+body.theme-light .news-tab.active {
+  background-color: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+body.theme-light .ticker-viewport {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+}
+body.theme-light .ticker-item { color: #0f172a; }
+body.theme-light .ticker-time { color: #0284c7; }
+body.theme-light .card {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+}
+body.theme-light .card-header { border-bottom-color: #e2e8f0; }
+body.theme-light .card-title { color: #0f172a; }
+body.theme-light .card-sub { color: #64748b; }
+body.theme-light .status-tag {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+body.theme-light .status-tag.warn {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-color: #f59e0b;
+}
+body.theme-light .status-tag.err {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border-color: #f87171;
+}
+body.theme-light .wx-current {
+  background-color: #f1f5f9;
+}
+body.theme-light .wx-temp { color: #0f172a; }
+body.theme-light .wx-desc,
+body.theme-light .wx-metrics { color: #334155; }
+body.theme-light .wx-day-box {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+}
+body.theme-light .wx-day-date { color: #64748b; }
+body.theme-light .wx-day-temp { color: #0f172a; }
+body.theme-light .wx-day-psr { color: #0284c7; }
+body.theme-light .cal-month-inline { color: #0284c7; }
+body.theme-light .cal-table th { color: #64748b; border-bottom-color: #e2e8f0; }
+body.theme-light .cal-table th.sun { color: #dc2626; }
+body.theme-light .cal-gday { color: #0f172a; }
+body.theme-light .cal-lday { color: #64748b; }
+body.theme-light .cal-table td:hover { background-color: #f1f5f9; }
+body.theme-light .cal-table td.is-today {
+  background-color: #e0f2fe;
+  border-color: #0284c7;
+}
+body.theme-light .cal-table td.is-selected {
+  background-color: #fef3c7;
+  border-color: #d97706;
+}
+body.theme-light .cal-table td.is-holiday .cal-gday,
+body.theme-light .cal-table td.is-sun .cal-gday { color: #dc2626; }
+body.theme-light .cal-table td.is-holiday .cal-lday { color: #b91c1c; }
+body.theme-light .cal-detail-bar {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+  color: #1e293b;
+}
+body.theme-light .eta-row {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+}
+body.theme-light .eta-dest { color: #0f172a; }
+body.theme-light .eta-sub { color: #64748b; }
+body.theme-light .eta-min {
+  background-color: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+body.theme-light .eta-min.soon {
+  background-color: #d1fae5;
+  border-color: #10b981;
+  color: #065f46;
+}
+body.theme-light .transit-label.kmb-lbl { color: #b91c1c; }
+body.theme-light .transit-label.ctb-lbl { color: #b45309; }
+body.theme-light .transit-label.gmb-lbl { color: #047857; }
+body.theme-light .gps-info-bar {
+  background-color: #ecfdf5;
+  border-color: #10b981;
+  color: #065f46;
+}
+body.theme-light .gps-info-bar.err {
+  background-color: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+body.theme-light .auto-bar {
+  border-top-color: #e2e8f0;
+  color: #64748b;
+}
+body.theme-light .modal-box {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+body.theme-light .modal-header,
+body.theme-light .modal-footer,
+body.theme-light .form-section-title { border-color: #e2e8f0; }
+body.theme-light .modal-title { color: #0f172a; }
+body.theme-light .form-section-title { color: #0284c7; }
+body.theme-light .form-label { color: #334155; }
+body.theme-light .form-input,
+body.theme-light .form-select {
+  background-color: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+body.theme-light .sched-badge {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+body.theme-light .tip-box {
+  background-color: #f1f5f9;
+  color: #475569;
 }
 
 /* Sleep Overlay */
@@ -704,7 +866,7 @@ html, body {
   background-color: #1e1b4b;
   border-bottom: 1px solid #4f46e5;
   color: #e0e7ff;
-  padding: 7px 14px;
+  padding: 5px 12px;
   font-size: 12px;
   -webkit-align-items: center;
   align-items: center;
@@ -726,7 +888,7 @@ html, body {
   bottom: 0;
   background-color: rgba(0, 0, 0, 0.72);
   z-index: 5000;
-  padding: 16px;
+  padding: 12px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -734,12 +896,12 @@ html, body {
   display: block;
 }
 .modal-box {
-  max-width: 540px;
-  margin: 16px auto;
+  max-width: 560px;
+  margin: 10px auto;
   background-color: #141e33;
   border: 1px solid #2a3f66;
   border-radius: 12px;
-  padding: 16px;
+  padding: 14px 16px;
 }
 .modal-header {
   display: -webkit-flex;
@@ -749,19 +911,19 @@ html, body {
   -webkit-align-items: center;
   align-items: center;
   border-bottom: 1px solid #1e2d4a;
-  padding-bottom: 10px;
-  margin-bottom: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
 }
 .modal-title {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   color: #ffffff;
 }
 .form-section-title {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   color: #38bdf8;
-  margin: 12px 0 6px 0;
+  margin: 10px 0 6px 0;
   padding-top: 8px;
   border-top: 1px solid #1e2d4a;
 }
@@ -771,11 +933,11 @@ html, body {
   border-top: none;
 }
 .form-group {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .form-label {
   display: block;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   color: #cbd5e1;
   margin-bottom: 4px;
@@ -793,8 +955,8 @@ html, body {
   color: #f1f5f9;
   border: 1px solid #334a73;
   border-radius: 6px;
-  padding: 6px 9px;
-  font-size: 13px;
+  padding: 5px 8px;
+  font-size: 12px;
 }
 .form-input {
   width: 100%;
@@ -805,31 +967,39 @@ html, body {
 .tip-box {
   background-color: #10192b;
   border-left: 3px solid #38bdf8;
-  padding: 8px 10px;
-  font-size: 12px;
+  padding: 6px 9px;
+  font-size: 11px;
   color: #94a3b8;
   border-radius: 4px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 .modal-footer {
   display: -webkit-flex;
   display: flex;
   -webkit-justify-content: flex-end;
   justify-content: flex-end;
-  margin-top: 14px;
-  padding-top: 10px;
+  margin-top: 12px;
+  padding-top: 8px;
   border-top: 1px solid #1e2d4a;
 }
 
-/* Responsive for Narrow / Portrait Screens */
+/* Responsive for Portrait / Narrow Screens */
 @media (max-width: 767px) {
   .col-left, .col-right {
     width: 100%;
     padding-left: 0;
     padding-right: 0;
   }
-  .clock-time {
-    font-size: 26px;
+  .col-left .card:last-child {
+    margin-bottom: 8px;
+  }
+  .wx-9day-grid {
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+  .wx-day-item {
+    width: 33.333%;
+    margin-bottom: 4px;
   }
   .ticker-bar {
     -webkit-flex-wrap: wrap;
@@ -837,7 +1007,7 @@ html, body {
   }
   .ticker-left {
     width: 100%;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     margin-right: 0;
   }
   .ticker-viewport {
@@ -847,7 +1017,7 @@ html, body {
   }
   .ticker-right {
     margin-left: 0;
-    margin-top: 6px;
+    margin-top: 4px;
   }
 }
 </style>
@@ -863,7 +1033,7 @@ html, body {
   </div>
 </div>
 
-<!-- Header Bar -->
+<!-- Header Bar (Top-right ONLY 全部更新 & 設定) -->
 <div class="topbar">
   <div class="clock-block">
     <div class="clock-time"><span id="clockHM">--:--</span><span class="clock-sec" id="clockSec">--</span></div>
@@ -903,7 +1073,7 @@ html, body {
 
 <!-- Main Dashboard -->
 <div class="dashboard">
-  <!-- Left Column: Weather + Calendar -->
+  <!-- Left Column: Weather (9-day single row) + Calendar -->
   <div class="col-left">
     <!-- Weather Card -->
     <div class="card">
@@ -929,9 +1099,8 @@ html, body {
           </div>
         </div>
         <div class="wx-metrics">
-          <div>相對濕度：<strong id="wxHumidity">--%</strong></div>
-          <div>紫外線指數：<strong id="wxUv">--</strong></div>
-          <div>更新時間：<span id="wxUpdateTime">--:--</span></div>
+          <div>濕度：<strong id="wxHumidity">--%</strong> ｜ UV：<strong id="wxUv">--</strong></div>
+          <div>更新：<span id="wxUpdateTime">--:--</span> ｜ <span id="sunTimesLabel">日出 --:-- / 日落 --:--</span></div>
         </div>
       </div>
 
@@ -944,7 +1113,8 @@ html, body {
       <div class="card-header">
         <div>
           <span class="card-title">萬年曆</span>
-          <span class="card-sub">香港公眾假期・農曆</span>
+          <span class="cal-month-inline" id="calMonthLabel">----年 --月</span>
+          <span class="card-sub" id="calGanZhiLabel" style="margin-left: 4px;"></span>
         </div>
         <div>
           <button type="button" class="btn btn-sm" id="btnCalPrevYear">«</button>
@@ -953,11 +1123,6 @@ html, body {
           <button type="button" class="btn btn-sm" id="btnCalNextMonth">›</button>
           <button type="button" class="btn btn-sm" id="btnCalNextYear">»</button>
         </div>
-      </div>
-
-      <div class="cal-nav">
-        <div class="cal-month-label" id="calMonthLabel">----年 --月</div>
-        <div class="card-sub" id="calGanZhiLabel">--年</div>
       </div>
 
       <table class="cal-table">
@@ -997,8 +1162,8 @@ html, body {
       </div>
 
       <div id="gpsInfoBar" class="gps-info-bar">
-        <span id="gpsInfoText">正在取得 GPS 定位...</span>
-        <button type="button" class="btn btn-sm" id="btnGpsRelocate">重新定位</button>
+        <span id="gpsInfoText">正在取得座標...</span>
+        <button type="button" class="btn btn-sm" id="btnGpsRelocate">更新位置</button>
       </div>
 
       <!-- KMB Section -->
@@ -1046,19 +1211,32 @@ html, body {
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">看板、交通路線與更新排程設定</div>
+      <div class="modal-title">看板、主題、GPS 座標與排程設定</div>
       <button type="button" class="btn btn-sm" id="btnCloseSettings">關閉</button>
     </div>
 
-    <div class="form-section-title first">0. 位置來源（GPS 自動定位／手動設定）</div>
+    <!-- Section 0: Theme Mode (Sunrise/Sunset Auto) -->
+    <div class="form-section-title first">1. 背景主調（支援日出／日落自動切換）</div>
     <div class="form-group">
-      <label class="form-label">資訊定位方式</label>
       <div class="form-row">
-        <select id="cfgLocMode" class="form-select" style="width: 54%;">
-          <option value="manual">手動設定（使用下方氣象站及路線）</option>
-          <option value="gps">GPS 自動定位（自動偵測附近氣象站與巴士站）</option>
+        <select id="cfgThemeMode" class="form-select" style="width: 58%;">
+          <option value="auto">自動（跟隨香港日出淺色／日落深色）</option>
+          <option value="dark">固定深色主調</option>
+          <option value="light">固定淺色主調</option>
         </select>
-        <span style="font-size: 12px; margin: 0 6px;">搜尋半徑：</span>
+        <span id="cfgSunPreview" style="font-size: 11px; color: #94a3b8;">今日日出 --:--・日落 --:--</span>
+      </div>
+    </div>
+
+    <!-- Section 1: GPS / Manual Coordinate Location -->
+    <div class="form-section-title">2. 位置來源（GPS／手動輸入座標搜尋附近站）</div>
+    <div class="form-group">
+      <div class="form-row">
+        <select id="cfgLocMode" class="form-select" style="width: 56%;">
+          <option value="manual">手動指定路線與氣象站</option>
+          <option value="gps">座標定位（自動搜尋附近氣象站與九巴站）</option>
+        </select>
+        <span style="font-size: 11px; margin: 0 4px;">半徑：</span>
         <select id="cfgGpsRadius" class="form-select">
           <option value="300">300 米</option>
           <option value="500">500 米</option>
@@ -1066,23 +1244,50 @@ html, body {
           <option value="1200">1200 米</option>
         </select>
       </div>
-      <div class="form-row" style="margin-top: 6px; -webkit-justify-content: space-between; justify-content: space-between;">
-        <span id="cfgGpsStatus" style="font-size: 11px; color: #94a3b8;">GPS 狀態：未啟用（需 HTTPS 及允許 Safari 定位權限）</span>
-        <button type="button" class="btn btn-sm btn-gps" id="btnModalLocate">立即取得 GPS</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">快速地區座標預設，或手動輸入經緯度（無需依賴 Safari GPS 權限）</label>
+      <div class="form-row" style="margin-bottom: 5px;">
+        <select id="cfgDistrictPreset" class="form-select" style="width: 44%;">
+          <option value="">-- 選擇地區填入座標 --</option>
+          <option value="22.3442,114.1100">青衣站 (22.3442, 114.1100)</option>
+          <option value="22.3705,114.1114">荃灣 (22.3705, 114.1114)</option>
+          <option value="22.3822,114.1879">沙田 (22.3822, 114.1879)</option>
+          <option value="22.3908,113.9726">屯門 (22.3908, 113.9726)</option>
+          <option value="22.3193,114.1694">旺角 (22.3193, 114.1694)</option>
+          <option value="22.2988,114.1722">尖沙咀 (22.2988, 114.1722)</option>
+          <option value="22.3121,114.2264">觀塘 (22.3121, 114.2264)</option>
+          <option value="22.3074,114.2600">將軍澳 (22.3074, 114.2600)</option>
+          <option value="22.2819,114.1583">中環 (22.2819, 114.1583)</option>
+          <option value="22.2800,114.1850">銅鑼灣 (22.2800, 114.1850)</option>
+          <option value="22.4446,114.1704">大埔 (22.4446, 114.1704)</option>
+          <option value="22.4445,114.0222">元朗 (22.4445, 114.0222)</option>
+        </select>
+        <input type="text" id="cfgManualLat" class="form-input" style="width: 26%; margin-right: 4px;" placeholder="緯度 22.3442">
+        <input type="text" id="cfgManualLng" class="form-input" style="width: 27%;" placeholder="經度 114.1100">
+      </div>
+      <div class="form-row" style="-webkit-justify-content: space-between; justify-content: space-between;">
+        <span id="cfgGpsStatus" style="font-size: 11px; color: #94a3b8;">Safari 若以本機檔案或非 HTTPS 開啟會封鎖自動 GPS，請用上方手動座標。</span>
+        <button type="button" class="btn btn-sm btn-gps" id="btnModalLocate">嘗試 Safari GPS</button>
       </div>
     </div>
 
-    <div class="form-section-title">1. 公共交通路線設定（手動模式／GPS 備用路線）</div>
+    <!-- Section 2: Transit Routes -->
+    <div class="form-section-title">3. 公共交通路線（手動模式／座標備用路線）</div>
     <div class="form-group">
-      <label class="form-label">九巴 KMB 路線（逗號分隔，例如：249M,279X）</label>
-      <input type="text" id="cfgKmbRoutes" class="form-input" placeholder="249M,279X">
+      <div class="form-row">
+        <div style="width: 49%; padding-right: 4px;">
+          <label class="form-label">九巴 KMB（逗號分隔）</label>
+          <input type="text" id="cfgKmbRoutes" class="form-input" placeholder="249M,279X">
+        </div>
+        <div style="width: 51%; padding-left: 4px;">
+          <label class="form-label">城巴 Citybus（逗號分隔）</label>
+          <input type="text" id="cfgCtbRoutes" class="form-input" placeholder="948">
+        </div>
+      </div>
     </div>
     <div class="form-group">
-      <label class="form-label">城巴 Citybus 路線（逗號分隔，例如：948）</label>
-      <input type="text" id="cfgCtbRoutes" class="form-input" placeholder="948">
-    </div>
-    <div class="form-group">
-      <label class="form-label">專線小巴 GMB 地區及路線（逗號分隔，例如：88F,88A）</label>
+      <label class="form-label">專線小巴 GMB 地區及路線</label>
       <div class="form-row">
         <select id="cfgGmbRegion" class="form-select" style="width: 34%;">
           <option value="NT">新界 (NT)</option>
@@ -1093,39 +1298,40 @@ html, body {
       </div>
     </div>
 
-    <div class="form-section-title">2. 定時自動更新頻率</div>
+    <!-- Section 3: Auto-Refresh Intervals -->
+    <div class="form-section-title">4. 定時自動更新頻率與氣象站</div>
     <div class="form-group">
       <div class="form-row">
-        <span style="font-size: 12px; margin-right: 6px;">交通到站：</span>
+        <span style="font-size: 11px; margin-right: 4px;">交通：</span>
         <select id="cfgTransitSec" class="form-select">
-          <option value="30">每 30 秒</option>
-          <option value="60">每 60 秒</option>
-          <option value="120">每 2 分鐘</option>
-          <option value="300">每 5 分鐘</option>
+          <option value="30">30 秒</option>
+          <option value="60">60 秒</option>
+          <option value="120">2 分鐘</option>
+          <option value="300">5 分鐘</option>
         </select>
-        <span style="font-size: 12px; margin: 0 6px;">天氣：</span>
+        <span style="font-size: 11px; margin: 0 4px;">天氣：</span>
         <select id="cfgWxMin" class="form-select">
-          <option value="5">每 5 分鐘</option>
-          <option value="10">每 10 分鐘</option>
-          <option value="15">每 15 分鐘</option>
-          <option value="30">每 30 分鐘</option>
+          <option value="5">5 分鐘</option>
+          <option value="10">10 分鐘</option>
+          <option value="15">15 分鐘</option>
+          <option value="30">30 分鐘</option>
+        </select>
+        <span style="font-size: 11px; margin: 0 4px;">新聞：</span>
+        <select id="cfgNewsMin" class="form-select">
+          <option value="5">5 分鐘</option>
+          <option value="10">10 分鐘</option>
+          <option value="15">15 分鐘</option>
+          <option value="30">30 分鐘</option>
         </select>
       </div>
       <div class="form-row" style="margin-top: 6px;">
-        <span style="font-size: 12px; margin-right: 6px;">新聞走馬燈：</span>
-        <select id="cfgNewsMin" class="form-select">
-          <option value="5">每 5 分鐘</option>
-          <option value="10">每 10 分鐘</option>
-          <option value="15">每 15 分鐘</option>
-          <option value="30">每 30 分鐘</option>
-        </select>
-        <span style="font-size: 12px; margin: 0 6px;">氣象站：</span>
+        <span style="font-size: 11px; margin-right: 6px;">手動氣象站：</span>
         <select id="cfgWxStation" class="form-select">
           <option value="青衣">青衣</option>
           <option value="香港天文台">香港天文台</option>
           <option value="荃灣城門谷">荃灣城門谷</option>
           <option value="沙田">沙田</option>
-          <option value="屯門">屯門</option>
+          <option value="深水埗">深水埗</option>
           <option value="觀塘">觀塘</option>
           <option value="將軍澳">將軍澳</option>
           <option value="跑馬地">跑馬地</option>
@@ -1134,10 +1340,11 @@ html, body {
       </div>
     </div>
 
-    <div class="form-section-title">3. 排程開/關屏幕（護屏休眠模式）</div>
+    <!-- Section 4: Scheduled Screen Sleep -->
+    <div class="form-section-title">5. 排程開/關屏幕（護屏休眠模式）</div>
     <div class="form-group">
-      <div class="form-row" style="margin-bottom: 8px; -webkit-justify-content: space-between; justify-content: space-between;">
-        <div class="sched-badge" style="margin-right: 0; cursor: default;">
+      <div class="form-row" style="margin-bottom: 6px; -webkit-justify-content: space-between; justify-content: space-between;">
+        <div class="sched-badge" style="cursor: default;">
           <span class="sched-dot" id="schedDot"></span>
           <span id="schedStatusText">屏幕排程 07:00–23:00</span>
         </div>
@@ -1146,26 +1353,19 @@ html, body {
       <label class="form-label">
         <input type="checkbox" id="cfgSchedEnabled"> 啟用自動排程開/關屏幕
       </label>
-      <div class="form-row" style="margin-top: 6px;">
-        <span style="margin-right: 6px; font-size: 12px;">開啟：</span>
+      <div class="form-row" style="margin-top: 5px;">
+        <span style="margin-right: 4px; font-size: 11px;">開啟：</span>
         <select id="cfgWakeH" class="form-select"></select>
-        <span style="margin-right: 6px;">:</span>
+        <span style="margin-right: 4px;">:</span>
         <select id="cfgWakeM" class="form-select"></select>
-        <span style="margin: 0 8px; font-size: 12px;">關閉：</span>
+        <span style="margin: 0 6px; font-size: 11px;">關閉：</span>
         <select id="cfgSleepH" class="form-select"></select>
-        <span style="margin-right: 6px;">:</span>
+        <span style="margin-right: 4px;">:</span>
         <select id="cfgSleepM" class="form-select"></select>
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label class="form-label">休眠畫面樣式</label>
-      <select id="cfgSleepMode" class="form-select" style="width: 100%;">
-        <option value="dim">極暗時鐘（夜間微光，輕觸即喚醒）</option>
-        <option value="black">全黑屏幕（純黑 #000000，最低亮度）</option>
-      </select>
-      <div class="tip-box">
-        <strong>iPad 2 使用貼士：</strong>在 Safari 按「分享 → 加入主畫面」可全螢幕顯示；建議將 iPad「設定 → 一般 → 自動鎖定」設為「永不」並配合排程休眠使用。
+        <select id="cfgSleepMode" class="form-select" style="margin-left: 4px;">
+          <option value="dim">極暗時鐘</option>
+          <option value="black">全黑護屏</option>
+        </select>
       </div>
     </div>
 
@@ -1184,7 +1384,7 @@ html, body {
       <button type="button" class="btn btn-sm" id="btnCloseNews">關閉</button>
     </div>
     <div class="card-sub" id="newsModalTime" style="margin-bottom: 8px;"></div>
-    <div id="newsModalBody" style="font-size: 14px; line-height: 1.6; color: #e2e8f0; margin-bottom: 12px;"></div>
+    <div id="newsModalBody" style="font-size: 13px; line-height: 1.6; margin-bottom: 12px;"></div>
     <div class="modal-footer">
       <a id="newsModalLink" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration: none;">前往香港電台原文</a>
     </div>
@@ -1247,12 +1447,8 @@ html, body {
         }
       }
     };
-    xhr.ontimeout = function () {
-      fail('timeout');
-    };
-    xhr.onerror = function () {
-      fail('network error');
-    };
+    xhr.ontimeout = function () { fail('timeout'); };
+    xhr.onerror = function () { fail('network error'); };
     try {
       xhr.send();
     } catch (e) {
@@ -1261,6 +1457,7 @@ html, body {
   }
 
   var DEFAULT_CFG = {
+    themeMode: 'auto',
     schedEnabled: false,
     wakeH: 7,
     wakeM: 0,
@@ -1277,7 +1474,9 @@ html, body {
     newsRefreshMin: 15,
     newsCat: 'local',
     locMode: 'manual',
-    gpsRadiusM: 500
+    gpsRadiusM: 500,
+    manualLat: 22.3442,
+    manualLng: 114.1100
   };
 
   var cfg = loadConfig();
@@ -1298,8 +1497,9 @@ html, body {
     ctbStopCache: {},
     gmbRouteCache: {},
     kmbStopsCache: null,
-    gpsLat: null,
-    gpsLng: null,
+    gpsLat: cfg.manualLat,
+    gpsLng: cfg.manualLng,
+    gpsSource: 'manual',
     gpsNearestWx: '',
     gpsNearestWxKm: null,
     gpsError: ''
@@ -1312,7 +1512,7 @@ html, body {
       if (DEFAULT_CFG.hasOwnProperty(k)) out[k] = DEFAULT_CFG[k];
     }
     try {
-      var raw = window.localStorage.getItem('hk_ipad2_dash_cfg_v2');
+      var raw = window.localStorage.getItem('hk_ipad2_dash_cfg_v3');
       if (raw) {
         var parsed = JSON.parse(raw);
         for (k in parsed) {
@@ -1327,12 +1527,79 @@ html, body {
 
   function saveConfig() {
     try {
-      window.localStorage.setItem('hk_ipad2_dash_cfg_v2', JSON.stringify(cfg));
+      window.localStorage.setItem('hk_ipad2_dash_cfg_v3', JSON.stringify(cfg));
     } catch (e) {}
   }
 
   /* =========================================================
-     2. Chinese Lunar Calendar (1900-2100) & HK Public Holidays
+     2. Sunrise / Sunset Calculator (NOAA Solar Algorithm, UTC+8)
+     ========================================================= */
+  function calcSunTimes(dateObj, lat, lng) {
+    var start = new Date(dateObj.getFullYear(), 0, 0);
+    var diff = dateObj - start;
+    var doy = Math.floor(diff / 86400000);
+    var rad = Math.PI / 180;
+    var gamma = (2 * Math.PI / 365) * (doy - 1);
+    var eqtime = 229.18 * (
+      0.000075 +
+      0.001868 * Math.cos(gamma) -
+      0.032077 * Math.sin(gamma) -
+      0.014615 * Math.cos(2 * gamma) -
+      0.040849 * Math.sin(2 * gamma)
+    );
+    var decl = 0.006918 -
+      0.399912 * Math.cos(gamma) +
+      0.070257 * Math.sin(gamma) -
+      0.006758 * Math.cos(2 * gamma) +
+      0.000907 * Math.sin(2 * gamma) -
+      0.002697 * Math.cos(3 * gamma) +
+      0.001480 * Math.sin(3 * gamma);
+    var cosHa = (Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(decl))) - Math.tan(lat * rad) * Math.tan(decl);
+    if (cosHa > 1) cosHa = 1;
+    if (cosHa < -1) cosHa = -1;
+    var haDeg = Math.acos(cosHa) / rad;
+    var tzOffsetMin = 480; /* HKT UTC+8 */
+    var sunriseMin = Math.round(720 - 4 * (lng + haDeg) - eqtime + tzOffsetMin);
+    var sunsetMin = Math.round(720 - 4 * (lng - haDeg) - eqtime + tzOffsetMin);
+    sunriseMin = ((sunriseMin % 1440) + 1440) % 1440;
+    sunsetMin = ((sunsetMin % 1440) + 1440) % 1440;
+    return {
+      sunriseMin: sunriseMin,
+      sunsetMin: sunsetMin,
+      sunriseStr: pad2(Math.floor(sunriseMin / 60)) + ':' + pad2(sunriseMin % 60),
+      sunsetStr: pad2(Math.floor(sunsetMin / 60)) + ':' + pad2(sunsetMin % 60)
+    };
+  }
+
+  function applyTheme(now) {
+    var lat = (state.gpsLat !== null && !isNaN(state.gpsLat)) ? state.gpsLat : 22.3442;
+    var lng = (state.gpsLng !== null && !isNaN(state.gpsLng)) ? state.gpsLng : 114.1100;
+    var sun = calcSunTimes(now, lat, lng);
+
+    var sunEl = document.getElementById('sunTimesLabel');
+    if (sunEl) sunEl.innerHTML = '日出 ' + sun.sunriseStr + ' / 日落 ' + sun.sunsetStr;
+    var prevEl = document.getElementById('cfgSunPreview');
+    if (prevEl) prevEl.innerHTML = '今日日出 ' + sun.sunriseStr + '・日落 ' + sun.sunsetStr;
+
+    var isLight = false;
+    if (cfg.themeMode === 'light') {
+      isLight = true;
+    } else if (cfg.themeMode === 'dark') {
+      isLight = false;
+    } else {
+      var curMin = now.getHours() * 60 + now.getMinutes();
+      isLight = (curMin >= sun.sunriseMin && curMin < sun.sunsetMin);
+    }
+
+    if (isLight) {
+      document.body.className = 'theme-light';
+    } else {
+      document.body.className = '';
+    }
+  }
+
+  /* =========================================================
+     3. Chinese Lunar Calendar (1900-2100) & HK Public Holidays
      ========================================================= */
   var LUNAR_INFO = [
     0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
@@ -1376,13 +1643,9 @@ html, body {
     }
     return sum + leapDays(y);
   }
-  function leapMonth(y) {
-    return LUNAR_INFO[y - 1900] & 0xf;
-  }
+  function leapMonth(y) { return LUNAR_INFO[y - 1900] & 0xf; }
   function leapDays(y) {
-    if (leapMonth(y)) {
-      return (LUNAR_INFO[y - 1900] & 0x10000) ? 30 : 29;
-    }
+    if (leapMonth(y)) return (LUNAR_INFO[y - 1900] & 0x10000) ? 30 : 29;
     return 0;
   }
   function monthDays(y, m) {
@@ -1401,18 +1664,13 @@ html, body {
       temp = lYearDays(i);
       offset -= temp;
     }
-    if (offset < 0) {
-      offset += temp;
-      i--;
-    }
+    if (offset < 0) { offset += temp; i--; }
     var lunarYear = i;
     var leap = leapMonth(lunarYear);
     var isLeap = false;
     for (i = 1; i < 13 && offset > 0; i++) {
       if (leap > 0 && i === (leap + 1) && !isLeap) {
-        --i;
-        isLeap = true;
-        temp = leapDays(lunarYear);
+        --i; isLeap = true; temp = leapDays(lunarYear);
       } else {
         temp = monthDays(lunarYear, i);
       }
@@ -1420,33 +1678,22 @@ html, body {
       offset -= temp;
     }
     if (offset === 0 && leap > 0 && i === leap + 1) {
-      if (isLeap) {
-        isLeap = false;
-      } else {
-        isLeap = true;
-        --i;
-      }
+      if (isLeap) isLeap = false;
+      else { isLeap = true; --i; }
     }
-    if (offset < 0) {
-      offset += temp;
-      --i;
-    }
+    if (offset < 0) { offset += temp; --i; }
     var lunarMonth = i;
     var lunarDay = offset + 1;
     var gzIdx = (lunarYear - 1900 + 36) % 60;
-    var ganZhi = GAN[gzIdx % 10] + ZHI[gzIdx % 12];
-    var zodiac = ZODIAC[gzIdx % 12];
-    var monthStr = (isLeap ? '閏' : '') + LUNAR_MONTHS[lunarMonth - 1] + '月';
-    var dayStr = LUNAR_DAYS[lunarDay - 1] || '';
     return {
       year: lunarYear,
       month: lunarMonth,
       day: lunarDay,
       isLeap: isLeap,
-      ganZhi: ganZhi,
-      zodiac: zodiac,
-      monthStr: monthStr,
-      dayStr: dayStr
+      ganZhi: GAN[gzIdx % 10] + ZHI[gzIdx % 12],
+      zodiac: ZODIAC[gzIdx % 12],
+      monthStr: (isLeap ? '閏' : '') + LUNAR_MONTHS[lunarMonth - 1] + '月',
+      dayStr: LUNAR_DAYS[lunarDay - 1] || ''
     };
   }
 
@@ -1509,7 +1756,7 @@ html, body {
   }
 
   /* =========================================================
-     3. Clock & Scheduled Screen On/Off
+     4. Clock, Theme & Scheduled Screen On/Off
      ========================================================= */
   function isWithinSleepSchedule(now) {
     if (!cfg.schedEnabled) return false;
@@ -1517,11 +1764,8 @@ html, body {
     var wakeMin = cfg.wakeH * 60 + cfg.wakeM;
     var sleepMin = cfg.sleepH * 60 + cfg.sleepM;
     if (sleepMin === wakeMin) return false;
-    if (sleepMin > wakeMin) {
-      return curMin >= sleepMin || curMin < wakeMin;
-    } else {
-      return curMin >= sleepMin && curMin < wakeMin;
-    }
+    if (sleepMin > wakeMin) return curMin >= sleepMin || curMin < wakeMin;
+    return curMin >= sleepMin && curMin < wakeMin;
   }
 
   function updateScheduleUI() {
@@ -1578,7 +1822,6 @@ html, body {
     var d = now.getDate();
     var todayStr = y + '-' + pad2(m) + '-' + pad2(d);
 
-    /* Auto-rollover calendar at midnight */
     if (state.lastTodayStr && state.lastTodayStr !== todayStr) {
       state.calYear = y;
       state.calMonth = m - 1;
@@ -1596,11 +1839,12 @@ html, body {
     document.getElementById('headerLunarDate').innerHTML =
       '農曆 ' + lunar.ganZhi + '年（' + lunar.zodiac + '年）' + lunar.monthStr + lunar.dayStr;
 
+    applyTheme(now);
     applySleepState(now);
   }
 
   /* =========================================================
-     4. Perpetual Calendar Rendering
+     5. Perpetual Calendar Rendering
      ========================================================= */
   function renderCalendar() {
     var y = state.calYear;
@@ -1660,9 +1904,7 @@ html, body {
         cellIdx++;
       }
       rowHtml += '</tr>';
-      if (row < 5 || hasCurrentMonth) {
-        html += rowHtml;
-      }
+      if (row < 5 || hasCurrentMonth) html += rowHtml;
     }
     document.getElementById('calBody').innerHTML = html;
     renderSelectedDayDetail();
@@ -1682,77 +1924,13 @@ html, body {
       '<strong>' + y + '年' + m + '月' + d + '日 ' + WEEKDAYS[dt.getDay()] + '</strong>・農曆 ' +
       lunar.ganZhi + '年 ' + lunar.monthStr + lunar.dayStr;
     document.getElementById('calDetailRight').innerHTML = hol
-      ? '<span style="color:#f87171;font-weight:700;">香港公眾假期：' + escapeHtml(hol) + '</span>'
-      : (dt.getDay() === 0 ? '<span style="color:#f87171;">星期日（公眾假期）</span>' : '<span style="color:#94a3b8;">平日</span>');
+      ? '<span style="color:#ef4444;font-weight:700;">公眾假期：' + escapeHtml(hol) + '</span>'
+      : (dt.getDay() === 0 ? '<span style="color:#ef4444;">星期日</span>' : '<span style="color:#94a3b8;">平日</span>');
   }
 
   /* =========================================================
-     5. HKO Live Weather & 9-Day Forecast
+     6. Coordinates, GPS & HKO Weather
      ========================================================= */
-  var HKO_ICON_MAP = {
-    50: ['☀️', '陽光充沛'],
-    51: ['🌤️', '間有陽光'],
-    52: ['⛅', '短暫陽光'],
-    53: ['🌦️', '間有陽光及幾陣驟雨'],
-    54: ['🌦️', '短暫陽光及驟雨'],
-    60: ['☁️', '多雲'],
-    61: ['☁️', '密雲'],
-    62: ['🌧️', '微雨'],
-    63: ['🌧️', '有雨'],
-    64: ['⛈️', '大雨'],
-    65: ['⛈️', '雷暴'],
-    70: ['🌙', '天色良好'],
-    71: ['🌙', '天色良好'],
-    72: ['🌙', '天色良好'],
-    73: ['🌕', '天色良好'],
-    74: ['🌙', '天色良好'],
-    75: ['🌙', '天色良好'],
-    76: ['☁️', '大致多雲'],
-    77: ['🌙', '天色大致良好'],
-    80: ['💨', '大風'],
-    81: ['🏜️', '乾燥'],
-    82: ['💧', '潮濕'],
-    83: ['🌫️', '有霧'],
-    84: ['🌫️', '薄霧'],
-    85: ['🌫️', '煙霞'],
-    90: ['🥵', '酷熱'],
-    91: ['🌡️', '和暖'],
-    92: ['🍃', '清涼'],
-    93: ['🥶', '寒冷']
-  };
-
-  function hkoIconInfo(code) {
-    return HKO_ICON_MAP[code] || ['⛅', '天氣報告'];
-  }
-
-  function formatHkoDate(yyyymmdd) {
-    if (!yyyymmdd || yyyymmdd.length < 8) return yyyymmdd || '';
-    var m = parseInt(yyyymmdd.substring(4, 6), 10);
-    var d = parseInt(yyyymmdd.substring(6, 8), 10);
-    return m + '/' + d;
-  }
-
-  function render9DayCards(list) {
-    var html = '';
-    var i;
-    for (i = 0; i < list.length && i < 9; i++) {
-      var item = list[i];
-      var iconInfo = hkoIconInfo(item.ForecastIcon);
-      var minT = item.forecastMintemp ? item.forecastMintemp.value : '--';
-      var maxT = item.forecastMaxtemp ? item.forecastMaxtemp.value : '--';
-      var psr = item.PSR ? ('降雨：' + item.PSR) : '';
-      var wk = item.week ? item.week.replace('星期', '週') : '';
-      html += '<div class="wx-day-item"><div class="wx-day-box" title="' + escapeHtml(item.forecastWeather || '') + '">' +
-        '<div class="wx-day-date">' + escapeHtml(formatHkoDate(item.forecastDate) + ' ' + wk) + '</div>' +
-        '<div class="wx-day-icon">' + iconInfo[0] + '</div>' +
-        '<div class="wx-day-temp">' + minT + '°–' + maxT + '°</div>' +
-        '<div class="wx-day-psr">' + escapeHtml(psr || iconInfo[1]) + '</div>' +
-        '</div></div>';
-    }
-    document.getElementById('wx9DayGrid').innerHTML = html;
-  }
-
-  /* Verified HKO Automatic Weather Station Coordinates (from hko.gov.hk/tc/cis/stn.htm) */
   var HKO_STATIONS_GEO = [
     { name: '青衣', lat: 22.3442, lng: 114.1100 },
     { name: '香港天文台', lat: 22.3019, lng: 114.1742 },
@@ -1794,10 +1972,7 @@ html, body {
     for (i = 0; i < HKO_STATIONS_GEO.length; i++) {
       var st = HKO_STATIONS_GEO[i];
       var d = haversineMeters(lat, lng, st.lat, st.lng);
-      if (d < bestDist) {
-        bestDist = d;
-        best = st;
-      }
+      if (d < bestDist) { bestDist = d; best = st; }
     }
     return { name: best.name, distKm: Math.round(bestDist / 100) / 10 };
   }
@@ -1808,72 +1983,129 @@ html, body {
     return 'NT';
   }
 
+  function applyCoordinates(lat, lng, sourceLabel) {
+    state.gpsLat = lat;
+    state.gpsLng = lng;
+    state.gpsSource = sourceLabel || 'manual';
+    var near = findNearestHkoStation(lat, lng);
+    state.gpsNearestWx = near.name;
+    state.gpsNearestWxKm = near.distKm;
+    state.gpsError = '';
+    updateGpsUI();
+    applyTheme(new Date());
+  }
+
   function updateGpsUI() {
     var bar = document.getElementById('gpsInfoBar');
     var txt = document.getElementById('gpsInfoText');
     var modalStat = document.getElementById('cfgGpsStatus');
 
     if (cfg.locMode === 'gps') {
-      if (state.gpsLat !== null && state.gpsLng !== null) {
+      if (state.gpsLat !== null && state.gpsLng !== null && !isNaN(state.gpsLat) && !isNaN(state.gpsLng)) {
+        var srcLbl = state.gpsSource === 'safari' ? 'Safari GPS' : '手動座標';
         bar.className = 'gps-info-bar active';
-        txt.innerHTML = '📍 GPS 實時定位（' + state.gpsLat.toFixed(4) + ', ' + state.gpsLng.toFixed(4) + '）・搜尋半徑 ' + cfg.gpsRadiusM + ' 米';
+        txt.innerHTML = '📍 ' + srcLbl + '（' + state.gpsLat.toFixed(4) + ', ' + state.gpsLng.toFixed(4) + '）・半徑 ' + cfg.gpsRadiusM + ' 米';
         if (modalStat) {
-          modalStat.innerHTML = '已定位：' + state.gpsLat.toFixed(4) + ', ' + state.gpsLng.toFixed(4) + '（最近氣象站：' + escapeHtml(state.gpsNearestWx) + '）';
+          modalStat.innerHTML = '使用中：' + srcLbl + ' ' + state.gpsLat.toFixed(4) + ', ' + state.gpsLng.toFixed(4) + '（最近氣象站：' + escapeHtml(state.gpsNearestWx) + '）';
         }
-      } else if (state.gpsError) {
-        bar.className = 'gps-info-bar active err';
-        txt.innerHTML = '⚠️ ' + escapeHtml(state.gpsError) + '（已自動顯示備用路線）';
-        if (modalStat) modalStat.innerHTML = '定位失敗：' + escapeHtml(state.gpsError);
       } else {
-        bar.className = 'gps-info-bar active';
-        txt.innerHTML = '📍 正在透過 GPS 取得實際位置...';
-        if (modalStat) modalStat.innerHTML = '正在取得 GPS 定位...';
+        bar.className = 'gps-info-bar active err';
+        txt.innerHTML = '⚠️ 尚未設定有效座標，請於「設定」輸入經緯度或選擇地區';
       }
     } else {
       bar.className = 'gps-info-bar';
-      if (modalStat) modalStat.innerHTML = 'GPS 狀態：手動模式（未啟用 GPS）';
+      if (modalStat) {
+        modalStat.innerHTML = state.gpsError
+          ? ('⚠️ ' + escapeHtml(state.gpsError) + '（可直接使用上方手動座標）')
+          : 'Safari 若為本機檔案或非 HTTPS 會封鎖自動 GPS，可直接使用上方地區預設或手動輸入座標。';
+      }
     }
   }
 
-  function requestGpsPosition(onDone) {
+  function requestSafariGps(onDone) {
+    var modalStat = document.getElementById('cfgGpsStatus');
     if (!navigator.geolocation) {
-      state.gpsError = '瀏覽器不支援 GPS 定位';
-      updateGpsUI();
+      state.gpsError = '此瀏覽器不支援自動 GPS，請改用手動輸入座標';
+      if (modalStat) modalStat.innerHTML = '⚠️ ' + escapeHtml(state.gpsError);
       if (onDone) onDone(false);
       return;
     }
-    state.gpsError = '';
-    updateGpsUI();
+    if (modalStat) modalStat.innerHTML = '正在向 Safari 請求 GPS 定位...';
     navigator.geolocation.getCurrentPosition(
       function (pos) {
-        state.gpsLat = pos.coords.latitude;
-        state.gpsLng = pos.coords.longitude;
-        var near = findNearestHkoStation(state.gpsLat, state.gpsLng);
-        state.gpsNearestWx = near.name;
-        state.gpsNearestWxKm = near.distKm;
-        state.gpsError = '';
-        updateGpsUI();
+        var lat = Math.round(pos.coords.latitude * 10000) / 10000;
+        var lng = Math.round(pos.coords.longitude * 10000) / 10000;
+        cfg.manualLat = lat;
+        cfg.manualLng = lng;
+        cfg.locMode = 'gps';
+        saveConfig();
+        document.getElementById('cfgManualLat').value = String(lat);
+        document.getElementById('cfgManualLng').value = String(lng);
+        document.getElementById('cfgLocMode').value = 'gps';
+        applyCoordinates(lat, lng, 'safari');
         if (onDone) onDone(true);
       },
       function (err) {
-        var msg = '無法取得 GPS 定位';
-        if (err && err.code === 1) msg = '未允許位置權限，請於 Safari 設定開啟定位';
-        else if (err && err.code === 2) msg = '暫時無法偵測 GPS 訊號';
-        else if (err && err.code === 3) msg = 'GPS 定位逾時';
+        var msg = 'Safari 無法取得 GPS（需 HTTPS 及允許定位權限），已保留手動座標';
+        if (err && err.code === 1) msg = 'Safari 已拒絕定位權限，請改用上方手動座標或地區預設';
+        else if (err && err.code === 3) msg = 'Safari GPS 逾時，請改用上方手動座標或地區預設';
         state.gpsError = msg;
-        updateGpsUI();
+        if (modalStat) modalStat.innerHTML = '⚠️ ' + escapeHtml(msg);
         if (onDone) onDone(false);
       },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 180000 }
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
     );
+  }
+
+  var HKO_ICON_MAP = {
+    50: ['☀️', '陽光充沛'], 51: ['🌤️', '間有陽光'], 52: ['⛅', '短暫陽光'],
+    53: ['🌦️', '間有陽光及驟雨'], 54: ['🌦️', '短暫陽光及驟雨'],
+    60: ['☁️', '多雲'], 61: ['☁️', '密雲'], 62: ['🌧️', '微雨'],
+    63: ['🌧️', '有雨'], 64: ['⛈️', '大雨'], 65: ['⛈️', '雷暴'],
+    70: ['🌙', '天色良好'], 71: ['🌙', '天色良好'], 72: ['🌙', '天色良好'],
+    73: ['🌕', '天色良好'], 74: ['🌙', '天色良好'], 75: ['🌙', '天色良好'],
+    76: ['☁️', '大致多雲'], 77: ['🌙', '天色大致良好'],
+    80: ['💨', '大風'], 81: ['🏜️', '乾燥'], 82: ['💧', '潮濕'],
+    83: ['🌫️', '有霧'], 84: ['🌫️', '薄霧'], 85: ['🌫️', '煙霞'],
+    90: ['🥵', '酷熱'], 91: ['🌡️', '和暖'], 92: ['🍃', '清涼'], 93: ['🥶', '寒冷']
+  };
+
+  function hkoIconInfo(code) { return HKO_ICON_MAP[code] || ['⛅', '天氣報告']; }
+
+  function formatHkoDate(yyyymmdd) {
+    if (!yyyymmdd || yyyymmdd.length < 8) return yyyymmdd || '';
+    return parseInt(yyyymmdd.substring(4, 6), 10) + '/' + parseInt(yyyymmdd.substring(6, 8), 10);
+  }
+
+  function render9DayCards(list) {
+    var html = '';
+    var i;
+    for (i = 0; i < list.length && i < 9; i++) {
+      var item = list[i];
+      var iconInfo = hkoIconInfo(item.ForecastIcon);
+      var minT = item.forecastMintemp ? item.forecastMintemp.value : '--';
+      var maxT = item.forecastMaxtemp ? item.forecastMaxtemp.value : '--';
+      var psr = item.PSR || '';
+      var wk = item.week ? item.week.replace('星期', '') : '';
+      html += '<div class="wx-day-item"><div class="wx-day-box" title="' + escapeHtml(item.forecastWeather || '') + '">' +
+        '<div class="wx-day-date">' + escapeHtml(formatHkoDate(item.forecastDate) + '(' + wk + ')') + '</div>' +
+        '<div class="wx-day-icon">' + iconInfo[0] + '</div>' +
+        '<div class="wx-day-temp">' + minT + '–' + maxT + '°</div>' +
+        '<div class="wx-day-psr">' + escapeHtml(psr || iconInfo[1]) + '</div>' +
+        '</div></div>';
+    }
+    document.getElementById('wx9DayGrid').innerHTML = html;
   }
 
   function fetchWeather() {
     var statusEl = document.getElementById('wxStatus');
     statusEl.className = 'status-tag';
     statusEl.innerHTML = '更新中...';
+
     var targetStation = (cfg.locMode === 'gps' && state.gpsNearestWx) ? state.gpsNearestWx : cfg.wxStation;
-    var gpsTag = (cfg.locMode === 'gps' && state.gpsNearestWx) ? ('GPS 最近：' + targetStation + (state.gpsNearestWxKm !== null ? (' • ' + state.gpsNearestWxKm + 'km') : '')) : targetStation;
+    var gpsTag = (cfg.locMode === 'gps' && state.gpsNearestWx)
+      ? ('最近：' + targetStation + (state.gpsNearestWxKm !== null ? (' • ' + state.gpsNearestWxKm + 'km') : ''))
+      : targetStation;
     document.getElementById('wxStationLabel').innerHTML = '（' + escapeHtml(gpsTag) + '）';
 
     xhrGetJson(
@@ -1886,13 +2118,8 @@ html, body {
           var tData = data.temperature.data;
           var fallbackTemp = null;
           for (i = 0; i < tData.length; i++) {
-            if (tData[i].place === targetStation) {
-              tempVal = tData[i].value;
-              break;
-            }
-            if (tData[i].place === '香港天文台') {
-              fallbackTemp = tData[i].value;
-            }
+            if (tData[i].place === targetStation) { tempVal = tData[i].value; break; }
+            if (tData[i].place === '香港天文台') fallbackTemp = tData[i].value;
           }
           if (tempVal === '--' && fallbackTemp !== null) {
             tempVal = fallbackTemp;
@@ -1901,14 +2128,14 @@ html, body {
         }
         document.getElementById('wxTemp').innerHTML = tempVal + '°C';
         var labelOut = (cfg.locMode === 'gps' && state.gpsNearestWx && placeUsed === state.gpsNearestWx)
-          ? ('GPS 最近：' + placeUsed + (state.gpsNearestWxKm !== null ? (' • ' + state.gpsNearestWxKm + 'km') : ''))
+          ? ('最近：' + placeUsed + (state.gpsNearestWxKm !== null ? (' • ' + state.gpsNearestWxKm + 'km') : ''))
           : placeUsed;
         document.getElementById('wxStationLabel').innerHTML = '（' + escapeHtml(labelOut) + '）';
 
         var hum = (data.humidity && data.humidity.data && data.humidity.data[0]) ? data.humidity.data[0].value + '%' : '--%';
         document.getElementById('wxHumidity').innerHTML = hum;
 
-        var uv = (data.uvindex && data.uvindex.data && data.uvindex.data[0]) ? (data.uvindex.data[0].value + ' (' + data.uvindex.data[0].desc + ')') : '夜間／無資料';
+        var uv = (data.uvindex && data.uvindex.data && data.uvindex.data[0]) ? data.uvindex.data[0].value : '--';
         document.getElementById('wxUv').innerHTML = escapeHtml(uv);
 
         var iconCode = (data.icon && data.icon.length > 0) ? data.icon[0] : 51;
@@ -1946,13 +2173,13 @@ html, body {
       },
       function () {
         document.getElementById('wx9DayGrid').innerHTML =
-          '<div style="padding:8px;font-size:12px;color:#94a3b8;">未能讀取九天天氣預報，請稍後重試。</div>';
+          '<div style="padding:4px;font-size:11px;color:#94a3b8;">未能讀取九天天氣預報，請稍後重試。</div>';
       }
     );
   }
 
   /* =========================================================
-     6. Public Transit ETA (KMB + Citybus + GMB, No MTR)
+     7. Public Transit ETA (KMB + Citybus + GMB, No MTR)
      ========================================================= */
   var REGION_LABELS = { NT: '新界', KLN: '九龍', HKI: '港島' };
 
@@ -1992,7 +2219,7 @@ html, body {
       }
     }
 
-    /* --- 6A. KMB (九巴) --- */
+    /* --- 7A. KMB (九巴) --- */
     var kmbRoutes = parseRoutes(cfg.kmbRoutes, ['249M', '279X']);
     var kmbMap = {};
     var kmbDone = 0;
@@ -2076,7 +2303,6 @@ html, body {
         }
         nearby.sort(function (a, b) { return a.dist - b.dist; });
         if (nearby.length === 0) {
-          /* Outside HK or no KMB stop within radius -> fallback to manual routes */
           var fi;
           for (fi = 0; fi < kmbRoutes.length; fi++) queryKmb(kmbRoutes[fi], fi);
           return;
@@ -2089,7 +2315,7 @@ html, body {
           var ti;
           for (ti = 0; ti < topStops.length; ti++) out += stopRows[ti] || '';
           document.getElementById('kmbList').innerHTML = out || '<div class="eta-row"><span class="eta-sub">附近九巴站暫無即將到站班次</span></div>';
-          document.getElementById('kmbUpdateTime').innerHTML = 'GPS 附近站・更新 ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+          document.getElementById('kmbUpdateTime').innerHTML = '附近站・更新 ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
           markGroupDone(kmbOk);
         }
         function queryStopEta(stObj, sIdx) {
@@ -2106,15 +2332,12 @@ html, body {
                 for (j = 0; j < data.data.length; j++) {
                   var row = data.data[j];
                   var rKey = row.route + '_' + (row.dir || 'O');
-                  if (!byRoute[rKey]) {
-                    byRoute[rKey] = [];
-                    routeOrder.push(rKey);
-                  }
+                  if (!byRoute[rKey]) { byRoute[rKey] = []; routeOrder.push(rKey); }
                   if (byRoute[rKey].length < 3) byRoute[rKey].push(row);
                 }
                 var nowMs = new Date().getTime();
                 var rIdx;
-                for (rIdx = 0; rIdx < routeOrder.length && rIdx < 4; rIdx++) {
+                for (rIdx = 0; rIdx < routeOrder.length && rIdx < 3; rIdx++) {
                   var grp = byRoute[routeOrder[rIdx]];
                   var tHtml = buildEtaBadgesFromTimestamps(grp, nowMs);
                   if (!tHtml) continue;
@@ -2164,14 +2387,14 @@ html, body {
       }
     }
 
-    if (cfg.locMode === 'gps' && state.gpsLat !== null && state.gpsLng !== null) {
+    if (cfg.locMode === 'gps' && state.gpsLat !== null && state.gpsLng !== null && !isNaN(state.gpsLat)) {
       fetchNearbyKmbByGps();
     } else {
       var ki;
       for (ki = 0; ki < kmbRoutes.length; ki++) queryKmb(kmbRoutes[ki], ki);
     }
 
-    /* --- 6B. Citybus (城巴 CTB) --- */
+    /* --- 7B. Citybus (城巴 CTB) --- */
     var ctbRoutes = parseRoutes(cfg.ctbRoutes, ['948']);
     var ctbMap = {};
     var ctbDone = 0;
@@ -2199,7 +2422,7 @@ html, body {
             var list = data.data;
             var dest = list[0].dest_tc || list[0].dest_en || '';
             var tHtml = buildEtaBadgesFromTimestamps(list, nowMs);
-            if (!tHtml) tHtml = '<span class="eta-sub">' + escapeHtml(list[0].rmk_tc || '尾班車已過／暫無班次') + '</span>';
+            if (!tHtml) tHtml = '<span class="eta-sub">' + escapeHtml(list[0].rmk_tc || '暫無班次') + '</span>';
             html = '<div class="eta-row">' +
               '<div class="eta-left">' +
                 '<span class="route-badge badge-ctb">' + escapeHtml(routeNo) + '</span>' +
@@ -2235,7 +2458,7 @@ html, body {
             fetchCtbEtaForStop(routeNo, data.data[0].stop, idx);
           } else {
             ctbDone++;
-            ctbMap[idx] = '<div class="eta-row"><span class="route-badge badge-ctb">' + escapeHtml(routeNo) + '</span><span class="eta-sub">查無城巴路線資料</span></div>';
+            ctbMap[idx] = '<div class="eta-row"><span class="route-badge badge-ctb">' + escapeHtml(routeNo) + '</span><span class="eta-sub">查無城巴路線</span></div>';
             if (ctbDone === ctbRoutes.length) finishCtb();
           }
         },
@@ -2250,8 +2473,8 @@ html, body {
     var ci;
     for (ci = 0; ci < ctbRoutes.length; ci++) queryCtb(ctbRoutes[ci], ci);
 
-    /* --- 6C. Green Minibus (專線小巴 GMB) --- */
-    var gmbRegion = (cfg.locMode === 'gps' && state.gpsLat !== null && state.gpsLng !== null)
+    /* --- 7C. Green Minibus (專線小巴 GMB) --- */
+    var gmbRegion = (cfg.locMode === 'gps' && state.gpsLat !== null && state.gpsLng !== null && !isNaN(state.gpsLat))
       ? inferGmbRegionFromGps(state.gpsLat, state.gpsLng)
       : (cfg.gmbRegion || 'NT');
     document.getElementById('gmbSectionTitle').innerHTML =
@@ -2353,7 +2576,7 @@ html, body {
   }
 
   /* =========================================================
-     7. Headline News Marquee Ticker (RTHK RSS via rss2json)
+     8. Headline News Marquee Ticker (RTHK RSS via rss2json)
      ========================================================= */
   var RTHK_FEEDS = {
     local: 'https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml',
@@ -2442,7 +2665,7 @@ html, body {
   }
 
   /* =========================================================
-     8. Scheduled Auto-Refresh Timers
+     9. Scheduled Auto-Refresh Timers
      ========================================================= */
   function setupAutoRefreshTimers() {
     if (state.transitTimer) window.clearInterval(state.transitTimer);
@@ -2459,18 +2682,14 @@ html, body {
   }
 
   /* =========================================================
-     9. Settings Modal & Event Wiring
+     10. Settings Modal & Event Wiring
      ========================================================= */
   function populateTimeSelects() {
     var hOpts = '';
     var mOpts = '';
     var i;
-    for (i = 0; i < 24; i++) {
-      hOpts += '<option value="' + i + '">' + pad2(i) + '</option>';
-    }
-    for (i = 0; i < 60; i += 5) {
-      mOpts += '<option value="' + i + '">' + pad2(i) + '</option>';
-    }
+    for (i = 0; i < 24; i++) hOpts += '<option value="' + i + '">' + pad2(i) + '</option>';
+    for (i = 0; i < 60; i += 5) mOpts += '<option value="' + i + '">' + pad2(i) + '</option>';
     document.getElementById('cfgWakeH').innerHTML = hOpts;
     document.getElementById('cfgSleepH').innerHTML = hOpts;
     document.getElementById('cfgWakeM').innerHTML = mOpts;
@@ -2478,9 +2697,12 @@ html, body {
   }
 
   function openSettings() {
+    document.getElementById('cfgThemeMode').value = cfg.themeMode || 'auto';
     document.getElementById('cfgLocMode').value = cfg.locMode || 'manual';
     document.getElementById('cfgGpsRadius').value = String(cfg.gpsRadiusM || 500);
-    updateGpsUI();
+    document.getElementById('cfgManualLat').value = String(cfg.manualLat);
+    document.getElementById('cfgManualLng').value = String(cfg.manualLng);
+    document.getElementById('cfgDistrictPreset').value = '';
     document.getElementById('cfgKmbRoutes').value = cfg.kmbRoutes;
     document.getElementById('cfgCtbRoutes').value = cfg.ctbRoutes;
     document.getElementById('cfgGmbRegion').value = cfg.gmbRegion;
@@ -2495,6 +2717,8 @@ html, body {
     document.getElementById('cfgSleepH').value = String(cfg.sleepH);
     document.getElementById('cfgSleepM').value = String(cfg.sleepM);
     document.getElementById('cfgSleepMode').value = cfg.sleepMode;
+    updateGpsUI();
+    applyTheme(new Date());
     document.getElementById('settingsModal').className = 'modal-backdrop open';
   }
 
@@ -2504,26 +2728,31 @@ html, body {
 
   function bindEvents() {
     document.getElementById('btnOpenSettings').addEventListener('click', openSettings);
+    document.getElementById('btnCloseSettings').addEventListener('click', closeSettings);
 
-    document.getElementById('btnGpsRelocate').addEventListener('click', function () {
-      requestGpsPosition(function () {
-        fetchWeather();
-        fetchTransit();
-      });
+    /* District preset -> fills Lat/Lng & switches to gps coordinate mode */
+    document.getElementById('cfgDistrictPreset').addEventListener('change', function () {
+      var val = this.value;
+      if (val) {
+        var parts = val.split(',');
+        if (parts.length === 2) {
+          document.getElementById('cfgManualLat').value = parts[0];
+          document.getElementById('cfgManualLng').value = parts[1];
+          document.getElementById('cfgLocMode').value = 'gps';
+        }
+      }
     });
+
+    document.getElementById('btnGpsRelocate').addEventListener('click', openSettings);
 
     document.getElementById('btnModalLocate').addEventListener('click', function () {
-      cfg.locMode = 'gps';
-      document.getElementById('cfgLocMode').value = 'gps';
-      cfg.gpsRadiusM = parseInt(document.getElementById('cfgGpsRadius').value, 10) || 500;
-      saveConfig();
-      requestGpsPosition(function () {
-        fetchWeather();
-        fetchTransit();
+      requestSafariGps(function (ok) {
+        if (ok) {
+          fetchWeather();
+          fetchTransit();
+        }
       });
     });
-
-    document.getElementById('btnCloseSettings').addEventListener('click', closeSettings);
 
     document.getElementById('btnSleepNow').addEventListener('click', function () {
       closeSettings();
@@ -2535,11 +2764,7 @@ html, body {
     document.getElementById('sleepOverlay').addEventListener('click', function () {
       var now = new Date();
       state.manualSleep = false;
-      if (isWithinSleepSchedule(now)) {
-        state.tempWakeUntil = now.getTime() + 30000;
-      } else {
-        state.tempWakeUntil = 0;
-      }
+      state.tempWakeUntil = isWithinSleepSchedule(now) ? (now.getTime() + 30000) : 0;
       applySleepState(now);
     });
 
@@ -2565,21 +2790,14 @@ html, body {
     document.getElementById('btnRefreshTransit').addEventListener('click', fetchTransit);
     document.getElementById('btnRefreshNews').addEventListener('click', fetchNews);
 
-    /* Ticker Pause / Play */
     document.getElementById('btnTickerToggle').addEventListener('click', function () {
       state.tickerPaused = !state.tickerPaused;
       document.getElementById('btnTickerToggle').innerHTML = state.tickerPaused ? '播放' : '暫停';
     });
 
     /* Calendar navigation */
-    document.getElementById('btnCalPrevYear').addEventListener('click', function () {
-      state.calYear--;
-      renderCalendar();
-    });
-    document.getElementById('btnCalNextYear').addEventListener('click', function () {
-      state.calYear++;
-      renderCalendar();
-    });
+    document.getElementById('btnCalPrevYear').addEventListener('click', function () { state.calYear--; renderCalendar(); });
+    document.getElementById('btnCalNextYear').addEventListener('click', function () { state.calYear++; renderCalendar(); });
     document.getElementById('btnCalPrevMonth').addEventListener('click', function () {
       state.calMonth--;
       if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
@@ -2600,9 +2818,7 @@ html, body {
 
     document.getElementById('calBody').addEventListener('click', function (ev) {
       var target = ev.target;
-      while (target && target.nodeName !== 'TD') {
-        target = target.parentNode;
-      }
+      while (target && target.nodeName !== 'TD') target = target.parentNode;
       if (target && target.getAttribute('data-date')) {
         state.selectedDateStr = target.getAttribute('data-date');
         renderCalendar();
@@ -2624,12 +2840,10 @@ html, body {
       }
     });
 
-    /* News ticker headline tap -> open modal */
+    /* News ticker headline tap */
     document.getElementById('tickerTrack').addEventListener('click', function (ev) {
       var target = ev.target;
-      while (target && (!target.getAttribute || !target.getAttribute('data-idx'))) {
-        target = target.parentNode;
-      }
+      while (target && (!target.getAttribute || !target.getAttribute('data-idx'))) target = target.parentNode;
       if (target && target.getAttribute) {
         var idx = parseInt(target.getAttribute('data-idx'), 10);
         var item = state.newsItems[idx];
@@ -2637,8 +2851,7 @@ html, body {
           document.getElementById('newsModalTitle').innerHTML = escapeHtml(item.title);
           document.getElementById('newsModalTime').innerHTML = escapeHtml(item.pubDate || '');
           document.getElementById('newsModalBody').innerHTML = escapeHtml(stripTags(item.description || item.content || '暫無摘要內容。'));
-          var linkEl = document.getElementById('newsModalLink');
-          linkEl.href = item.link || 'https://news.rthk.hk/';
+          document.getElementById('newsModalLink').href = item.link || 'https://news.rthk.hk/';
           document.getElementById('newsModal').className = 'modal-backdrop open';
         }
       }
@@ -2648,10 +2861,18 @@ html, body {
       document.getElementById('newsModal').className = 'modal-backdrop';
     });
 
-    /* Settings save & reset */
+    /* Save & Reset Settings */
     document.getElementById('btnSaveSettings').addEventListener('click', function () {
+      cfg.themeMode = document.getElementById('cfgThemeMode').value || 'auto';
       cfg.locMode = document.getElementById('cfgLocMode').value || 'manual';
       cfg.gpsRadiusM = parseInt(document.getElementById('cfgGpsRadius').value, 10) || 500;
+      var latVal = parseFloat(document.getElementById('cfgManualLat').value);
+      var lngVal = parseFloat(document.getElementById('cfgManualLng').value);
+      if (!isNaN(latVal) && !isNaN(lngVal) && latVal >= -90 && latVal <= 90 && lngVal >= -180 && lngVal <= 180) {
+        cfg.manualLat = latVal;
+        cfg.manualLng = lngVal;
+        applyCoordinates(latVal, lngVal, state.gpsSource === 'safari' ? 'safari' : 'manual');
+      }
       cfg.kmbRoutes = document.getElementById('cfgKmbRoutes').value.replace(/^\s+|\s+$/g, '') || '249M,279X';
       cfg.ctbRoutes = document.getElementById('cfgCtbRoutes').value.replace(/^\s+|\s+$/g, '') || '948';
       cfg.gmbRegion = document.getElementById('cfgGmbRegion').value || 'NT';
@@ -2669,18 +2890,11 @@ html, body {
       saveConfig();
       updateScheduleUI();
       setupAutoRefreshTimers();
+      applyTheme(new Date());
       applySleepState(new Date());
       closeSettings();
-      updateGpsUI();
-      if (cfg.locMode === 'gps') {
-        requestGpsPosition(function () {
-          fetchWeather();
-          fetchTransit();
-        });
-      } else {
-        fetchWeather();
-        fetchTransit();
-      }
+      fetchWeather();
+      fetchTransit();
       fetchNews();
     });
 
@@ -2690,6 +2904,7 @@ html, body {
         if (DEFAULT_CFG.hasOwnProperty(k)) cfg[k] = DEFAULT_CFG[k];
       }
       saveConfig();
+      applyCoordinates(cfg.manualLat, cfg.manualLng, 'manual');
       openSettings();
       updateScheduleUI();
       setupAutoRefreshTimers();
@@ -2697,11 +2912,12 @@ html, body {
   }
 
   /* =========================================================
-     10. Init
+     11. Init
      ========================================================= */
   function init() {
     populateTimeSelects();
     bindEvents();
+    applyCoordinates(cfg.manualLat, cfg.manualLng, 'manual');
     updateScheduleUI();
 
     var btns = document.getElementById('newsTabs').getElementsByTagName('button');
@@ -2710,18 +2926,10 @@ html, body {
       btns[i].className = btns[i].getAttribute('data-cat') === cfg.newsCat ? 'news-tab active' : 'news-tab';
     }
 
-    updateGpsUI();
     tickClock();
     renderCalendar();
-    if (cfg.locMode === 'gps') {
-      requestGpsPosition(function () {
-        fetchWeather();
-        fetchTransit();
-      });
-    } else {
-      fetchWeather();
-      fetchTransit();
-    }
+    fetchWeather();
+    fetchTransit();
     fetchNews();
 
     window.setInterval(tickClock, 1000);
