@@ -1488,8 +1488,8 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
       </div>
     </div>
     <div class="form-group">
-      <label class="form-label">九巴中轉代理網址（解決 iPad 2 iOS 9 無法直連九巴，支援 JSONP）</label>
-      <input type="text" id="cfgKmbProxyUrl" class="form-input" placeholder="貼上 Google Apps Script /exec 網址（留空為直連）">
+      <label class="form-label">九巴中轉代理網址（Cloudflare Pages 自動啟用 /api/kmb，留空即可）</label>
+      <input type="text" id="cfgKmbProxyUrl" class="form-input" placeholder="留空：自動偵測 /api/kmb 或直連（亦可手動貼代理網址）">
       <div class="form-row" style="margin-top: 6px;">
         <button type="button" class="btn" id="btnTestKmb" style="margin-right: 6px;">測試九巴連線</button>
         <button type="button" class="btn" id="btnToggleKmbGuide">查看 1 分鐘免費設定教學</button>
@@ -1745,13 +1745,41 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     return p + (p.indexOf('?') === -1 ? '?url=' : '&url=') + encodeURIComponent(targetUrl);
   }
 
+  var cfApiBroken = false;
+  function getAutoKmbProxy() {
+    if (cfApiBroken) return '';
+    try {
+      var loc = window.location;
+      if (!loc || (loc.protocol !== 'https:' && loc.protocol !== 'http:')) return '';
+      var host = (loc.hostname || '').toLowerCase();
+      if (!host || host === 'localhost' || host === '127.0.0.1') return '';
+      if (host.indexOf('googleusercontent.com') !== -1 || host.indexOf('github.io') !== -1) return '';
+      return '/api/kmb';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function getEffectiveKmbProxy(explicitProxy) {
+    var p = (explicitProxy || '').replace(/^\s+|\s+$/g, '');
+    return p || getAutoKmbProxy();
+  }
+
   function kmbSmartFetch(proxyUrl, targetUrl, onSuccess, onError, timeoutMs) {
-    var p = (proxyUrl || '').replace(/^\s+|\s+$/g, '');
+    var explicit = (proxyUrl || '').replace(/^\s+|\s+$/g, '');
+    var p = explicit || getAutoKmbProxy();
     if (!p) {
       xhrGetJson(targetUrl, onSuccess, onError, timeoutMs);
       return;
     }
     var proxied = buildKmbProxyUrl(p, targetUrl);
+    if (!explicit && p === '/api/kmb') {
+      xhrGetJson(proxied, onSuccess, function () {
+        cfApiBroken = true;
+        xhrGetJson(targetUrl, onSuccess, onError, timeoutMs);
+      }, timeoutMs || 12000);
+      return;
+    }
     var preferJsonp = (p.indexOf('script.google.com') !== -1 || p.indexOf('googleusercontent.com') !== -1);
     if (preferJsonp) {
       jsonpGet(proxied, onSuccess, function () {
@@ -1765,10 +1793,18 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
   }
 
   function kmbFetchNearbyViaProxy(proxyUrl, lat, lng, radius, onSuccess, onError, timeoutMs) {
-    var p = (proxyUrl || '').replace(/^\s+|\s+$/g, '');
+    var explicit = (proxyUrl || '').replace(/^\s+|\s+$/g, '');
+    var p = explicit || getAutoKmbProxy();
     if (!p) { onError('no proxy'); return; }
     var sep = p.indexOf('?') === -1 ? '?' : '&';
     var nearUrl = p + sep + 'action=nearby&lat=' + encodeURIComponent(lat) + '&lng=' + encodeURIComponent(lng) + '&radius=' + encodeURIComponent(radius);
+    if (!explicit && p === '/api/kmb') {
+      xhrGetJson(nearUrl, onSuccess, function (err) {
+        if (err === 'HTTP 404' || err === 'HTTP 405') cfApiBroken = true;
+        onError(err);
+      }, timeoutMs || 12000);
+      return;
+    }
     var preferJsonp = (p.indexOf('script.google.com') !== -1 || p.indexOf('googleusercontent.com') !== -1);
     if (preferJsonp) {
       jsonpGet(nearUrl, onSuccess, function () {
@@ -3223,7 +3259,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
       }
 
       function loadAllKmbStops() {
-        var proxyStr = (cfg.kmbProxyUrl || '').replace(/^\s+|\s+$/g, '');
+        var proxyStr = getEffectiveKmbProxy(cfg.kmbProxyUrl);
         if (proxyStr) {
           var rad = parseInt(cfg.gpsRadiusM, 10) || 500;
           kmbFetchNearbyViaProxy(
@@ -3945,7 +3981,9 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
       var testUrl = 'https://data.etabus.gov.hk/v1/transport/kmb/route-eta/' + encodeURIComponent(testRoute) + '/1';
       st.style.display = 'block';
       st.style.color = '#93c5fd';
-      st.innerHTML = '正在測試九巴連線（路線 ' + escapeHtml(testRoute) + '，' + (proxyInput ? '經代理 JSONP/XHR' : '直連') + '）...';
+      var effProxy = getEffectiveKmbProxy(proxyInput);
+      var modeDesc = proxyInput ? '自訂代理' : (effProxy === '/api/kmb' ? 'Cloudflare Pages /api/kmb' : '直連');
+      st.innerHTML = '正在測試九巴連線（路線 ' + escapeHtml(testRoute) + '，' + modeDesc + '）...';
       kmbSmartFetch(
         proxyInput,
         testUrl,
