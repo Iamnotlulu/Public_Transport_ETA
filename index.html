@@ -7,7 +7,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="香港資訊看板">
 <title>香港資訊看板 — iPad 2 專用版</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 * {
   -webkit-box-sizing: border-box;
@@ -1489,6 +1488,53 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
       </div>
     </div>
     <div class="form-group">
+      <label class="form-label">九巴中轉代理網址（解決 iPad 2 iOS 9 無法直連九巴，支援 JSONP）</label>
+      <input type="text" id="cfgKmbProxyUrl" class="form-input" placeholder="貼上 Google Apps Script /exec 網址（留空為直連）">
+      <div class="form-row" style="margin-top: 6px;">
+        <button type="button" class="btn" id="btnTestKmb" style="margin-right: 6px;">測試九巴連線</button>
+        <button type="button" class="btn" id="btnToggleKmbGuide">查看 1 分鐘免費設定教學</button>
+      </div>
+      <div id="kmbTestStatus" style="display:none; margin-top: 6px; font-size: 11px; line-height: 1.45; padding: 6px 8px; border-radius: 5px; background: rgba(15,23,42,0.45); border: 1px solid #334155;"></div>
+      <div id="kmbGuideBox" style="display:none; margin-top: 6px; padding: 8px; border-radius: 6px; background: rgba(15,23,42,0.55); border: 1px solid #334155; font-size: 11px; line-height: 1.5;">
+        <div style="margin-bottom: 5px; font-weight: bold;">免費建立九巴中轉代理（Google Apps Script）：</div>
+        <div>1. 用電腦開啟 <b>script.google.com</b> → 按「新專案」，將下方程式碼貼上取代全部內容。</div>
+        <div>2. 按右上角「部署」→「新增部署作業」→ 類型選「網頁應用程式」→ 誰可以存取選「<b>所有人</b>」→ 按「部署」。</div>
+        <div style="margin-bottom: 6px;">3. 複製產生的 <code>https://script.google.com/macros/s/.../exec</code> 網址貼入上方欄位並按「儲存並套用」。</div>
+        <textarea id="kmbGasCode" readonly="readonly" style="width: 100%; height: 110px; font-family: monospace; font-size: 10px; background: #0f172a; color: #e2e8f0; border: 1px solid #475569; border-radius: 4px; padding: 5px; box-sizing: border-box;">function doGet(e) {
+  var p = e.parameter || {};
+  var cb = p.callback || '';
+  var out = '{"data":[]}';
+  try {
+    if (p.action === 'nearby') {
+      var lat = parseFloat(p.lat), lng = parseFloat(p.lng);
+      var rad = Math.max(parseFloat(p.radius) || 500, 1200);
+      var res = UrlFetchApp.fetch('https://data.etabus.gov.hk/v1/transport/kmb/stop', {muteHttpExceptions: true});
+      var list = JSON.parse(res.getContentText()).data || [];
+      var hit = [];
+      for (var i = 0; i &lt; list.length; i++) {
+        var s = list[i], dLat = (parseFloat(s.lat) - lat) * 111320;
+        var dLng = (parseFloat(s.long) - lng) * 111320 * Math.cos(lat * Math.PI / 180);
+        if (Math.sqrt(dLat * dLat + dLng * dLng) &lt;= rad) hit.push(s);
+      }
+      out = JSON.stringify({data: hit});
+    } else if (p.url &amp;&amp; p.url.indexOf('https://data.etabus.gov.hk/') === 0) {
+      out = UrlFetchApp.fetch(p.url, {muteHttpExceptions: true}).getContentText();
+    }
+  } catch (err) {
+    out = JSON.stringify({error: String(err), data: []});
+  }
+  if (cb &amp;&amp; /^[A-Za-z0-9_$.]+$/.test(cb)) {
+    return ContentService.createTextOutput(cb + '(' + out + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+        <div class="form-row" style="margin-top: 5px;">
+          <button type="button" class="btn" id="btnCopyKmbGas">複製程式碼</button>
+          <span id="kmbCopyHint" style="margin-left: 8px; font-size: 11px; color: #38bdf8;"></span>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
       <label class="form-label">專線小巴 GMB 地區及路線</label>
       <div class="form-row">
         <select id="cfgGmbRegion" class="form-select" style="width: 34%;">
@@ -1588,12 +1634,11 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     <div class="card-sub" id="newsModalTime" style="margin-bottom: 8px;"></div>
     <div id="newsModalBody" style="font-size: 13px; line-height: 1.6; margin-bottom: 12px;"></div>
     <div class="modal-footer">
-      <a id="newsModalLink" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration: none;">前往香港電台原文</a>
+      <a id="newsModalLink" href="#" target="_blank" rel="noopener noreferrer" rel="noopener" class="btn btn-primary" style="text-decoration: none;">前往香港電台原文</a>
     </div>
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1651,6 +1696,91 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     try { xhr.send(); } catch (e) { fail('send error'); }
   }
 
+  var jsonpSeq = 0;
+  function jsonpGet(url, onSuccess, onError, timeoutMs) {
+    var cbName = '__kmbJsonp_' + (++jsonpSeq) + '_' + (new Date().getTime());
+    var settled = false;
+    var script = document.createElement('script');
+    var timer = null;
+
+    function cleanup() {
+      if (timer) { window.clearTimeout(timer); timer = null; }
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (script && script.parentNode) {
+        try { script.parentNode.removeChild(script); } catch (e2) {}
+      }
+    }
+
+    window[cbName] = function (data) {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      onSuccess(data);
+    };
+
+    script.type = 'text/javascript';
+    script.async = true;
+    script.onerror = function () {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      onError('jsonp error');
+    };
+    timer = window.setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      onError('jsonp timeout');
+    }, timeoutMs || 15000);
+
+    var sep = url.indexOf('?') === -1 ? '?' : '&';
+    script.src = url + sep + 'callback=' + encodeURIComponent(cbName);
+    (document.head || document.getElementsByTagName('head')[0] || document.body).appendChild(script);
+  }
+
+  function buildKmbProxyUrl(proxyUrl, targetUrl) {
+    var p = (proxyUrl || '').replace(/^\s+|\s+$/g, '');
+    if (!p) return targetUrl;
+    if (p.indexOf('url=') === p.length - 4) return p + encodeURIComponent(targetUrl);
+    return p + (p.indexOf('?') === -1 ? '?url=' : '&url=') + encodeURIComponent(targetUrl);
+  }
+
+  function kmbSmartFetch(proxyUrl, targetUrl, onSuccess, onError, timeoutMs) {
+    var p = (proxyUrl || '').replace(/^\s+|\s+$/g, '');
+    if (!p) {
+      xhrGetJson(targetUrl, onSuccess, onError, timeoutMs);
+      return;
+    }
+    var proxied = buildKmbProxyUrl(p, targetUrl);
+    var preferJsonp = (p.indexOf('script.google.com') !== -1 || p.indexOf('googleusercontent.com') !== -1);
+    if (preferJsonp) {
+      jsonpGet(proxied, onSuccess, function () {
+        xhrGetJson(proxied, onSuccess, onError, timeoutMs);
+      }, timeoutMs || 15000);
+    } else {
+      xhrGetJson(proxied, onSuccess, function () {
+        jsonpGet(proxied, onSuccess, onError, timeoutMs);
+      }, timeoutMs || 15000);
+    }
+  }
+
+  function kmbFetchNearbyViaProxy(proxyUrl, lat, lng, radius, onSuccess, onError, timeoutMs) {
+    var p = (proxyUrl || '').replace(/^\s+|\s+$/g, '');
+    if (!p) { onError('no proxy'); return; }
+    var sep = p.indexOf('?') === -1 ? '?' : '&';
+    var nearUrl = p + sep + 'action=nearby&lat=' + encodeURIComponent(lat) + '&lng=' + encodeURIComponent(lng) + '&radius=' + encodeURIComponent(radius);
+    var preferJsonp = (p.indexOf('script.google.com') !== -1 || p.indexOf('googleusercontent.com') !== -1);
+    if (preferJsonp) {
+      jsonpGet(nearUrl, onSuccess, function () {
+        xhrGetJson(nearUrl, onSuccess, onError, timeoutMs);
+      }, timeoutMs || 15000);
+    } else {
+      xhrGetJson(nearUrl, onSuccess, function () {
+        jsonpGet(nearUrl, onSuccess, onError, timeoutMs);
+      }, timeoutMs || 15000);
+    }
+  }
+
   var DEFAULT_CFG = {
     themeMode: 'auto',
     schedEnabled: false,
@@ -1661,6 +1791,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     sleepMode: 'dim',
     wxStation: '青衣',
     kmbRoutes: '249M,279X',
+    kmbProxyUrl: '',
     ctbRoutes: '948',
     gmbRegion: 'NT',
     gmbRoutes: '88F,88A',
@@ -1790,8 +1921,11 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
 
   function syncViewportLayout() {
     var shell = document.getElementById('appShell');
-    var h = window.innerHeight || document.documentElement.clientHeight || 768;
-    var w = window.innerWidth || document.documentElement.clientWidth || 1024;
+    if (!shell) return;
+    var h = window.innerHeight || document.documentElement.clientHeight || (document.body ? document.body.clientHeight : 0) || 768;
+    var w = window.innerWidth || document.documentElement.clientWidth || (document.body ? document.body.clientWidth : 0) || 1024;
+    if (h < 240) h = 640;
+    if (w < 240) w = 1024;
     shell.style.height = h + 'px';
     shell.className = 'app-shell ' + (w >= h ? 'orient-landscape' : 'orient-portrait');
     syncTransitHeight();
@@ -2320,6 +2454,46 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     }
   }
 
+  var leafletLoadState = 'idle';
+  function ensureLeafletLoaded(onReady, onFail) {
+    if (typeof window.L !== 'undefined') { onReady(); return; }
+    if (leafletLoadState === 'failed') { onFail(); return; }
+    if (leafletLoadState === 'loading') return;
+    leafletLoadState = 'loading';
+
+    var head = document.getElementsByTagName('head')[0] || document.body;
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    head.appendChild(css);
+
+    var js = document.createElement('script');
+    js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    js.async = true;
+    var timer = window.setTimeout(function () {
+      if (typeof window.L === 'undefined') {
+        leafletLoadState = 'failed';
+        onFail();
+      }
+    }, 6000);
+    js.onload = function () {
+      window.clearTimeout(timer);
+      if (typeof window.L !== 'undefined') {
+        leafletLoadState = 'ready';
+        onReady();
+      } else {
+        leafletLoadState = 'failed';
+        onFail();
+      }
+    };
+    js.onerror = function () {
+      window.clearTimeout(timer);
+      leafletLoadState = 'failed';
+      onFail();
+    };
+    head.appendChild(js);
+  }
+
   function initOrUpdatePickerMap(lat, lng, radiusM) {
     state.pendingLat = lat;
     state.pendingLng = lng;
@@ -2327,7 +2501,16 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
 
     var container = document.getElementById('locPickerMap');
     if (typeof window.L === 'undefined') {
-      container.innerHTML = '<div style="padding:18px;text-align:center;font-size:12px;color:#94a3b8;">地圖圖磚未能載入（離線模式），請使用上方「快速跳至香港地區」選擇位置。</div>';
+      container.innerHTML = '<div style="padding:18px;text-align:center;font-size:12px;color:#94a3b8;">正在載入互動地圖...（若舊版系統未能載入，可直接使用上方「快速跳至香港地區」）</div>';
+      ensureLeafletLoaded(
+        function () {
+          container.innerHTML = '';
+          initOrUpdatePickerMap(state.pendingLat, state.pendingLng, parseInt(document.getElementById('cfgGpsRadius').value, 10) || radiusM || 500);
+        },
+        function () {
+          container.innerHTML = '<div style="padding:18px;text-align:center;font-size:12px;color:#94a3b8;">互動地圖未能載入（離線或舊版系統限制），請使用上方「快速跳至香港地區」選擇位置。</div>';
+        }
+      );
       return;
     }
     if (!state.mapInstance) {
@@ -2794,6 +2977,9 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     }
 
     /* --- 9A. KMB --- */
+    function kmbGet(targetUrl, onSuccess, onError, timeoutMs) {
+      kmbSmartFetch(cfg.kmbProxyUrl, targetUrl, onSuccess, onError, timeoutMs);
+    }
     var kmbRoutes = parseRoutes(cfg.kmbRoutes, ['249M', '279X']);
     var kmbRouteRecords = [], kmbDone = 0, kmbOk = false;
 
@@ -2809,7 +2995,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
         return;
       }
       var bound = dirCode === 'I' ? 'inbound' : 'outbound';
-      xhrGetJson(
+      kmbGet(
         'https://data.etabus.gov.hk/v1/transport/kmb/route/' + encodeURIComponent(routeNo) + '/' + bound + '/1',
         function (rData) {
           var orig = (rData && rData.data) ? (rData.data.orig_tc || rData.data.orig_en || '') : '';
@@ -2824,7 +3010,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     }
 
     function queryKmb(routeNo) {
-      xhrGetJson(
+      kmbGet(
         'https://data.etabus.gov.hk/v1/transport/kmb/route-eta/' + encodeURIComponent(routeNo) + '/1',
         function (data) {
           kmbDone++;
@@ -2957,7 +3143,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
           if (mySeq !== state.transitFetchSeq || nextIdx >= allStops.length) return;
           var sIdx = nextIdx++;
           var stObj = allStops[sIdx];
-          xhrGetJson(
+          kmbGet(
             'https://data.etabus.gov.hk/v1/transport/kmb/stop-eta/' + encodeURIComponent(stObj.stop),
             function (data) {
               if (mySeq !== state.transitFetchSeq) return;
@@ -3016,8 +3202,8 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
         for (wi = 0; wi < workers; wi++) runNextStop();
       }
 
-      function loadAllKmbStops() {
-        xhrGetJson(
+      function loadFullStopsList() {
+        kmbGet(
           'https://data.etabus.gov.hk/v1/transport/kmb/stop',
           function (data) {
             if (mySeq !== state.transitFetchSeq) return;
@@ -3032,8 +3218,36 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
             if (mySeq !== state.transitFetchSeq) return;
             fallbackToManualKmb();
           },
-          10000
+          12000
         );
+      }
+
+      function loadAllKmbStops() {
+        var proxyStr = (cfg.kmbProxyUrl || '').replace(/^\s+|\s+$/g, '');
+        if (proxyStr) {
+          var rad = parseInt(cfg.gpsRadiusM, 10) || 500;
+          kmbFetchNearbyViaProxy(
+            proxyStr,
+            state.gpsLat,
+            state.gpsLng,
+            rad,
+            function (data) {
+              if (mySeq !== state.transitFetchSeq) return;
+              if (data && data.data && data.data.length > 0) {
+                useStopsList(data.data);
+              } else {
+                loadFullStopsList();
+              }
+            },
+            function () {
+              if (mySeq !== state.transitFetchSeq) return;
+              loadFullStopsList();
+            },
+            15000
+          );
+        } else {
+          loadFullStopsList();
+        }
       }
 
       if (state.kmbStopsCache) {
@@ -3494,6 +3708,7 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
     document.getElementById('cfgGpsRadius').value = String(cfg.gpsRadiusM || 500);
     document.getElementById('cfgDistrictPreset').value = '';
     document.getElementById('cfgKmbRoutes').value = cfg.kmbRoutes;
+    document.getElementById('cfgKmbProxyUrl').value = cfg.kmbProxyUrl || '';
     document.getElementById('cfgCtbRoutes').value = cfg.ctbRoutes;
     document.getElementById('cfgGmbRegion').value = cfg.gmbRegion;
     document.getElementById('cfgGmbRoutes').value = cfg.gmbRoutes;
@@ -3706,6 +3921,51 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
       document.getElementById('newsModal').className = 'modal-backdrop';
     });
 
+    document.getElementById('btnToggleKmbGuide').addEventListener('click', function () {
+      var box = document.getElementById('kmbGuideBox');
+      box.style.display = (box.style.display === 'none' || !box.style.display) ? 'block' : 'none';
+    });
+
+    document.getElementById('btnCopyKmbGas').addEventListener('click', function () {
+      var ta = document.getElementById('kmbGasCode');
+      var hint = document.getElementById('kmbCopyHint');
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, 99999); } catch (e) {}
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      hint.innerHTML = ok ? '已複製程式碼！' : '請長按或全選上方程式碼複製';
+      window.setTimeout(function () { hint.innerHTML = ''; }, 3000);
+    });
+
+    document.getElementById('btnTestKmb').addEventListener('click', function () {
+      var st = document.getElementById('kmbTestStatus');
+      var proxyInput = (document.getElementById('cfgKmbProxyUrl').value || '').replace(/^\s+|\s+$/g, '');
+      var testRoute = parseRoutes(document.getElementById('cfgKmbRoutes').value, ['249M'])[0] || '249M';
+      var testUrl = 'https://data.etabus.gov.hk/v1/transport/kmb/route-eta/' + encodeURIComponent(testRoute) + '/1';
+      st.style.display = 'block';
+      st.style.color = '#93c5fd';
+      st.innerHTML = '正在測試九巴連線（路線 ' + escapeHtml(testRoute) + '，' + (proxyInput ? '經代理 JSONP/XHR' : '直連') + '）...';
+      kmbSmartFetch(
+        proxyInput,
+        testUrl,
+        function (data) {
+          var cnt = (data && data.data && data.data.length) ? data.data.length : 0;
+          st.style.color = '#4ade80';
+          st.innerHTML = '連線成功！已取得九巴 ' + escapeHtml(testRoute) + ' 共 ' + cnt + ' 筆實時班次。請按下方「儲存並套用」。';
+        },
+        function (errMsg) {
+          st.style.color = '#f87171';
+          if (!proxyInput) {
+            st.innerHTML = '直連失敗（' + escapeHtml(errMsg || '網絡錯誤') + '）：iPad 2 iOS 9 無法與九巴伺服器建立新版 SSL 連線。請點「查看 1 分鐘免費設定教學」建立 Google Apps Script 代理網址。';
+          } else {
+            st.innerHTML = '代理連線失敗（' + escapeHtml(errMsg || '逾時') + '）：請確認 Google Apps Script 已部署為「網頁應用程式」且存取權限設為「所有人」，並貼上完整 /exec 網址。';
+          }
+        },
+        12000
+      );
+    });
+
     document.getElementById('btnSaveSettings').addEventListener('click', function () {
       cfg.themeMode = document.getElementById('cfgThemeMode').value || 'auto';
       cfg.locMode = document.getElementById('cfgLocMode').value || 'manual';
@@ -3713,8 +3973,10 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
       cfg.manualLat = state.pendingLat;
       cfg.manualLng = state.pendingLng;
       state.ctbStopCache = {};
+      state.kmbStopsCache = null;
       applyCoordinates(cfg.manualLat, cfg.manualLng);
       cfg.kmbRoutes = document.getElementById('cfgKmbRoutes').value.replace(/^\s+|\s+$/g, '') || '249M,279X';
+      cfg.kmbProxyUrl = document.getElementById('cfgKmbProxyUrl').value.replace(/^\s+|\s+$/g, '');
       cfg.ctbRoutes = document.getElementById('cfgCtbRoutes').value.replace(/^\s+|\s+$/g, '') || '948';
       cfg.gmbRegion = document.getElementById('cfgGmbRegion').value || 'NT';
       cfg.gmbRoutes = document.getElementById('cfgGmbRoutes').value.replace(/^\s+|\s+$/g, '') || '88F,88A';
@@ -3757,6 +4019,9 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
      ========================================================= */
   function init() {
     syncViewportLayout();
+    window.setTimeout(syncViewportLayout, 180);
+    window.setTimeout(syncViewportLayout, 650);
+    window.addEventListener('load', syncViewportLayout);
     populateTimeSelects();
     bindEvents();
     applyCoordinates(cfg.manualLat, cfg.manualLng);
