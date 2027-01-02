@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.5.1 | Build: 2027-01-02 -->
+<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.6.0 | Build: 2027-01-02 -->
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
@@ -963,31 +963,29 @@ html, body {
   display: flex;
   -webkit-align-items: center;
   align-items: center;
-  -webkit-justify-content: space-around;
-  justify-content: space-around;
-  padding: 10px 16px;
+  padding: 8px 10px;
 }
 .daily-cal-num-box {
-  -webkit-flex: 0 0 42%;
-  flex: 0 0 42%;
+  -webkit-flex: 0 0 24%;
+  flex: 0 0 24%;
   text-align: center;
-  padding-right: 16px;
+  padding-right: 10px;
   border-right: 1px solid #1e293b;
 }
 .daily-cal-num {
-  font-size: 112px;
+  font-size: 86px;
   font-weight: 800;
   line-height: 0.95;
   color: #f8fafc;
-  letter-spacing: -3px;
+  letter-spacing: -2px;
 }
 .daily-cal-wrap.is-red .daily-cal-num {
   color: #f87171;
 }
 .daily-cal-today-tag {
   display: inline-block;
-  margin-top: 8px;
-  padding: 1px 10px;
+  margin-top: 6px;
+  padding: 1px 8px;
   border-radius: 10px;
   font-size: 10px;
   font-weight: 700;
@@ -996,9 +994,10 @@ html, body {
   border: 1px solid #38bdf8;
 }
 .daily-cal-meta {
-  -webkit-flex: 1;
-  flex: 1;
-  padding-left: 20px;
+  -webkit-flex: 0 0 36%;
+  flex: 0 0 36%;
+  padding: 0 10px;
+  border-right: 1px solid #1e293b;
   display: -webkit-flex;
   display: flex;
   -webkit-flex-direction: column;
@@ -1011,51 +1010,115 @@ html, body {
   display: flex;
   -webkit-align-items: baseline;
   align-items: baseline;
-  padding-bottom: 8px;
-  margin-bottom: 8px;
+  padding-bottom: 5px;
+  margin-bottom: 5px;
   border-bottom: 1px solid #1e293b;
 }
 .daily-cal-clock {
-  font-size: 36px;
+  font-size: 30px;
   font-weight: 800;
   color: #ffffff;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   line-height: 1;
 }
 .daily-cal-clock-sec {
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 600;
   color: #38bdf8;
-  margin-left: 3px;
+  margin-left: 2px;
 }
 .daily-cal-lunar-lbl {
-  font-size: 11px;
+  font-size: 10px;
   color: #94a3b8;
-  margin-bottom: 2px;
+  margin-bottom: 1px;
 }
 .daily-cal-lunar {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 700;
   color: #f8fafc;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 .daily-cal-ganzhi {
-  font-size: 13px;
+  font-size: 11px;
   color: #cbd5e1;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 .daily-cal-badge-row {
-  margin-top: 8px;
+  margin-top: 5px;
 }
 .daily-cal-almanac {
-  border-top: 1px solid #1e2d4a;
-  background-color: rgba(15, 23, 42, 0.55);
-  padding: 7px 12px;
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  padding-left: 10px;
   font-size: 11px;
-  line-height: 1.45;
+  line-height: 1.4;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-justify-content: center;
+  justify-content: center;
+}
+.almanac-clash {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+.daily-cal-shichen {
+  border-top: 1px solid #1e2d4a;
+  background-color: rgba(15, 23, 42, 0.52);
+  padding: 5px 8px;
   -webkit-flex: 0 0 auto;
   flex: 0 0 auto;
 }
+.shichen-hdr {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-align-items: center;
+  align-items: center;
+  font-size: 10px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+.shichen-grid {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+}
+.shichen-cell {
+  -webkit-flex: 1;
+  flex: 1;
+  text-align: center;
+  padding: 2px 1px;
+  margin: 0 1px;
+  border-radius: 4px;
+  background-color: rgba(30, 41, 59, 0.55);
+  border: 1px solid transparent;
+  line-height: 1.15;
+}
+.shichen-cell.is-now {
+  border-color: #38bdf8;
+  background-color: rgba(2, 132, 199, 0.25);
+}
+.shichen-br {
+  font-size: 10px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.shichen-hr {
+  font-size: 8px;
+  color: #64748b;
+}
+.shichen-lk {
+  font-size: 10px;
+  font-weight: 800;
+}
+.shichen-lk.ji { color: #34d399; }
+.shichen-lk.xiong { color: #f87171; }
 .almanac-head {
   display: -webkit-flex;
   display: flex;
@@ -1335,7 +1398,17 @@ body.theme-light .wx-warn-pill.sev-red { background-color: #fee2e2; border-color
 body.theme-light .wx-warn-pill.sev-black { background-color: #1e293b; border-color: #0f172a; color: #f8fafc; }
 body.theme-light .wx-warn-pill.sev-blue { background-color: #dbeafe; border-color: #3b82f6; color: #1e40af; }
 body.theme-light .daily-cal-wrap { background-color: #ffffff; border-color: #cbd5e1; }
-body.theme-light .daily-cal-almanac { border-top-color: #e2e8f0; background-color: #f8fafc; }
+body.theme-light .daily-cal-meta { border-right-color: #e2e8f0; }
+body.theme-light .daily-cal-almanac { background-color: transparent; }
+body.theme-light .almanac-clash { color: #64748b; }
+body.theme-light .daily-cal-shichen { border-top-color: #e2e8f0; background-color: #f8fafc; }
+body.theme-light .shichen-hdr { color: #64748b; }
+body.theme-light .shichen-cell { background-color: #ffffff; border-color: #e2e8f0; }
+body.theme-light .shichen-cell.is-now { border-color: #0284c7; background-color: #e0f2fe; }
+body.theme-light .shichen-br { color: #0f172a; }
+body.theme-light .shichen-hr { color: #64748b; }
+body.theme-light .shichen-lk.ji { color: #059669; }
+body.theme-light .shichen-lk.xiong { color: #dc2626; }
 body.theme-light .almanac-head { color: #475569; }
 body.theme-light .almanac-txt { color: #1e293b; }
 body.theme-light .almanac-luck.luck-good { background-color: #dcfce7; color: #166534; border-color: #86efac; }
@@ -1577,6 +1650,19 @@ body.theme-light .ver-badge {
   background-color: #e0f2fe;
   border-color: #7dd3fc;
 }
+.topbar-auto-info {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+body.theme-light .topbar-auto-info {
+  color: #475569;
+}
+.app-shell.orient-portrait .topbar-auto-info {
+  font-size: 10px;
+  margin-right: 5px;
+}
 .cal-top-nav {
   display: -webkit-flex;
   display: flex;
@@ -1603,7 +1689,11 @@ body.theme-light .ver-badge {
 .app-shell.ipad2-compact .daily-cal-lunar-lbl { display: none; }
 .app-shell.ipad2-compact .daily-cal-lunar { font-size: 15px; }
 .app-shell.ipad2-compact .daily-cal-ganzhi { font-size: 10px; }
-.app-shell.ipad2-compact .daily-cal-almanac { padding: 3px 7px; font-size: 10px; line-height: 1.3; }
+.app-shell.ipad2-compact .daily-cal-almanac { padding-left: 8px; font-size: 10px; line-height: 1.3; }
+.app-shell.ipad2-compact .daily-cal-shichen { padding: 3px 6px; }
+.app-shell.ipad2-compact .shichen-hdr { margin-bottom: 2px; font-size: 9px; }
+.app-shell.ipad2-compact .shichen-cell { padding: 1px 0; }
+.app-shell.ipad2-compact .shichen-br, .app-shell.ipad2-compact .shichen-lk { font-size: 9px; }
 .app-shell.ipad2-compact .cal-detail-bar { margin-top: 3px; padding-top: 3px; font-size: 10px; }
 .app-shell.ipad2-compact .wx-current { padding: 4px 7px; margin-bottom: 4px; }
 .app-shell.ipad2-compact .wx-temp { font-size: 24px; }
@@ -1615,6 +1705,7 @@ body.theme-light .ver-badge {
 .app-shell.ipad2-compact .wx-day-box { padding: 3px 1px; }
 .app-shell.ipad2-compact .wx-day-date { font-size: 9px; }
 .app-shell.ipad2-compact .wx-day-temp { font-size: 9px; }
+.app-shell.ipad2-compact .auto-bar { margin-top: 3px; padding-top: 3px; font-size: 10px; }
 .app-shell.orient-portrait .col-right { margin-top: 5px; }
 
 /* Narrow Mobile Fallback */
@@ -1652,6 +1743,7 @@ body.theme-light .ver-badge {
       </div>
     </div>
     <div class="topbar-actions">
+      <span id="autoRefreshSummary" class="topbar-auto-info">自動更新：交通每 60 秒・天氣每 10 分鐘・新聞每 15 分鐘</span>
       <button type="button" class="btn" id="btnRefreshAll">全部更新</button>
       <button type="button" class="btn btn-primary" id="btnOpenSettings">設定</button>
     </div>
@@ -1711,8 +1803,9 @@ body.theme-light .ver-badge {
               <div class="daily-cal-ganzhi" id="dailyCalGanZhi">----</div>
               <div class="daily-cal-badge-row" id="dailyCalBadgeRow"></div>
             </div>
+            <div class="daily-cal-almanac" id="dailyCalAlmanac"></div>
           </div>
-          <div class="daily-cal-almanac" id="dailyCalAlmanac"></div>
+          <div class="daily-cal-shichen" id="dailyCalShichen"></div>
         </div>
 
         <div class="cal-table-wrap" id="monthlyCalWrap">
@@ -1760,9 +1853,7 @@ body.theme-light .ver-badge {
               <span class="moon-inline" id="moonPhaseBox" title="今日月相"></span>
             </div>
             <div>
-              <span class="status-tag" id="wxStatus" style="margin-right:3px;">更新中...</span>
-              <span id="wxUpdateTime">--:--</span> ｜ <span id="sunTimesLabel">日出 --:-- / 日落 --:--</span>
-              <button type="button" class="btn btn-sm" id="btnRefreshWx" style="padding:1px 5px;font-size:10px;margin-left:3px;" title="更新天氣">↻</button>
+              <span id="sunTimesLabel">日出 --:-- / 日落 --:--</span>
             </div>
           </div>
         </div>
@@ -1779,6 +1870,16 @@ body.theme-light .ver-badge {
 
         <div class="wx-9day-title">未來九天天氣預報</div>
         <div class="wx-9day-grid" id="wx9DayGrid"></div>
+
+        <div class="auto-bar">
+          <span>
+            <span class="status-tag" id="wxStatus">更新中...</span>
+          </span>
+          <span>
+            最後更新 <span id="wxUpdateTime">--:--</span>
+            <button type="button" class="btn btn-sm" id="btnRefreshWx" style="padding:1px 5px;font-size:10px;margin-left:4px;" title="更新天氣">↻</button>
+          </span>
+        </div>
       </div>
     </div>
 
@@ -1806,11 +1907,10 @@ body.theme-light .ver-badge {
         <div class="auto-bar">
           <span>
             <span class="status-tag" id="transitStatus" style="margin-right:4px;">更新中...</span>
-            <span id="autoRefreshSummary">自動更新：交通每 60 秒・天氣每 10 分鐘・新聞每 15 分鐘</span>
           </span>
           <span>
             <span id="lastFullSync"></span>
-            <span id="appVerFoot" style="margin-left:5px; color:#64748b;">v2.5.1</span>
+            <span id="appVerFoot" style="margin-left:5px; color:#64748b;">v2.6.0</span>
             <button type="button" class="btn btn-sm" id="btnRefreshTransit" style="padding:1px 5px;font-size:10px;margin-left:4px;" title="更新到站">↻</button>
           </span>
         </div>
@@ -1829,7 +1929,7 @@ body.theme-light .ver-badge {
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.5.1</span></div>
+      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.6.0</span></div>
       <button type="button" class="btn btn-sm" id="btnCloseSettings">關閉</button>
     </div>
 
@@ -1989,6 +2089,38 @@ body.theme-light .ver-badge {
         </div>
       </div>
 
+      <div class="form-section-title">到站班次顯示限制</div>
+      <div class="form-group">
+        <div class="form-row">
+          <span style="font-size: 11px; margin-right: 4px;">每路線最多：</span>
+          <select id="cfgEtaMaxCount" class="form-select">
+            <option value="2">2 班</option>
+            <option value="3">3 班</option>
+            <option value="4">4 班</option>
+            <option value="5">5 班</option>
+            <option value="6">6 班</option>
+            <option value="8">8 班</option>
+            <option value="0">不限</option>
+          </select>
+          <span style="font-size: 11px; margin: 0 4px;">黃色提示：</span>
+          <select id="cfgEtaSoonMin" class="form-select">
+            <option value="3">≤ 3 分鐘</option>
+            <option value="5">≤ 5 分鐘</option>
+            <option value="8">≤ 8 分鐘</option>
+            <option value="10">≤ 10 分鐘</option>
+            <option value="15">≤ 15 分鐘</option>
+          </select>
+          <span style="font-size: 11px; margin: 0 4px;">最長顯示：</span>
+          <select id="cfgEtaMaxMin" class="form-select">
+            <option value="0">不限</option>
+            <option value="15">15 分鐘內</option>
+            <option value="30">30 分鐘內</option>
+            <option value="45">45 分鐘內</option>
+            <option value="60">60 分鐘內</option>
+          </select>
+        </div>
+      </div>
+
       <div class="form-section-title">九巴連線及中轉代理</div>
       <div class="form-group">
         <label class="form-label">九巴中轉代理網址（已裝香港郵政證書或 Cloudflare 可留空）</label>
@@ -2087,7 +2219,7 @@ body.theme-light .ver-badge {
       <div class="form-section-title">版本資訊與 iPad 2 全熒幕顯示</div>
       <div class="form-group">
         <div style="font-size: 11px; line-height: 1.5; margin-bottom: 4px;">
-          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.5.1 (2027-01-02)</strong>
+          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.6.0 (2027-01-02)</strong>
         </div>
         <div id="fullscreenModeStatus" style="font-size: 11px; line-height: 1.5; color: #94a3b8;">於 iPad Safari 按「分享」→「加入主畫面」，再從主畫面開啟即可以全熒幕（上方保留 iOS 系統時間與電量列）顯示。</div>
       </div>
@@ -2119,7 +2251,7 @@ body.theme-light .ver-badge {
 (function () {
   'use strict';
 
-  var APP_VERSION = 'v2.5.1';
+  var APP_VERSION = 'v2.6.0';
   var APP_BUILD = '2027-01-02';
 
   /* =========================================================
@@ -2313,6 +2445,9 @@ body.theme-light .ver-badge {
     ctbRoutes: '948',
     gmbRegion: 'NT',
     gmbRoutes: '88F,88A',
+    etaMaxCount: 5,
+    etaSoonMin: 5,
+    etaMaxMin: 0,
     transitRefreshSec: 60,
     wxRefreshMin: 10,
     newsRefreshMin: 15,
@@ -2919,27 +3054,73 @@ body.theme-light .ver-badge {
     { name: '閉日', luck: '凶', cls: 'luck-bad',  yi: '修築堤防、補垣、塞穴',     ji: '開市、嫁娶、出行、求醫' }
   ];
 
-  function buildAlmanacHtml(y, m, d, lunar) {
+  var SHICHEN_HOURS = ['23-01','01-03','03-05','05-07','07-09','09-11','11-13','13-15','15-17','17-19','19-21','21-23'];
+  var SHICHEN_SHORT = ['23','01','03','05','07','09','11','13','15','17','19','21'];
+  var SHICHEN_SPIRITS = ['青龍','明堂','天刑','朱雀','金匱','天德','白虎','玉堂','天牢','玄武','司命','勾陳'];
+  var SHICHEN_GOOD = [true, true, false, false, true, true, false, true, false, false, true, false];
+
+  function getDayGanZhiIdx(y, m, d) {
     var baseUtc = Date.UTC(2000, 0, 1);
     var curUtc = Date.UTC(y, m - 1, d);
     var diffDays = Math.round((curUtc - baseUtc) / 86400000);
-    var gzIdx = ((54 + diffDays) % 60 + 60) % 60;
+    return ((54 + diffDays) % 60 + 60) % 60;
+  }
+
+  function getCurrentShichenIdx(dateObj) {
+    var h = dateObj.getHours();
+    return Math.floor(((h + 1) % 24) / 2);
+  }
+
+  function buildAlmanacHtml(y, m, d, lunar) {
+    var gzIdx = getDayGanZhiIdx(y, m, d);
     var stem = ALMANAC_STEMS[gzIdx % 10];
     var branchIdx = gzIdx % 12;
     var branch = ALMANAC_BRANCHES[branchIdx];
     var clashIdx = (branchIdx + 6) % 12;
-    var clashText = '沖' + ALMANAC_ZODIACS[clashIdx] + ' 煞' + ALMANAC_SHA[branchIdx];
+    var clashText = '沖' + ALMANAC_ZODIACS[clashIdx] + '・煞' + ALMANAC_SHA[branchIdx];
     var monthBranch = ((lunar.month || 1) + 1) % 12;
     var offIdx = (branchIdx - monthBranch + 12) % 12;
     var off = ALMANAC_OFFICERS[offIdx];
     var luckLabel = off.luck === '吉' ? '黃道吉日' : (off.luck === '凶' ? '諸事慎行' : '平常日');
 
     return '<div class="almanac-head">' +
-      '<span><strong>' + stem + branch + '日</strong>・' + off.name + '（' + clashText + '）</span>' +
+      '<span><strong>' + stem + branch + '日</strong>・' + off.name + '</span>' +
       '<span class="almanac-luck ' + off.cls + '">' + luckLabel + '</span>' +
       '</div>' +
+      '<div class="almanac-clash">' + clashText + '</div>' +
       '<div class="almanac-row"><span class="almanac-tag yi">宜</span><span class="almanac-txt">' + off.yi + '</span></div>' +
       '<div class="almanac-row"><span class="almanac-tag ji">忌</span><span class="almanac-txt">' + off.ji + '</span></div>';
+  }
+
+  function buildShichenHtml(y, m, d, isToday, nowObj) {
+    var gzIdx = getDayGanZhiIdx(y, m, d);
+    var branchIdx = gzIdx % 12;
+    var qinglongStart = ((branchIdx % 6) * 2 + 8) % 12;
+    var nowScIdx = isToday ? getCurrentShichenIdx(nowObj || new Date()) : -1;
+    var nowInfo = '';
+    var cellsHtml = '', i;
+
+    for (i = 0; i < 12; i++) {
+      var spIdx = (i - qinglongStart + 12) % 12;
+      var isGood = SHICHEN_GOOD[spIdx];
+      var isNow = (i === nowScIdx);
+      var brName = ALMANAC_BRANCHES[i];
+      var spName = SHICHEN_SPIRITS[spIdx];
+      if (isNow) {
+        nowInfo = '現時 ' + brName + '時（' + SHICHEN_HOURS[i] + '）' + spName + '・<strong style="color:' + (isGood ? '#34d399' : '#f87171') + ';">' + (isGood ? '吉時' : '凶時') + '</strong>';
+      }
+      cellsHtml += '<div class="shichen-cell' + (isNow ? ' is-now' : '') + '" title="' + brName + '時（' + SHICHEN_HOURS[i] + '）' + spName + '・' + (isGood ? '吉' : '凶') + '">' +
+        '<div class="shichen-br">' + brName + '</div>' +
+        '<div class="shichen-hr">' + SHICHEN_SHORT[i] + '</div>' +
+        '<div class="shichen-lk ' + (isGood ? 'ji' : 'xiong') + '">' + (isGood ? '吉' : '凶') + '</div>' +
+        '</div>';
+    }
+
+    return '<div class="shichen-hdr">' +
+      '<span>十二時辰吉凶（青龍黃道）</span>' +
+      '<span>' + (nowInfo || '點擊時辰可查看詳情') + '</span>' +
+      '</div>' +
+      '<div class="shichen-grid">' + cellsHtml + '</div>';
   }
 
   function renderCalendar() {
@@ -3039,6 +3220,9 @@ body.theme-light .ver-badge {
       }
       var almEl = document.getElementById('dailyCalAlmanac');
       if (almEl) almEl.innerHTML = buildAlmanacHtml(y, m, d, lunar);
+      var scEl = document.getElementById('dailyCalShichen');
+      if (scEl) scEl.innerHTML = buildShichenHtml(y, m, d, isToday, now);
+      state.lastShichenIdx = getCurrentShichenIdx(now);
       document.getElementById('dailyCalBadgeRow').innerHTML = badgeHtml;
 
       var startOfYear = new Date(y, 0, 1);
@@ -3806,14 +3990,18 @@ body.theme-light .ver-badge {
     }
     parsed.sort(function (a, b) { return a.etaMs - b.etaMs; });
 
+    var maxCnt = typeof cfg.etaMaxCount === 'number' ? cfg.etaMaxCount : 5;
+    var soonMin = typeof cfg.etaSoonMin === 'number' ? cfg.etaSoonMin : 5;
+    var maxMin = typeof cfg.etaMaxMin === 'number' ? cfg.etaMaxMin : 0;
     var html = '', seenMin = {}, seenIso = {}, shownCount = 0;
     for (i = 0; i < parsed.length; i++) {
-      if (shownCount >= 5) break;
+      if (maxCnt > 0 && shownCount >= maxCnt) break;
       var p = parsed[i];
+      if (maxMin > 0 && p.diffMin > maxMin) continue;
       if (seenIso[p.etaStr] || seenMin[p.diffMin]) continue;
       seenIso[p.etaStr] = true;
       seenMin[p.diffMin] = true;
-      var stateCls = p.diffMin <= 0 ? ' arriving' : (p.diffMin <= 5 ? ' soon' : '');
+      var stateCls = p.diffMin <= 0 ? ' arriving' : (p.diffMin <= soonMin ? ' soon' : '');
       var lbl = p.diffMin <= 0 ? '即將到站' : (p.diffMin + ' 分鐘');
       html += '<span class="eta-min' + stateCls + '">' + lbl + '</span>';
       shownCount++;
@@ -4550,16 +4738,20 @@ body.theme-light .ver-badge {
           gmbDone++;
           if (data && data.data && data.data.eta && data.data.eta.length > 0) {
             gmbOk = true;
+            var gMaxCnt = typeof cfg.etaMaxCount === 'number' ? cfg.etaMaxCount : 5;
+            var gSoonMin = typeof cfg.etaSoonMin === 'number' ? cfg.etaSoonMin : 5;
+            var gMaxMin = typeof cfg.etaMaxMin === 'number' ? cfg.etaMaxMin : 0;
             var etas = data.data.eta.slice(0), tHtml = '', e, seenDiff = {}, gmbShown = 0;
             etas.sort(function (a, b) { return (a.diff || 0) - (b.diff || 0); });
             for (e = 0; e < etas.length; e++) {
-              if (gmbShown >= 5) break;
+              if (gMaxCnt > 0 && gmbShown >= gMaxCnt) break;
               var diff = etas[e].diff;
               if (typeof diff === 'number') {
                 var normDiff = diff < 0 ? 0 : diff;
+                if (gMaxMin > 0 && normDiff > gMaxMin) continue;
                 if (seenDiff[normDiff]) continue;
                 seenDiff[normDiff] = true;
-                var stateCls = normDiff <= 0 ? ' arriving' : (normDiff <= 5 ? ' soon' : '');
+                var stateCls = normDiff <= 0 ? ' arriving' : (normDiff <= gSoonMin ? ' soon' : '');
                 tHtml += '<span class="eta-min' + stateCls + '">' + (normDiff <= 0 ? '即將到站' : (normDiff + ' 分鐘')) + '</span>';
                 gmbShown++;
               }
@@ -4891,6 +5083,9 @@ body.theme-light .ver-badge {
     document.getElementById('cfgCtbRoutes').value = cfg.ctbRoutes;
     document.getElementById('cfgGmbRegion').value = cfg.gmbRegion;
     document.getElementById('cfgGmbRoutes').value = cfg.gmbRoutes;
+    document.getElementById('cfgEtaMaxCount').value = String(typeof cfg.etaMaxCount === 'number' ? cfg.etaMaxCount : 5);
+    document.getElementById('cfgEtaSoonMin').value = String(typeof cfg.etaSoonMin === 'number' ? cfg.etaSoonMin : 5);
+    document.getElementById('cfgEtaMaxMin').value = String(typeof cfg.etaMaxMin === 'number' ? cfg.etaMaxMin : 0);
     document.getElementById('cfgTransitSec').value = String(cfg.transitRefreshSec);
     document.getElementById('cfgWxMin').value = String(cfg.wxRefreshMin);
     document.getElementById('cfgNewsMin').value = String(cfg.newsRefreshMin);
@@ -5214,6 +5409,10 @@ body.theme-light .ver-badge {
       cfg.ctbRoutes = document.getElementById('cfgCtbRoutes').value.replace(/^\s+|\s+$/g, '') || '948';
       cfg.gmbRegion = document.getElementById('cfgGmbRegion').value || 'NT';
       cfg.gmbRoutes = document.getElementById('cfgGmbRoutes').value.replace(/^\s+|\s+$/g, '') || '88F,88A';
+      cfg.etaMaxCount = parseInt(document.getElementById('cfgEtaMaxCount').value, 10);
+      if (isNaN(cfg.etaMaxCount)) cfg.etaMaxCount = 5;
+      cfg.etaSoonMin = parseInt(document.getElementById('cfgEtaSoonMin').value, 10) || 5;
+      cfg.etaMaxMin = parseInt(document.getElementById('cfgEtaMaxMin').value, 10) || 0;
       cfg.transitRefreshSec = parseInt(document.getElementById('cfgTransitSec').value, 10) || 60;
       cfg.wxRefreshMin = parseInt(document.getElementById('cfgWxMin').value, 10) || 10;
       cfg.newsRefreshMin = parseInt(document.getElementById('cfgNewsMin').value, 10) || 15;
