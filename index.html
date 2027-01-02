@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.6.1 | Build: 2027-01-02 -->
+<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.6.2 | Build: 2027-01-02 -->
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
@@ -768,13 +768,12 @@ html, body {
 }
 .wx-hr-wave-wrap {
   width: 100%;
-  height: 92px;
   margin: 2px 0;
+  overflow: hidden;
 }
 .wx-hr-wave-svg {
-  width: 100%;
-  height: 92px;
   display: block;
+  margin: 0 auto;
 }
 .wx-hr-hum {
   font-size: 9px;
@@ -1699,8 +1698,7 @@ body.theme-light .topbar-auto-info {
 .app-shell.ipad2-compact .wx-temp { font-size: 24px; }
 .app-shell.ipad2-compact .wx-hourly-hdr { margin-top: 2px; margin-bottom: 2px; }
 .app-shell.ipad2-compact .wx-hourly-grid { padding: 3px 4px; margin-top: 1px; }
-.app-shell.ipad2-compact .wx-hr-wave-wrap,
-.app-shell.ipad2-compact .wx-hr-wave-svg { height: 60px; }
+.app-shell.ipad2-compact .wx-hr-wave-wrap { margin: 1px 0; }
 .app-shell.ipad2-compact .wx-9day-grid { margin-top: 0; padding-top: 0; }
 .app-shell.ipad2-compact .wx-day-box { padding: 3px 1px; }
 .app-shell.ipad2-compact .wx-day-date { font-size: 9px; }
@@ -1942,7 +1940,7 @@ body.theme-light .topbar-auto-info {
           </span>
           <span>
             <span id="lastFullSync"></span>
-            <span id="appVerFoot" style="margin-left:5px; color:#64748b;">v2.6.1</span>
+            <span id="appVerFoot" style="margin-left:5px; color:#64748b;">v2.6.2</span>
             <button type="button" class="btn btn-sm" id="btnRefreshTransit" style="padding:1px 5px;font-size:10px;margin-left:4px;" title="更新到站">↻</button>
           </span>
         </div>
@@ -1961,7 +1959,7 @@ body.theme-light .topbar-auto-info {
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.6.1</span></div>
+      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.6.2</span></div>
       <button type="button" class="btn btn-sm" id="btnCloseSettings">關閉</button>
     </div>
 
@@ -2251,7 +2249,7 @@ body.theme-light .topbar-auto-info {
       <div class="form-section-title">版本資訊與 iPad 2 全熒幕顯示</div>
       <div class="form-group">
         <div style="font-size: 11px; line-height: 1.5; margin-bottom: 4px;">
-          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.6.1 (2027-01-02)</strong>
+          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.6.2 (2027-01-02)</strong>
         </div>
         <div id="fullscreenModeStatus" style="font-size: 11px; line-height: 1.5; color: #94a3b8;">於 iPad Safari 按「分享」→「加入主畫面」，再從主畫面開啟即可以全熒幕（上方保留 iOS 系統時間與電量列）顯示。</div>
       </div>
@@ -2283,7 +2281,7 @@ body.theme-light .topbar-auto-info {
 (function () {
   'use strict';
 
-  var APP_VERSION = 'v2.6.1';
+  var APP_VERSION = 'v2.6.2';
   var APP_BUILD = '2027-01-02';
 
   /* =========================================================
@@ -2625,6 +2623,15 @@ body.theme-light .topbar-auto-info {
     }
     if (window.scrollTo) {
       try { window.scrollTo(0, 0); } catch (e) {}
+    }
+    if (state.lastHourlyArgs && typeof renderHourlyCards === 'function') {
+      var hrGrid = document.getElementById('wxHourlyGrid');
+      var curHrW = hrGrid && hrGrid.clientWidth ? Math.max(280, Math.round(hrGrid.clientWidth - 8)) : 0;
+      var curHrH = isCompact ? 76 : 92;
+      if (curHrW > 0 && (Math.abs(curHrW - (state.lastHourlySvgW || 0)) > 8 || curHrH !== state.lastHourlySvgH)) {
+        renderHourlyCards(state.lastHourlyArgs.hourly, state.lastHourlyArgs.stationLabel, state.lastHourlyArgs.daily);
+        return;
+      }
     }
     syncTransitHeight();
     if (state.transitGroups && state.transitGroups.length > 0 && typeof paginateAndRenderTransit === 'function') {
@@ -3785,14 +3792,22 @@ body.theme-light .topbar-auto-info {
         '<span style="margin:0 3px;color:#64748b;">/</span>' +
         '<span style="color:#38bdf8;font-weight:700;">最低 ' + dayMinT + '°</span>';
     }
-    var spanT = Math.max(4, maxT - minT);
+    state.lastHourlyArgs = { hourly: hourly, stationLabel: stationLabel, daily: daily };
+    var shellEl = document.getElementById('appShell');
+    var isCompact = shellEl && shellEl.className.indexOf('ipad2-compact') !== -1;
+    var measuredW = gridEl.clientWidth ? (gridEl.clientWidth - 8) : 480;
+    var svgW = Math.max(280, Math.round(measuredW));
+    var svgH = isCompact ? 76 : 92;
+    var baseY = svgH - 4;
+    state.lastHourlySvgW = svgW;
+    state.lastHourlySvgH = svgH;
 
-    var svgW = 560, svgH = 92, baseY = 86;
     var stepX = svgW / items.length;
     var tempPts = [], humPts = [], rainPts = [];
     var topRowHtml = '<div class="wx-hr-top-row">';
     var botRowHtml = '<div class="wx-hr-bot-row">';
-    var hiRefY = 20, loRefY = 52;
+    var hiRefY = 18;
+    var loRefY = Math.round(svgH * 0.62);
     var refSpan = Math.max(4, dayMaxT - dayMinT);
 
     for (i = 0; i < items.length; i++) {
@@ -3804,8 +3819,8 @@ body.theme-light .topbar-auto-info {
 
       var normT = Math.max(0, Math.min(1, (tVal - dayMinT) / refSpan));
       var ty = hiRefY + (1 - normT) * (loRefY - hiRefY);
-      var hy = 30 + (1 - Math.max(0, Math.min(100, hVal)) / 100) * 52;
-      var ry = 34 + (1 - Math.max(0, Math.min(100, rVal)) / 100) * 50;
+      var hy = Math.round(svgH * 0.26) + (1 - Math.max(0, Math.min(100, hVal)) / 100) * Math.round(svgH * 0.66);
+      var ry = Math.round(svgH * 0.34) + (1 - Math.max(0, Math.min(100, rVal)) / 100) * Math.round(svgH * 0.58);
 
       tempPts.push({ x: cx, y: ty, val: it.temp });
       humPts.push({ x: cx, y: hy, val: it.hum });
@@ -3830,21 +3845,25 @@ body.theme-light .topbar-auto-info {
       var tp = tempPts[i], hp = humPts[i], rp = rainPts[i];
       dotsAndLabels += '<circle cx="' + rp.x.toFixed(1) + '" cy="' + rp.y.toFixed(1) + '" r="2.2" fill="#3b82f6"/>';
       dotsAndLabels += '<circle cx="' + hp.x.toFixed(1) + '" cy="' + hp.y.toFixed(1) + '" r="2.2" fill="#22d3ee"/>';
-      dotsAndLabels += '<circle cx="' + tp.x.toFixed(1) + '" cy="' + tp.y.toFixed(1) + '" r="3.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>';
+      dotsAndLabels += '<circle cx="' + tp.x.toFixed(1) + '" cy="' + tp.y.toFixed(1) + '" r="3.4" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>';
       if (tp.val !== null) {
-        dotsAndLabels += '<text x="' + tp.x.toFixed(1) + '" y="' + (tp.y - 6).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#f59e0b">' + tp.val + '°</text>';
+        var lblY = Math.max(12, tp.y - 6);
+        if (i === 0 && tp.x < 54 && Math.abs(lblY - (hiRefY - 4)) < 12) {
+          lblY = tp.y + 13;
+        }
+        dotsAndLabels += '<text x="' + tp.x.toFixed(1) + '" y="' + lblY.toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#f59e0b">' + tp.val + '°</text>';
       }
     }
 
     var hiLoGuides =
       '<line x1="0" y1="' + hiRefY + '" x2="' + svgW + '" y2="' + hiRefY + '" stroke="rgba(245,158,11,0.45)" stroke-dasharray="4,3" stroke-width="1"/>' +
-      '<rect x="4" y="' + (hiRefY - 12) + '" width="56" height="13" rx="3" fill="rgba(180,83,9,0.85)"/>' +
-      '<text x="32" y="' + (hiRefY - 2.5) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#fef3c7">最高 ' + dayMaxT + '°</text>' +
+      '<rect x="2" y="' + (hiRefY - 13) + '" width="48" height="13" rx="3" fill="rgba(180,83,9,0.88)"/>' +
+      '<text x="26" y="' + (hiRefY - 3.5) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#fef3c7">最高 ' + dayMaxT + '°</text>' +
       '<line x1="0" y1="' + loRefY + '" x2="' + svgW + '" y2="' + loRefY + '" stroke="rgba(56,189,248,0.45)" stroke-dasharray="4,3" stroke-width="1"/>' +
-      '<rect x="4" y="' + (loRefY + 2) + '" width="56" height="13" rx="3" fill="rgba(3,105,161,0.85)"/>' +
-      '<text x="32" y="' + (loRefY + 11.5) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#e0f2fe">最低 ' + dayMinT + '°</text>';
+      '<rect x="2" y="' + (loRefY + 3) + '" width="48" height="13" rx="3" fill="rgba(3,105,161,0.88)"/>' +
+      '<text x="26" y="' + (loRefY + 12.5) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#e0f2fe">最低 ' + dayMinT + '°</text>';
 
-    var waveSvg = '<div class="wx-hr-wave-wrap"><svg class="wx-hr-wave-svg" viewBox="0 0 ' + svgW + ' ' + svgH + '" preserveAspectRatio="none">' +
+    var waveSvg = '<div class="wx-hr-wave-wrap" style="height:' + svgH + 'px;"><svg class="wx-hr-wave-svg" width="' + svgW + '" height="' + svgH + '" viewBox="0 0 ' + svgW + ' ' + svgH + '" style="width:' + svgW + 'px;height:' + svgH + 'px;">' +
       '<defs>' +
       '<linearGradient id="gradRainWave" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.34"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.03"/></linearGradient>' +
       '<linearGradient id="gradHumWave" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0.02"/></linearGradient>' +
