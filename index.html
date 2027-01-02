@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.9.2 | Build: 2027-01-02 -->
+<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.9.3 | Build: 2027-01-02 -->
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
@@ -1887,11 +1887,12 @@ body.theme-light .topbar-auto-info {
 .app-shell.ipad2-compact .card-cal { margin-bottom: 5px; }
 .app-shell.ipad2-compact .daily-cal-top { padding: 3px 7px; }
 .app-shell.ipad2-compact .daily-cal-body { padding: 4px 7px; min-height: 0; }
-.app-shell.ipad2-compact .daily-cal-num { font-size: 50px; line-height: 1; }
-.app-shell.ipad2-compact .daily-cal-clock { font-size: 22px; }
+.app-shell.ipad2-compact .daily-cal-num { font-size: 64px; line-height: 0.92; letter-spacing: -1px; }
+.app-shell.ipad2-compact .daily-cal-clock { font-size: 28px; line-height: 1.02; }
+.app-shell.ipad2-compact .daily-cal-clock-sec { font-size: 13px; }
 .app-shell.ipad2-compact .daily-cal-clock-row { padding-bottom: 2px; margin-bottom: 2px; }
 .app-shell.ipad2-compact .daily-cal-lunar-lbl { display: none; }
-.app-shell.ipad2-compact .daily-cal-lunar { font-size: 15px; }
+.app-shell.ipad2-compact .daily-cal-lunar { font-size: 18px; }
 .app-shell.ipad2-compact .daily-cal-ganzhi { font-size: 10px; }
 .app-shell.ipad2-compact .daily-cal-zodiac-strip { margin-top: 3px; }
 .app-shell.ipad2-compact .zodiac-item { font-size: 9.5px; line-height: 1.35; }
@@ -1913,11 +1914,13 @@ body.theme-light .topbar-auto-info {
 .app-shell.ipad2-compact .auto-bar { margin-top: 3px; padding-top: 3px; font-size: 10px; }
 .app-shell.orient-portrait .col-right { margin-top: 5px; }
 /* Landscape-only Calendar generous scaling (fills vertical space without affecting Portrait) */
-.app-shell.orient-landscape .daily-cal-body { padding: 10px 12px; }
-.app-shell.orient-landscape .daily-cal-num { font-size: 98px; line-height: 0.92; }
-.app-shell.orient-landscape .daily-cal-clock { font-size: 34px; }
-.app-shell.orient-landscape .daily-cal-clock-sec { font-size: 15px; }
-.app-shell.orient-landscape .daily-cal-lunar { font-size: 25px; }
+.app-shell.orient-landscape .daily-cal-body { padding: 8px 10px; }
+.app-shell.orient-landscape .daily-cal-num { font-size: 124px; line-height: 0.88; letter-spacing: -2px; }
+.app-shell.orient-landscape .daily-cal-clock { font-size: 44px; line-height: 1.0; }
+.app-shell.orient-landscape .daily-cal-clock-sec { font-size: 19px; }
+.app-shell.orient-landscape .daily-cal-lunar { font-size: 28px; }
+.app-shell.orient-landscape .daily-cal-zodiac-strip { max-width: 210px; }
+.app-shell.orient-landscape .zodiac-item { font-size: 11px; }
 .app-shell.orient-landscape .daily-cal-ganzhi { font-size: 12px; margin-top: 4px; }
 .app-shell.orient-landscape .daily-cal-almanac { font-size: 12px; line-height: 1.5; padding-left: 12px; }
 .app-shell.orient-landscape .almanac-head { font-size: 12px; margin-bottom: 5px; }
@@ -1929,10 +1932,13 @@ body.theme-light .topbar-auto-info {
 .app-shell.orient-landscape .shichen-br,
 .app-shell.orient-landscape .shichen-lk { font-size: 11px; }
 .app-shell.orient-landscape .shichen-hr { font-size: 9px; }
-.app-shell.orient-landscape.ipad2-compact .daily-cal-body { padding: 8px 10px; }
-.app-shell.orient-landscape.ipad2-compact .daily-cal-num { font-size: 76px; line-height: 0.92; }
-.app-shell.orient-landscape.ipad2-compact .daily-cal-clock { font-size: 29px; }
-.app-shell.orient-landscape.ipad2-compact .daily-cal-lunar { font-size: 21px; }
+.app-shell.orient-landscape.ipad2-compact .daily-cal-body { padding: 6px 8px; }
+.app-shell.orient-landscape.ipad2-compact .daily-cal-num { font-size: 96px; line-height: 0.88; letter-spacing: -1.5px; }
+.app-shell.orient-landscape.ipad2-compact .daily-cal-clock { font-size: 38px; line-height: 1.0; }
+.app-shell.orient-landscape.ipad2-compact .daily-cal-clock-sec { font-size: 16px; }
+.app-shell.orient-landscape.ipad2-compact .daily-cal-lunar { font-size: 24px; }
+.app-shell.orient-landscape.ipad2-compact .daily-cal-zodiac-strip { max-width: 185px; }
+.app-shell.orient-landscape.ipad2-compact .zodiac-item { font-size: 10.5px; }
 .app-shell.orient-landscape.ipad2-compact .daily-cal-ganzhi { font-size: 11px; margin-top: 3px; }
 .app-shell.orient-landscape.ipad2-compact .daily-cal-almanac { font-size: 11px; line-height: 1.45; padding-left: 10px; }
 .app-shell.orient-landscape.ipad2-compact .almanac-head { font-size: 12px; margin-bottom: 4px; }
@@ -2153,7 +2159,7 @@ body.theme-light .topbar-auto-info {
           </span>
           <span>
             <span id="lastFullSync"></span>
-            <span id="appVerFoot" style="margin-left:5px; color:#cbd5e1;">v2.9.2</span>
+            <span id="appVerFoot" style="margin-left:5px; color:#cbd5e1;">v2.9.3</span>
             <button type="button" class="btn btn-sm" id="btnRefreshTransit" style="padding:1px 5px;font-size:10px;margin-left:4px;" title="更新到站">↻</button>
           </span>
         </div>
@@ -2172,7 +2178,7 @@ body.theme-light .topbar-auto-info {
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.9.2</span></div>
+      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.9.3</span></div>
       <button type="button" class="btn btn-sm" id="btnCloseSettings">關閉</button>
     </div>
 
@@ -2500,7 +2506,7 @@ body.theme-light .topbar-auto-info {
       <div class="form-section-title">版本資訊與 iPad 2 全熒幕顯示</div>
       <div class="form-group">
         <div style="font-size: 11px; line-height: 1.5; margin-bottom: 4px;">
-          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.9.2 (2027-01-02)</strong>
+          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.9.3 (2027-01-02)</strong>
         </div>
         <div id="fullscreenModeStatus" style="font-size: 11px; line-height: 1.5; color: #cbd5e1;">於 iPad Safari 按「分享」→「加入主畫面」，再從主畫面開啟即可以全熒幕（上方保留 iOS 系統時間與電量列）顯示。</div>
       </div>
@@ -2532,7 +2538,7 @@ body.theme-light .topbar-auto-info {
 (function () {
   'use strict';
 
-  var APP_VERSION = 'v2.9.2';
+  var APP_VERSION = 'v2.9.3';
   var APP_BUILD = '2027-01-02';
 
   /* =========================================================
