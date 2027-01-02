@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.6.0 | Build: 2027-01-02 -->
+<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.6.1 | Build: 2027-01-02 -->
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
@@ -1707,6 +1707,38 @@ body.theme-light .topbar-auto-info {
 .app-shell.ipad2-compact .wx-day-temp { font-size: 9px; }
 .app-shell.ipad2-compact .auto-bar { margin-top: 3px; padding-top: 3px; font-size: 10px; }
 .app-shell.orient-portrait .col-right { margin-top: 5px; }
+/* Landscape-only Calendar generous scaling (fills vertical space without affecting Portrait) */
+.app-shell.orient-landscape .daily-cal-body { padding: 10px 12px; }
+.app-shell.orient-landscape .daily-cal-num { font-size: 98px; line-height: 0.92; }
+.app-shell.orient-landscape .daily-cal-clock { font-size: 34px; }
+.app-shell.orient-landscape .daily-cal-clock-sec { font-size: 15px; }
+.app-shell.orient-landscape .daily-cal-lunar { font-size: 25px; }
+.app-shell.orient-landscape .daily-cal-ganzhi { font-size: 12px; margin-top: 4px; }
+.app-shell.orient-landscape .daily-cal-almanac { font-size: 12px; line-height: 1.5; padding-left: 12px; }
+.app-shell.orient-landscape .almanac-head { font-size: 12px; margin-bottom: 5px; }
+.app-shell.orient-landscape .almanac-clash { font-size: 11px; margin-bottom: 5px; }
+.app-shell.orient-landscape .almanac-row { margin-top: 4px; }
+.app-shell.orient-landscape .daily-cal-shichen { padding: 6px 10px; }
+.app-shell.orient-landscape .shichen-hdr { font-size: 11px; margin-bottom: 4px; }
+.app-shell.orient-landscape .shichen-cell { padding: 4px 1px; }
+.app-shell.orient-landscape .shichen-br,
+.app-shell.orient-landscape .shichen-lk { font-size: 11px; }
+.app-shell.orient-landscape .shichen-hr { font-size: 9px; }
+.app-shell.orient-landscape.ipad2-compact .daily-cal-body { padding: 8px 10px; }
+.app-shell.orient-landscape.ipad2-compact .daily-cal-num { font-size: 76px; line-height: 0.92; }
+.app-shell.orient-landscape.ipad2-compact .daily-cal-clock { font-size: 29px; }
+.app-shell.orient-landscape.ipad2-compact .daily-cal-lunar { font-size: 21px; }
+.app-shell.orient-landscape.ipad2-compact .daily-cal-ganzhi { font-size: 11px; margin-top: 3px; }
+.app-shell.orient-landscape.ipad2-compact .daily-cal-almanac { font-size: 11px; line-height: 1.45; padding-left: 10px; }
+.app-shell.orient-landscape.ipad2-compact .almanac-head { font-size: 12px; margin-bottom: 4px; }
+.app-shell.orient-landscape.ipad2-compact .almanac-clash { font-size: 11px; margin-bottom: 4px; }
+.app-shell.orient-landscape.ipad2-compact .almanac-row { margin-top: 3px; }
+.app-shell.orient-landscape.ipad2-compact .daily-cal-shichen { padding: 5px 8px; }
+.app-shell.orient-landscape.ipad2-compact .shichen-hdr { font-size: 10px; margin-bottom: 3px; }
+.app-shell.orient-landscape.ipad2-compact .shichen-cell { padding: 3px 1px; }
+.app-shell.orient-landscape.ipad2-compact .shichen-br,
+.app-shell.orient-landscape.ipad2-compact .shichen-lk { font-size: 10px; }
+.app-shell.orient-landscape.ipad2-compact .shichen-hr { font-size: 8px; }
 
 /* Narrow Mobile Fallback */
 @media (max-width: 600px) {
@@ -1910,7 +1942,7 @@ body.theme-light .topbar-auto-info {
           </span>
           <span>
             <span id="lastFullSync"></span>
-            <span id="appVerFoot" style="margin-left:5px; color:#64748b;">v2.6.0</span>
+            <span id="appVerFoot" style="margin-left:5px; color:#64748b;">v2.6.1</span>
             <button type="button" class="btn btn-sm" id="btnRefreshTransit" style="padding:1px 5px;font-size:10px;margin-left:4px;" title="更新到站">↻</button>
           </span>
         </div>
@@ -1929,7 +1961,7 @@ body.theme-light .topbar-auto-info {
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.6.0</span></div>
+      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.6.1</span></div>
       <button type="button" class="btn btn-sm" id="btnCloseSettings">關閉</button>
     </div>
 
@@ -2219,7 +2251,7 @@ body.theme-light .topbar-auto-info {
       <div class="form-section-title">版本資訊與 iPad 2 全熒幕顯示</div>
       <div class="form-group">
         <div style="font-size: 11px; line-height: 1.5; margin-bottom: 4px;">
-          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.6.0 (2027-01-02)</strong>
+          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.6.1 (2027-01-02)</strong>
         </div>
         <div id="fullscreenModeStatus" style="font-size: 11px; line-height: 1.5; color: #94a3b8;">於 iPad Safari 按「分享」→「加入主畫面」，再從主畫面開啟即可以全熒幕（上方保留 iOS 系統時間與電量列）顯示。</div>
       </div>
@@ -2251,7 +2283,7 @@ body.theme-light .topbar-auto-info {
 (function () {
   'use strict';
 
-  var APP_VERSION = 'v2.6.0';
+  var APP_VERSION = 'v2.6.1';
   var APP_BUILD = '2027-01-02';
 
   /* =========================================================
@@ -4721,88 +4753,193 @@ body.theme-light .topbar-auto-info {
     var ci;
     for (ci = 0; ci < ctbRoutes.length; ci++) queryCtb(ctbRoutes[ci]);
 
-    /* --- 9C. Green Minibus --- */
+    /* --- 9C. Green Minibus (All Directions + Nearest Intermediate Stop) --- */
     var gmbRegion = cfg.gmbRegion || 'NT';
     var gmbRoutes = parseRoutes(cfg.gmbRoutes, ['88F', '88A']);
-    var gmbRecords = [], gmbDone = 0, gmbOk = false;
+    var gmbRecords = [], gmbRoutesDone = 0, gmbOk = false;
 
     function finishGmb() {
       transitBuckets.gmb = gmbRecords;
       markGroupDone(gmbOk);
     }
 
-    function fetchGmbEta(routeNo, meta) {
-      xhrGetJson(
-        'https://data.etagmb.gov.hk/eta/route-stop/' + meta.routeId + '/1/1',
-        function (data) {
-          gmbDone++;
-          if (data && data.data && data.data.eta && data.data.eta.length > 0) {
-            gmbOk = true;
-            var gMaxCnt = typeof cfg.etaMaxCount === 'number' ? cfg.etaMaxCount : 5;
-            var gSoonMin = typeof cfg.etaSoonMin === 'number' ? cfg.etaSoonMin : 5;
-            var gMaxMin = typeof cfg.etaMaxMin === 'number' ? cfg.etaMaxMin : 0;
-            var etas = data.data.eta.slice(0), tHtml = '', e, seenDiff = {}, gmbShown = 0;
-            etas.sort(function (a, b) { return (a.diff || 0) - (b.diff || 0); });
-            for (e = 0; e < etas.length; e++) {
-              if (gMaxCnt > 0 && gmbShown >= gMaxCnt) break;
-              var diff = etas[e].diff;
-              if (typeof diff === 'number') {
-                var normDiff = diff < 0 ? 0 : diff;
-                if (gMaxMin > 0 && normDiff > gMaxMin) continue;
-                if (seenDiff[normDiff]) continue;
-                seenDiff[normDiff] = true;
-                var stateCls = normDiff <= 0 ? ' arriving' : (normDiff <= gSoonMin ? ' soon' : '');
-                tHtml += '<span class="eta-min' + stateCls + '">' + (normDiff <= 0 ? '即將到站' : (normDiff + ' 分鐘')) + '</span>';
-                gmbShown++;
-              }
-            }
-            if (!tHtml) tHtml = '<span class="eta-sub">暫無實時班次</span>';
-            gmbRecords.push({
-              op: 'gmb',
-              opLabel: '專線小巴',
-              route: routeNo,
-              dir: 'O',
-              dest: meta.dest,
-              stopName: meta.stopName || '小巴總站',
-              dist: 999999,
-              etaHtml: tHtml
-            });
-          } else {
-            gmbRecords.push({
-              op: 'gmb',
-              opLabel: '專線小巴',
-              route: routeNo,
-              dir: 'O',
-              dest: meta.dest,
-              stopName: meta.stopName || '小巴總站',
-              dist: 999999,
-              etaHtml: '<span class="eta-sub">非服務時間</span>'
-            });
+    function onOneGmbRouteDone() {
+      gmbRoutesDone++;
+      if (gmbRoutesDone === gmbRoutes.length) finishGmb();
+    }
+
+    function getGmbRefCoords() {
+      if (state.gpsLat !== null && state.gpsLng !== null && !isNaN(state.gpsLat) && !isNaN(state.gpsLng)) {
+        return { lat: state.gpsLat, lng: state.gpsLng };
+      }
+      if (typeof cfg.manualLat === 'number' && typeof cfg.manualLng === 'number' && !isNaN(cfg.manualLat)) {
+        return { lat: cfg.manualLat, lng: cfg.manualLng };
+      }
+      return null;
+    }
+
+    function resolveNearestGmbStop(stopList, cb) {
+      var ref = getGmbRefCoords();
+      if (!ref || !stopList || stopList.length <= 1) {
+        var s0 = (stopList && stopList[0]) ? stopList[0] : null;
+        cb({
+          stopSeq: s0 ? (s0.stop_seq || 1) : 1,
+          stopName: s0 ? (s0.name_tc || s0.name_en || '小巴站') : '小巴總站',
+          dist: 999999
+        });
+        return;
+      }
+
+      /* Exclude final alighting-only stop when finding nearest boarding stop (if > 1 stop) */
+      var usableCount = stopList.length > 1 ? (stopList.length - 1) : 1;
+      var sampleIndices = [], step = Math.max(1, Math.floor((usableCount - 1) / 5)), si;
+      for (si = 0; si < usableCount; si += step) sampleIndices.push(si);
+      if (sampleIndices[sampleIndices.length - 1] !== usableCount - 1) sampleIndices.push(usableCount - 1);
+
+      var best = null;
+      var checkedMap = {};
+
+      function checkBatch(indices, onBatchDone) {
+        var todo = [], ti;
+        for (ti = 0; ti < indices.length; ti++) {
+          if (!checkedMap[indices[ti]]) {
+            checkedMap[indices[ti]] = true;
+            todo.push(indices[ti]);
           }
-          if (gmbDone === gmbRoutes.length) finishGmb();
-        },
-        function () {
-          gmbDone++;
-          gmbRecords.push({
-            op: 'gmb',
-            opLabel: '專線小巴',
-            route: routeNo,
-            dir: 'O',
-            dest: '',
-            statusText: '暫時無法連線',
-            stopName: '專線小巴（離線）',
-            dist: 999999,
-            etaHtml: '<span class="eta-sub">--</span>'
-          });
-          if (gmbDone === gmbRoutes.length) finishGmb();
         }
-      );
+        if (todo.length === 0) { onBatchDone(); return; }
+        var done = 0, bi;
+        for (bi = 0; bi < todo.length; bi++) {
+          (function (arrIdx) {
+            var st = stopList[arrIdx];
+            xhrGetJson(
+              'https://data.etagmb.gov.hk/stop/' + encodeURIComponent(st.stop_id),
+              function (sData) {
+                done++;
+                if (sData && sData.data && sData.data.coordinates && sData.data.coordinates.wgs84) {
+                  var w84 = sData.data.coordinates.wgs84;
+                  var slat = parseFloat(w84.latitude), slng = parseFloat(w84.longitude);
+                  if (!isNaN(slat) && !isNaN(slng)) {
+                    var dist = Math.round(haversineMeters(ref.lat, ref.lng, slat, slng));
+                    if (!best || dist < best.dist) {
+                      best = {
+                        arrIdx: arrIdx,
+                        stopSeq: st.stop_seq || (arrIdx + 1),
+                        stopName: st.name_tc || st.name_en || '小巴站',
+                        dist: dist
+                      };
+                    }
+                  }
+                }
+                if (done === todo.length) onBatchDone();
+              },
+              function () {
+                done++;
+                if (done === todo.length) onBatchDone();
+              }
+            );
+          })(todo[bi]);
+        }
+      }
+
+      checkBatch(sampleIndices, function () {
+        if (!best) {
+          var fb = stopList[0];
+          cb({ stopSeq: fb.stop_seq || 1, stopName: fb.name_tc || fb.name_en || '小巴站', dist: 999999 });
+          return;
+        }
+        var refine = [], lo = Math.max(0, best.arrIdx - 2), hi = Math.min(usableCount - 1, best.arrIdx + 2), ri;
+        for (ri = lo; ri <= hi; ri++) refine.push(ri);
+        checkBatch(refine, function () {
+          cb({ stopSeq: best.stopSeq, stopName: best.stopName, dist: best.dist });
+        });
+      });
+    }
+
+    function fetchGmbEtaForDirections(routeNo, dirMetas) {
+      if (!dirMetas || dirMetas.length === 0) {
+        onOneGmbRouteDone();
+        return;
+      }
+      var doneDirs = 0, di;
+      for (di = 0; di < dirMetas.length; di++) {
+        (function (meta) {
+          xhrGetJson(
+            'https://data.etagmb.gov.hk/eta/route-stop/' + meta.routeId + '/' + meta.routeSeq + '/' + meta.stopSeq,
+            function (data) {
+              doneDirs++;
+              var dirCode = meta.routeSeq === 2 ? 'I' : 'O';
+              if (data && data.data && data.data.eta && data.data.eta.length > 0) {
+                gmbOk = true;
+                var gMaxCnt = typeof cfg.etaMaxCount === 'number' ? cfg.etaMaxCount : 5;
+                var gSoonMin = typeof cfg.etaSoonMin === 'number' ? cfg.etaSoonMin : 5;
+                var gMaxMin = typeof cfg.etaMaxMin === 'number' ? cfg.etaMaxMin : 0;
+                var etas = data.data.eta.slice(0), tHtml = '', e, seenDiff = {}, gmbShown = 0;
+                etas.sort(function (a, b) { return (a.diff || 0) - (b.diff || 0); });
+                for (e = 0; e < etas.length; e++) {
+                  if (gMaxCnt > 0 && gmbShown >= gMaxCnt) break;
+                  var diff = etas[e].diff;
+                  if (typeof diff === 'number') {
+                    var normDiff = diff < 0 ? 0 : diff;
+                    if (gMaxMin > 0 && normDiff > gMaxMin) continue;
+                    if (seenDiff[normDiff]) continue;
+                    seenDiff[normDiff] = true;
+                    var stateCls = normDiff <= 0 ? ' arriving' : (normDiff <= gSoonMin ? ' soon' : '');
+                    tHtml += '<span class="eta-min' + stateCls + '">' + (normDiff <= 0 ? '即將到站' : (normDiff + ' 分鐘')) + '</span>';
+                    gmbShown++;
+                  }
+                }
+                if (!tHtml) tHtml = '<span class="eta-sub">暫無實時班次</span>';
+                gmbRecords.push({
+                  op: 'gmb',
+                  opLabel: '專線小巴',
+                  route: routeNo,
+                  dir: dirCode,
+                  dest: meta.dest,
+                  stopName: meta.stopName || '小巴站',
+                  dist: typeof meta.dist === 'number' ? meta.dist : 999999,
+                  etaHtml: tHtml
+                });
+              } else {
+                gmbRecords.push({
+                  op: 'gmb',
+                  opLabel: '專線小巴',
+                  route: routeNo,
+                  dir: dirCode,
+                  dest: meta.dest,
+                  stopName: meta.stopName || '小巴站',
+                  dist: typeof meta.dist === 'number' ? meta.dist : 999999,
+                  etaHtml: '<span class="eta-sub">非服務時間</span>'
+                });
+              }
+              if (doneDirs === dirMetas.length) onOneGmbRouteDone();
+            },
+            function () {
+              doneDirs++;
+              gmbRecords.push({
+                op: 'gmb',
+                opLabel: '專線小巴',
+                route: routeNo,
+                dir: meta.routeSeq === 2 ? 'I' : 'O',
+                dest: meta.dest || '',
+                statusText: '暫時無法連線',
+                stopName: meta.stopName || '專線小巴（離線）',
+                dist: typeof meta.dist === 'number' ? meta.dist : 999999,
+                etaHtml: '<span class="eta-sub">--</span>'
+              });
+              if (doneDirs === dirMetas.length) onOneGmbRouteDone();
+            }
+          );
+        })(dirMetas[di]);
+      }
     }
 
     function queryGmb(routeNo) {
-      var cacheKey = gmbRegion + ':' + routeNo;
+      var ref = getGmbRefCoords();
+      var coordTag = ref ? (ref.lat.toFixed(3) + ',' + ref.lng.toFixed(3)) : 'manual';
+      var cacheKey = gmbRegion + ':' + routeNo + ':' + coordTag;
       if (state.gmbRouteCache[cacheKey]) {
-        fetchGmbEta(routeNo, state.gmbRouteCache[cacheKey]);
+        fetchGmbEtaForDirections(routeNo, state.gmbRouteCache[cacheKey]);
         return;
       }
       xhrGetJson(
@@ -4810,28 +4947,53 @@ body.theme-light .topbar-auto-info {
         function (data) {
           if (data && data.data && data.data.length > 0) {
             var r0 = data.data[0];
-            var d0 = (r0.directions && r0.directions[0]) ? r0.directions[0] : null;
-            var dest = d0 ? (d0.dest_tc || d0.dest_en || '') : '';
-            var origFallback = d0 ? (d0.orig_tc || d0.orig_en || '') : '';
-            xhrGetJson(
-              'https://data.etagmb.gov.hk/route-stop/' + r0.route_id + '/1',
-              function (rsData) {
-                var stopName = origFallback;
-                if (rsData && rsData.data && rsData.data.route_stops && rsData.data.route_stops.length > 0) {
-                  stopName = rsData.data.route_stops[0].name_tc || rsData.data.route_stops[0].name_en || origFallback;
-                }
-                var meta = { routeId: r0.route_id, dest: dest || routeNo, stopName: stopName || '小巴總站' };
-                state.gmbRouteCache[cacheKey] = meta;
-                fetchGmbEta(routeNo, meta);
-              },
-              function () {
-                var meta = { routeId: r0.route_id, dest: dest || routeNo, stopName: origFallback || '小巴總站' };
-                state.gmbRouteCache[cacheKey] = meta;
-                fetchGmbEta(routeNo, meta);
-              }
-            );
+            var dirs = (r0.directions && r0.directions.length > 0) ? r0.directions : [{ route_seq: 1, dest_tc: routeNo, orig_tc: '小巴總站' }];
+            var resolvedMetas = [], resolvedCount = 0, dIdx;
+
+            for (dIdx = 0; dIdx < dirs.length; dIdx++) {
+              (function (dirObj, idxPos) {
+                var rSeq = dirObj.route_seq || (idxPos + 1);
+                var destName = dirObj.dest_tc || dirObj.dest_en || routeNo;
+                var origFallback = dirObj.orig_tc || dirObj.orig_en || '小巴總站';
+                xhrGetJson(
+                  'https://data.etagmb.gov.hk/route-stop/' + r0.route_id + '/' + rSeq,
+                  function (rsData) {
+                    var stopList = (rsData && rsData.data && rsData.data.route_stops) ? rsData.data.route_stops : [];
+                    resolveNearestGmbStop(stopList, function (nearest) {
+                      resolvedMetas[idxPos] = {
+                        routeId: r0.route_id,
+                        routeSeq: rSeq,
+                        stopSeq: nearest.stopSeq || 1,
+                        stopName: nearest.stopName || origFallback,
+                        dest: destName,
+                        dist: nearest.dist
+                      };
+                      resolvedCount++;
+                      if (resolvedCount === dirs.length) {
+                        state.gmbRouteCache[cacheKey] = resolvedMetas;
+                        fetchGmbEtaForDirections(routeNo, resolvedMetas);
+                      }
+                    });
+                  },
+                  function () {
+                    resolvedMetas[idxPos] = {
+                      routeId: r0.route_id,
+                      routeSeq: rSeq,
+                      stopSeq: 1,
+                      stopName: origFallback,
+                      dest: destName,
+                      dist: 999999
+                    };
+                    resolvedCount++;
+                    if (resolvedCount === dirs.length) {
+                      state.gmbRouteCache[cacheKey] = resolvedMetas;
+                      fetchGmbEtaForDirections(routeNo, resolvedMetas);
+                    }
+                  }
+                );
+              })(dirs[dIdx], dIdx);
+            }
           } else {
-            gmbDone++;
             gmbRecords.push({
               op: 'gmb',
               opLabel: '專線小巴',
@@ -4843,11 +5005,10 @@ body.theme-light .topbar-auto-info {
               dist: 999999,
               etaHtml: '<span class="eta-sub">--</span>'
             });
-            if (gmbDone === gmbRoutes.length) finishGmb();
+            onOneGmbRouteDone();
           }
         },
         function () {
-          gmbDone++;
           gmbRecords.push({
             op: 'gmb',
             opLabel: '專線小巴',
@@ -4859,7 +5020,7 @@ body.theme-light .topbar-auto-info {
             dist: 999999,
             etaHtml: '<span class="eta-sub">--</span>'
           });
-          if (gmbDone === gmbRoutes.length) finishGmb();
+          onOneGmbRouteDone();
         }
       );
     }
@@ -5402,6 +5563,7 @@ body.theme-light .topbar-auto-info {
       cfg.manualLat = state.pendingLat;
       cfg.manualLng = state.pendingLng;
       state.ctbStopCache = {};
+      state.gmbRouteCache = {};
       state.kmbStopsCache = null;
       applyCoordinates(cfg.manualLat, cfg.manualLng);
       cfg.kmbRoutes = document.getElementById('cfgKmbRoutes').value.replace(/^\s+|\s+$/g, '') || '249M,279X';
