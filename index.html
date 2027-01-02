@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.12.0 | Build: 2027-01-02 -->
+<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.12.1 | Build: 2027-01-02 -->
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
@@ -1351,7 +1351,10 @@ html, body {
   display: flex;
   -webkit-align-items: center;
   align-items: center;
+  -webkit-flex: 1 1 0%;
+  flex: 1 1 0%;
   min-width: 0;
+  overflow: hidden;
   padding-right: 6px;
 }
 .route-badge {
@@ -2127,7 +2130,7 @@ body.theme-light .topbar-auto-info {
           </span>
           <span>
             <span id="lastFullSync"></span>
-            <span id="appVerFoot" style="margin-left:5px; color:#cbd5e1;">v2.12.0</span>
+            <span id="appVerFoot" style="margin-left:5px; color:#cbd5e1;">v2.12.1</span>
             <button type="button" class="btn btn-sm" id="btnRefreshTransit" style="padding:1px 5px;font-size:10px;margin-left:4px;" title="更新到站">↻</button>
           </span>
         </div>
@@ -2146,7 +2149,7 @@ body.theme-light .topbar-auto-info {
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.12.0</span></div>
+      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.12.1</span></div>
       <button type="button" class="btn btn-sm" id="btnCloseSettings">關閉</button>
     </div>
 
@@ -2437,7 +2440,7 @@ body.theme-light .topbar-auto-info {
       <div class="form-section-title">版本資訊與 iPad 2 全熒幕顯示</div>
       <div class="form-group">
         <div style="font-size: 11px; line-height: 1.5; margin-bottom: 4px;">
-          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.12.0 (2027-01-02)</strong>
+          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.12.1 (2027-01-02)</strong>
         </div>
         <div id="fullscreenModeStatus" style="font-size: 11px; line-height: 1.5; color: #cbd5e1;">於 iPad Safari 按「分享」→「加入主畫面」，再從主畫面開啟即可以全熒幕（上方保留 iOS 系統時間與電量列）顯示。</div>
       </div>
@@ -2469,7 +2472,7 @@ body.theme-light .topbar-auto-info {
 (function () {
   'use strict';
 
-  var APP_VERSION = 'v2.12.0';
+  var APP_VERSION = 'v2.12.1';
   var APP_BUILD = '2027-01-02';
 
   /* =========================================================
@@ -2663,12 +2666,12 @@ body.theme-light .topbar-auto-info {
       colLeft.style.height = '';
       colLeft.style.maxHeight = '';
       var leftH = colLeft.offsetHeight || 0;
-      var rightH = Math.max(200, dashInnerH - leftH - 6);
+      var rightH = Math.max(140, dashInnerH - leftH - 6);
       colRight.style.height = rightH + 'px';
       colRight.style.maxHeight = rightH + 'px';
       transitCard.style.height = rightH + 'px';
       transitCard.style.maxHeight = rightH + 'px';
-      var pScrollH = Math.max(120, rightH - footerH - pagerH - 16);
+      var pScrollH = Math.max(76, rightH - footerH - pagerH - 16);
       transitScroll.style.height = pScrollH + 'px';
       transitScroll.style.maxHeight = pScrollH + 'px';
     }
@@ -2702,7 +2705,6 @@ body.theme-light .topbar-auto-info {
       var curHrH = isCompact ? 76 : 92;
       if (curHrW > 0 && (Math.abs(curHrW - (state.lastHourlySvgW || 0)) > 8 || curHrH !== state.lastHourlySvgH)) {
         renderHourlyCards(state.lastHourlyArgs.hourly, state.lastHourlyArgs.stationLabel, state.lastHourlyArgs.daily);
-        return;
       }
     }
     syncTransitHeight();
@@ -4434,13 +4436,25 @@ body.theme-light .topbar-auto-info {
 
     syncTransitHeight();
     var scrollEl = document.getElementById('transitScroll');
-    var availH = (scrollEl && scrollEl.clientHeight > 80) ? scrollEl.clientHeight : 420;
-    var HEADER_H = 30;
-    var ROW_H = 42;
+    var listEl = document.getElementById('transitGroupedList');
+    var availH = (scrollEl && scrollEl.clientHeight > 60) ? Math.max(60, scrollEl.clientHeight - 4) : 400;
+    var HEADER_H = 32;
+    var ROW_H = (cfg.etaDisplayMode === 'both') ? 54 : 50;
     var GROUP_GAP = 8;
 
+    if (listEl) {
+      var sampleHdrs = listEl.getElementsByClassName('stop-group-header');
+      if (sampleHdrs && sampleHdrs.length > 0 && sampleHdrs[0].offsetHeight > 0) {
+        HEADER_H = Math.max(HEADER_H, sampleHdrs[0].offsetHeight + 6);
+      }
+      var sampleRows = listEl.getElementsByClassName('eta-row');
+      if (sampleRows && sampleRows.length > 0 && sampleRows[0].offsetHeight > 0) {
+        ROW_H = Math.max(ROW_H, sampleRows[0].offsetHeight + 6);
+      }
+    }
+
     function packIntoPages(maxH) {
-      var pages = [], curPage = [], curH = 0, gi, ri;
+      var pages = [], curPage = [], curH = 0, gi;
       for (gi = 0; gi < groups.length; gi++) {
         var g = groups[gi];
         var idx = 0;
@@ -4471,11 +4485,23 @@ body.theme-light .topbar-auto-info {
       return pages;
     }
 
-    var pages = packIntoPages(availH);
-
+    var targetMaxH = availH;
+    var pages = packIntoPages(targetMaxH);
     state.transitPages = pages;
     if (state.transitPageIdx >= pages.length) state.transitPageIdx = 0;
     renderTransitPage();
+
+    /* Live DOM overflow guard: re-pack tightly if rendered content exceeds container in either orientation */
+    var guardLoop = 0;
+    while (scrollEl && listEl && guardLoop < 4 && scrollEl.clientHeight > 60 && listEl.scrollHeight > scrollEl.clientHeight + 2) {
+      var excess = listEl.scrollHeight - scrollEl.clientHeight;
+      targetMaxH = Math.max(HEADER_H + ROW_H, targetMaxH - Math.max(ROW_H, excess + 6));
+      pages = packIntoPages(targetMaxH);
+      state.transitPages = pages;
+      if (state.transitPageIdx >= pages.length) state.transitPageIdx = 0;
+      renderTransitPage();
+      guardLoop++;
+    }
     startTransitPageTimer();
   }
 
