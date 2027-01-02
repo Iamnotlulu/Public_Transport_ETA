@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.6.2 | Build: 2027-01-02 -->
+<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.7.0 | Build: 2027-01-02 -->
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
@@ -874,6 +874,97 @@ html, body {
 .daily-cal-wrap.hidden {
   display: none;
 }
+.cal-year-wrap {
+  -webkit-flex: 1;
+  flex: 1;
+  min-height: 0;
+  display: none;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  padding: 6px;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.cal-year-wrap.active {
+  display: -webkit-flex;
+  display: flex;
+}
+.cal-year-grid {
+  -webkit-flex: 1;
+  flex: 1;
+  min-height: 0;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin: -3px;
+}
+.cal-year-cell {
+  width: 25%;
+  height: 33.3333%;
+  padding: 3px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  display: -webkit-flex;
+  display: flex;
+}
+.cal-year-box {
+  -webkit-flex: 1;
+  flex: 1;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  background-color: #132038;
+  border: 1px solid #1e2d4a;
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 4px 2px;
+  text-align: center;
+  overflow: hidden;
+}
+.cal-year-box:hover {
+  background-color: #1c2a47;
+  border-color: #334155;
+}
+.cal-year-box.is-cur-month {
+  background-color: #0c4a6e;
+  border-color: #38bdf8;
+}
+.cal-year-box.is-sel-month {
+  background-color: #1e3a5f;
+  border-color: #f59e0b;
+}
+.cal-year-m {
+  font-size: 16px;
+  font-weight: 800;
+  color: #f1f5f9;
+  line-height: 1.15;
+}
+.cal-year-en {
+  font-size: 9px;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 0.6px;
+  margin-top: 1px;
+}
+.cal-year-hol {
+  font-size: 9px;
+  color: #94a3b8;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 92%;
+}
+.cal-year-hol.has-hol {
+  color: #fca5a5;
+}
 .cal-table {
   width: 100%;
   height: 100%;
@@ -1444,6 +1535,14 @@ body.theme-light .cal-table td.is-selected { background-color: #fef3c7; border-c
 body.theme-light .cal-table td.is-holiday .cal-gday,
 body.theme-light .cal-table td.is-sun .cal-gday { color: #dc2626; }
 body.theme-light .cal-table td.is-holiday .cal-lday { color: #b91c1c; }
+body.theme-light .cal-year-box { background-color: #f8fafc; border-color: #e2e8f0; }
+body.theme-light .cal-year-box:hover { background-color: #f1f5f9; border-color: #cbd5e1; }
+body.theme-light .cal-year-box.is-cur-month { background-color: #e0f2fe; border-color: #0284c7; }
+body.theme-light .cal-year-box.is-sel-month { background-color: #fef3c7; border-color: #d97706; }
+body.theme-light .cal-year-m { color: #0f172a; }
+body.theme-light .cal-year-en { color: #0284c7; }
+body.theme-light .cal-year-hol { color: #64748b; }
+body.theme-light .cal-year-hol.has-hol { color: #b91c1c; }
 body.theme-light .cal-detail-bar { background-color: #f8fafc; border-color: #e2e8f0; color: #1e293b; }
 body.theme-light .eta-row { background-color: #f8fafc; border-color: #e2e8f0; }
 body.theme-light .eta-dest { color: #0f172a; }
@@ -1649,6 +1748,41 @@ body.theme-light .ver-badge {
   background-color: #e0f2fe;
   border-color: #7dd3fc;
 }
+.wx-hum-inline {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: baseline;
+  align-items: baseline;
+  margin-left: 8px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background-color: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.30);
+  color: #22d3ee;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.wx-hum-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-right: 3px;
+}
+body.theme-light .wx-hum-inline {
+  background-color: #ecfeff;
+  border-color: #67e8f9;
+  color: #0e7490;
+}
+body.theme-light .wx-hum-lbl {
+  color: #475569;
+}
+.app-shell.ipad2-compact .wx-hum-inline {
+  font-size: 13px;
+  padding: 1px 6px;
+  margin-left: 6px;
+}
 .topbar-auto-info {
   font-size: 11px;
   color: #94a3b8;
@@ -1817,7 +1951,7 @@ body.theme-light .topbar-auto-info {
           </div>
         </div>
 
-        <div class="daily-cal-wrap" id="dailyCalWrap" title="點擊切換為月曆顯示" style="border-top: none; border-radius: 0 0 8px 8px;">
+        <div class="daily-cal-wrap" id="dailyCalWrap" title="左右撥動切換前後一日，點擊切換月曆" style="border-top: none; border-radius: 0 0 8px 8px;">
           <div class="daily-cal-body">
             <div class="daily-cal-num-box">
               <div class="daily-cal-num" id="dailyCalNum">--</div>
@@ -1838,7 +1972,7 @@ body.theme-light .topbar-auto-info {
           <div class="daily-cal-shichen" id="dailyCalShichen"></div>
         </div>
 
-        <div class="cal-table-wrap" id="monthlyCalWrap">
+        <div class="cal-table-wrap" id="monthlyCalWrap" title="左右撥動切換前後一月，點選日期返回日曆">
           <table class="cal-table">
             <thead>
               <tr>
@@ -1853,6 +1987,10 @@ body.theme-light .topbar-auto-info {
             </thead>
             <tbody id="calBody"></tbody>
           </table>
+        </div>
+
+        <div class="cal-year-wrap" id="yearlyCalWrap" title="左右撥動切換前後一年，點選月份進入月曆">
+          <div class="cal-year-grid" id="calYearGrid"></div>
         </div>
 
         <div class="cal-detail-bar" id="calDetailBar">
@@ -1871,6 +2009,7 @@ body.theme-light .topbar-auto-info {
             <div>
               <div class="wx-temp-row">
                 <div class="wx-temp" id="wxTemp">--°C</div>
+                <div class="wx-hum-inline"><span class="wx-hum-lbl">濕度</span><strong id="wxHumidity">--%</strong></div>
                 <div class="wx-warn-icons" id="wxWarnIcons"></div>
               </div>
               <div class="wx-desc" id="wxDesc">正在讀取天文台資料...</div>
@@ -1879,7 +2018,7 @@ body.theme-light .topbar-auto-info {
           <div class="wx-metrics">
             <div>
               <span id="wxStationLabel" style="font-weight:700;">（青衣）</span>
-              濕度：<strong id="wxHumidity">--%</strong> ｜ UV：<strong id="wxUv">--</strong>
+              UV：<strong id="wxUv">--</strong>
               <span class="moon-inline" id="moonPhaseBox" title="今日月相"></span>
             </div>
             <div>
@@ -1940,7 +2079,7 @@ body.theme-light .topbar-auto-info {
           </span>
           <span>
             <span id="lastFullSync"></span>
-            <span id="appVerFoot" style="margin-left:5px; color:#64748b;">v2.6.2</span>
+            <span id="appVerFoot" style="margin-left:5px; color:#64748b;">v2.7.0</span>
             <button type="button" class="btn btn-sm" id="btnRefreshTransit" style="padding:1px 5px;font-size:10px;margin-left:4px;" title="更新到站">↻</button>
           </span>
         </div>
@@ -1959,7 +2098,7 @@ body.theme-light .topbar-auto-info {
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.6.2</span></div>
+      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.7.0</span></div>
       <button type="button" class="btn btn-sm" id="btnCloseSettings">關閉</button>
     </div>
 
@@ -2124,12 +2263,9 @@ body.theme-light .topbar-auto-info {
         <div class="form-row">
           <span style="font-size: 11px; margin-right: 4px;">每路線最多：</span>
           <select id="cfgEtaMaxCount" class="form-select">
+            <option value="1">1 班</option>
             <option value="2">2 班</option>
             <option value="3">3 班</option>
-            <option value="4">4 班</option>
-            <option value="5">5 班</option>
-            <option value="6">6 班</option>
-            <option value="8">8 班</option>
             <option value="0">不限</option>
           </select>
           <span style="font-size: 11px; margin: 0 4px;">黃色提示：</span>
@@ -2149,6 +2285,7 @@ body.theme-light .topbar-auto-info {
             <option value="60">60 分鐘內</option>
           </select>
         </div>
+        <div style="margin-top: 4px; font-size: 10px; color: #94a3b8;">註：九巴、城巴及專線小巴官方 API 單一路線方向一般最多回傳最近 3 班。</div>
       </div>
 
       <div class="form-section-title">九巴連線及中轉代理</div>
@@ -2246,10 +2383,25 @@ body.theme-light .topbar-auto-info {
         <div id="reloadCodeStatus" style="margin-top: 4px; font-size: 11px; color: #94a3b8;">會在背景先確認網站連線正常，才會執行免快取重載，斷網時不會白屏。</div>
       </div>
 
+      <div class="form-section-title">互動板塊閒置自動還原（日曆／到站／新聞）</div>
+      <div class="form-group">
+        <div class="form-row">
+          <span style="font-size: 11px; margin-right: 6px;">閒置自動復原時間：</span>
+          <select id="cfgIdleResetSec" class="form-select">
+            <option value="0">停用</option>
+            <option value="30">30 秒</option>
+            <option value="60">60 秒（預設）</option>
+            <option value="120">2 分鐘</option>
+            <option value="300">5 分鐘</option>
+          </select>
+        </div>
+        <div style="margin-top: 4px; font-size: 10px; color: #94a3b8;">手動翻查日曆／月曆、暫停到站翻頁或開啟新聞詳情後，逾時無操作將自動還原今日日曆並恢復自動翻頁與新聞跑馬燈。</div>
+      </div>
+
       <div class="form-section-title">版本資訊與 iPad 2 全熒幕顯示</div>
       <div class="form-group">
         <div style="font-size: 11px; line-height: 1.5; margin-bottom: 4px;">
-          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.6.2 (2027-01-02)</strong>
+          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.7.0 (2027-01-02)</strong>
         </div>
         <div id="fullscreenModeStatus" style="font-size: 11px; line-height: 1.5; color: #94a3b8;">於 iPad Safari 按「分享」→「加入主畫面」，再從主畫面開啟即可以全熒幕（上方保留 iOS 系統時間與電量列）顯示。</div>
       </div>
@@ -2281,7 +2433,7 @@ body.theme-light .topbar-auto-info {
 (function () {
   'use strict';
 
-  var APP_VERSION = 'v2.6.2';
+  var APP_VERSION = 'v2.7.0';
   var APP_BUILD = '2027-01-02';
 
   /* =========================================================
@@ -2475,9 +2627,10 @@ body.theme-light .topbar-auto-info {
     ctbRoutes: '948',
     gmbRegion: 'NT',
     gmbRoutes: '88F,88A',
-    etaMaxCount: 5,
+    etaMaxCount: 0,
     etaSoonMin: 5,
     etaMaxMin: 0,
+    idleResetSec: 60,
     transitRefreshSec: 60,
     wxRefreshMin: 10,
     newsRefreshMin: 15,
@@ -3188,12 +3341,60 @@ body.theme-light .topbar-auto-info {
 
     var wrapEl = document.getElementById('dailyCalWrap');
     var monthWrapEl = document.getElementById('monthlyCalWrap');
+    var yearWrapEl = document.getElementById('yearlyCalWrap');
     var toggleBtn = document.getElementById('btnCalViewToggle');
 
-    if (state.calView === 'monthly') {
+    if (state.calView === 'yearly') {
+      wrapEl.className = (isRed ? 'daily-cal-wrap is-red' : 'daily-cal-wrap') + ' hidden';
+      monthWrapEl.className = 'cal-table-wrap';
+      if (yearWrapEl) yearWrapEl.className = 'cal-year-wrap active';
+      if (toggleBtn) toggleBtn.innerHTML = '日曆';
+
+      document.getElementById('dailyCalYm').innerHTML = y + '年';
+      document.getElementById('dailyCalEn').innerHTML = 'YEAR';
+      document.getElementById('dailyCalWk').innerHTML = '全年12個月';
+
+      var yrHtml = '', ymIdx, daysInYm, ddIdx, firstHol, holCount, hName, boxCls, subTxt;
+      var curY = now.getFullYear(), curM = now.getMonth() + 1;
+      for (ymIdx = 1; ymIdx <= 12; ymIdx++) {
+        daysInYm = new Date(y, ymIdx, 0).getDate();
+        firstHol = '';
+        holCount = 0;
+        for (ddIdx = 1; ddIdx <= daysInYm; ddIdx++) {
+          hName = getHolidayName(y, ymIdx, ddIdx);
+          if (hName) {
+            if (!firstHol) firstHol = hName;
+            holCount++;
+          }
+        }
+        boxCls = 'cal-year-box';
+        if (y === curY && ymIdx === curM) boxCls += ' is-cur-month';
+        if (ymIdx === m) boxCls += ' is-sel-month';
+        subTxt = firstHol
+          ? (holCount > 1 ? escapeHtml(firstHol) + ' 等' + holCount + '假' : escapeHtml(firstHol))
+          : (daysInYm + '日');
+        yrHtml += '<div class="cal-year-cell">' +
+          '<div class="' + boxCls + '" data-month="' + ymIdx + '">' +
+            '<div class="cal-year-m">' + ymIdx + '月</div>' +
+            '<div class="cal-year-en">' + (EN_MONTHS[ymIdx - 1] || '') + '</div>' +
+            '<div class="cal-year-hol' + (firstHol ? ' has-hol' : '') + '">' + subTxt + '</div>' +
+          '</div>' +
+        '</div>';
+      }
+      var yrGridEl = document.getElementById('calYearGrid');
+      if (yrGridEl) yrGridEl.innerHTML = yrHtml;
+      document.getElementById('calDetailLeft').innerHTML =
+        '<strong>' + y + '年 全年概覽</strong>・左右撥動切換前後一年';
+      document.getElementById('calDetailRight').innerHTML = '點選月份進入月曆';
+    } else if (state.calView === 'monthly') {
       wrapEl.className = (isRed ? 'daily-cal-wrap is-red' : 'daily-cal-wrap') + ' hidden';
       monthWrapEl.className = 'cal-table-wrap active';
-      if (toggleBtn) toggleBtn.innerHTML = '日曆';
+      if (yearWrapEl) yearWrapEl.className = 'cal-year-wrap';
+      if (toggleBtn) toggleBtn.innerHTML = '年曆';
+
+      document.getElementById('dailyCalYm').innerHTML = y + '年 ' + m + '月';
+      document.getElementById('dailyCalEn').innerHTML = EN_MONTHS[m - 1] || '';
+      document.getElementById('dailyCalWk').innerHTML = WEEKDAYS[wk];
 
       var firstDay = new Date(y, m - 1, 1).getDay();
       var daysInMonth = new Date(y, m, 0).getDate();
@@ -3235,10 +3436,11 @@ body.theme-light .topbar-auto-info {
       document.getElementById('calBody').innerHTML = html;
       document.getElementById('calDetailLeft').innerHTML =
         '<strong>' + y + '年' + m + '月' + d + '日 ' + WEEKDAYS[wk] + '</strong>・農曆 ' + lunar.monthStr + lunar.dayStr;
-      document.getElementById('calDetailRight').innerHTML = '點選任意日期返回日曆';
+      document.getElementById('calDetailRight').innerHTML = '左右撥動換月・點選日期回日曆';
     } else {
       wrapEl.className = isRed ? 'daily-cal-wrap is-red' : 'daily-cal-wrap';
       monthWrapEl.className = 'cal-table-wrap';
+      if (yearWrapEl) yearWrapEl.className = 'cal-year-wrap';
       if (toggleBtn) toggleBtn.innerHTML = '月曆';
 
       document.getElementById('dailyCalYm').innerHTML = y + '年 ' + m + '月';
@@ -5263,7 +5465,8 @@ body.theme-light .topbar-auto-info {
     document.getElementById('cfgCtbRoutes').value = cfg.ctbRoutes;
     document.getElementById('cfgGmbRegion').value = cfg.gmbRegion;
     document.getElementById('cfgGmbRoutes').value = cfg.gmbRoutes;
-    document.getElementById('cfgEtaMaxCount').value = String(typeof cfg.etaMaxCount === 'number' ? cfg.etaMaxCount : 5);
+    var rawMaxCnt = typeof cfg.etaMaxCount === 'number' ? cfg.etaMaxCount : 0;
+    document.getElementById('cfgEtaMaxCount').value = (rawMaxCnt >= 1 && rawMaxCnt <= 3) ? String(rawMaxCnt) : '0';
     document.getElementById('cfgEtaSoonMin').value = String(typeof cfg.etaSoonMin === 'number' ? cfg.etaSoonMin : 5);
     document.getElementById('cfgEtaMaxMin').value = String(typeof cfg.etaMaxMin === 'number' ? cfg.etaMaxMin : 0);
     document.getElementById('cfgTransitSec').value = String(cfg.transitRefreshSec);
@@ -5282,6 +5485,7 @@ body.theme-light .topbar-auto-info {
     document.getElementById('cfgAutoReloadEnabled').checked = !!cfg.autoReloadEnabled;
     document.getElementById('cfgAutoReloadH').value = String(typeof cfg.autoReloadH === 'number' ? cfg.autoReloadH : 4);
     document.getElementById('cfgAutoReloadM').value = String(typeof cfg.autoReloadM === 'number' ? cfg.autoReloadM : 0);
+    document.getElementById('cfgIdleResetSec').value = String(typeof cfg.idleResetSec === 'number' ? cfg.idleResetSec : 60);
     state.pendingLat = cfg.manualLat;
     state.pendingLng = cfg.manualLng;
     applyTheme(new Date());
@@ -5441,40 +5645,128 @@ body.theme-light .topbar-auto-info {
       document.getElementById('btnTickerToggle').innerHTML = state.tickerPaused ? '播放' : '暫停';
     });
 
+    var calJustSwiped = false;
+    var calSwipeTimer = null;
+
+    function handleCalendarSwipe(dir) {
+      // dir: 1 = next (swipe left), -1 = prev (swipe right)
+      if (state.calView === 'yearly') {
+        shiftSelectedDate(0, dir * 12);
+      } else if (state.calView === 'monthly') {
+        shiftSelectedDate(0, dir);
+      } else {
+        shiftSelectedDate(dir, 0);
+      }
+      resetIdleAutoRestoreTimer();
+    }
+
+    function bindCalendarSwipe(el) {
+      if (!el) return;
+      var startX = 0, startY = 0, tracking = false;
+      function beginSwipe(x, y) {
+        startX = x;
+        startY = y;
+        tracking = true;
+      }
+      function endSwipe(x, y) {
+        if (!tracking) return;
+        tracking = false;
+        var dx = x - startX;
+        var dy = y - startY;
+        if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          calJustSwiped = true;
+          if (calSwipeTimer) clearTimeout(calSwipeTimer);
+          calSwipeTimer = setTimeout(function () { calJustSwiped = false; }, 280);
+          handleCalendarSwipe(dx < 0 ? 1 : -1);
+        }
+      }
+      el.addEventListener('touchstart', function (ev) {
+        if (ev.touches && ev.touches.length === 1) {
+          beginSwipe(ev.touches[0].clientX, ev.touches[0].clientY);
+        }
+      }, false);
+      el.addEventListener('touchend', function (ev) {
+        if (ev.changedTouches && ev.changedTouches.length > 0) {
+          endSwipe(ev.changedTouches[0].clientX, ev.changedTouches[0].clientY);
+        }
+      }, false);
+      el.addEventListener('mousedown', function (ev) {
+        if (ev.button === 0) beginSwipe(ev.clientX, ev.clientY);
+      }, false);
+      el.addEventListener('mouseup', function (ev) {
+        endSwipe(ev.clientX, ev.clientY);
+      }, false);
+    }
+
+    bindCalendarSwipe(document.getElementById('dailyCalWrap'));
+    bindCalendarSwipe(document.getElementById('monthlyCalWrap'));
+    bindCalendarSwipe(document.getElementById('yearlyCalWrap'));
+
     document.getElementById('btnCalPrevMonth').addEventListener('click', function () {
-      shiftSelectedDate(0, state.calView === 'monthly' ? -12 : -1);
+      var mStep = state.calView === 'yearly' ? -60 : (state.calView === 'monthly' ? -12 : -1);
+      shiftSelectedDate(0, mStep);
     });
     document.getElementById('btnCalNextMonth').addEventListener('click', function () {
-      shiftSelectedDate(0, state.calView === 'monthly' ? 12 : 1);
+      var mStep = state.calView === 'yearly' ? 60 : (state.calView === 'monthly' ? 12 : 1);
+      shiftSelectedDate(0, mStep);
     });
     document.getElementById('btnCalPrevDay').addEventListener('click', function () {
-      if (state.calView === 'monthly') shiftSelectedDate(0, -1); else shiftSelectedDate(-1, 0);
+      if (state.calView === 'yearly') shiftSelectedDate(0, -12);
+      else if (state.calView === 'monthly') shiftSelectedDate(0, -1);
+      else shiftSelectedDate(-1, 0);
     });
     document.getElementById('btnCalNextDay').addEventListener('click', function () {
-      if (state.calView === 'monthly') shiftSelectedDate(0, 1); else shiftSelectedDate(1, 0);
+      if (state.calView === 'yearly') shiftSelectedDate(0, 12);
+      else if (state.calView === 'monthly') shiftSelectedDate(0, 1);
+      else shiftSelectedDate(1, 0);
     });
     document.getElementById('btnCalToday').addEventListener('click', function () {
       var now = new Date();
       state.calYear = now.getFullYear();
       state.calMonth = now.getMonth();
       state.selectedDateStr = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+      state.calView = 'daily';
       renderCalendar();
     });
     document.getElementById('btnCalViewToggle').addEventListener('click', function () {
-      state.calView = state.calView === 'monthly' ? 'daily' : 'monthly';
+      if (state.calView === 'daily') state.calView = 'monthly';
+      else if (state.calView === 'monthly') state.calView = 'yearly';
+      else state.calView = 'daily';
       renderCalendar();
     });
     document.getElementById('dailyCalWrap').addEventListener('click', function () {
+      if (calJustSwiped) return;
       state.calView = 'monthly';
       renderCalendar();
     });
     document.getElementById('calBody').addEventListener('click', function (ev) {
+      if (calJustSwiped) return;
       var target = ev.target;
       while (target && target.nodeName !== 'TD') target = target.parentNode;
       if (target && target.getAttribute('data-date')) {
         state.selectedDateStr = target.getAttribute('data-date');
         state.calView = 'daily';
         renderCalendar();
+      }
+    });
+    document.getElementById('calYearGrid').addEventListener('click', function (ev) {
+      if (calJustSwiped) return;
+      var target = ev.target;
+      while (target && target !== this && (!target.getAttribute || !target.getAttribute('data-month'))) {
+        target = target.parentNode;
+      }
+      if (target && target.getAttribute && target.getAttribute('data-month')) {
+        var chosenM = parseInt(target.getAttribute('data-month'), 10);
+        if (!isNaN(chosenM) && chosenM >= 1 && chosenM <= 12) {
+          var parts = (state.selectedDateStr || '').split('-');
+          var curY = parseInt(parts[0], 10) || new Date().getFullYear();
+          var curD = parseInt(parts[2], 10) || 1;
+          var maxD = new Date(curY, chosenM, 0).getDate();
+          if (curD > maxD) curD = maxD;
+          state.selectedDateStr = curY + '-' + pad2(chosenM) + '-' + pad2(curD);
+          state.calView = 'monthly';
+          renderCalendar();
+        }
       }
     });
 
@@ -5609,9 +5901,12 @@ body.theme-light .topbar-auto-info {
       cfg.autoReloadEnabled = document.getElementById('cfgAutoReloadEnabled').checked;
       cfg.autoReloadH = parseInt(document.getElementById('cfgAutoReloadH').value, 10) || 0;
       cfg.autoReloadM = parseInt(document.getElementById('cfgAutoReloadM').value, 10) || 0;
+      cfg.idleResetSec = parseInt(document.getElementById('cfgIdleResetSec').value, 10);
+      if (isNaN(cfg.idleResetSec)) cfg.idleResetSec = 60;
       saveConfig();
       updateScheduleUI();
       setupAutoRefreshTimers();
+      resetIdleAutoRestoreTimer();
       applyTheme(new Date());
       applySleepState(new Date());
       renderNewsSourceUI();
@@ -5632,6 +5927,7 @@ body.theme-light .topbar-auto-info {
       openSettings();
       updateScheduleUI();
       setupAutoRefreshTimers();
+      resetIdleAutoRestoreTimer();
       fetchNews();
     });
   }
@@ -5675,8 +5971,58 @@ body.theme-light .topbar-auto-info {
     }, false);
   }
 
+  function performIdleAutoRestore() {
+    var settingsModal = document.getElementById('settingsModal');
+    if (settingsModal && settingsModal.className.indexOf('open') !== -1) {
+      resetIdleAutoRestoreTimer();
+      return;
+    }
+    var now = new Date();
+    var todayStr = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+    if (state.calView !== 'daily' || state.selectedDateStr !== todayStr) {
+      state.calView = 'daily';
+      state.selectedDateStr = todayStr;
+      renderCalendar();
+    }
+    if (state.transitPagePaused || (state.transitPages && state.transitPages.length > 1 && state.transitPageIdx !== 0)) {
+      state.transitPagePaused = false;
+      state.transitPageIdx = 0;
+      renderTransitPage();
+      startTransitPageTimer();
+    }
+    var newsModal = document.getElementById('newsModal');
+    if (newsModal && newsModal.className.indexOf('open') !== -1) {
+      newsModal.className = 'modal-backdrop';
+    }
+    if (state.tickerPaused) {
+      state.tickerPaused = false;
+      var tBtn = document.getElementById('btnTickerToggle');
+      if (tBtn) tBtn.innerHTML = '暫停';
+    }
+  }
+
+  function resetIdleAutoRestoreTimer() {
+    if (state.idleResetTimer) {
+      window.clearTimeout(state.idleResetTimer);
+      state.idleResetTimer = null;
+    }
+    var sec = typeof cfg.idleResetSec === 'number' ? cfg.idleResetSec : 60;
+    if (sec > 0) {
+      state.idleResetTimer = window.setTimeout(performIdleAutoRestore, sec * 1000);
+    }
+  }
+
+  function bindIdleAutoRestore() {
+    var onAct = function () { resetIdleAutoRestoreTimer(); };
+    document.addEventListener('click', onAct, false);
+    document.addEventListener('touchstart', onAct, false);
+    document.addEventListener('keydown', onAct, false);
+    resetIdleAutoRestoreTimer();
+  }
+
   function init() {
     initIosFullscreenMode();
+    bindIdleAutoRestore();
     syncViewportLayout();
     window.setTimeout(syncViewportLayout, 180);
     window.setTimeout(syncViewportLayout, 650);
