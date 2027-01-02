@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.5.0 | Build: 2027-01-02 -->
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
@@ -1559,25 +1560,69 @@ body.ios-standalone select {
   -webkit-user-select: text;
   user-select: text;
 }
-.app-shell.ipad2-compact .topbar { padding: 4px 10px; }
-.app-shell.ipad2-compact .ticker-bar { padding: 3px 10px; }
-.app-shell.ipad2-compact .dashboard { padding: 6px 8px; }
-.app-shell.ipad2-compact .card { padding: 6px 8px; margin-bottom: 6px; }
+.ver-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 10px;
+  padding: 1px 7px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+body.theme-light .ver-badge {
+  color: #0369a1;
+  background-color: #e0f2fe;
+  border-color: #7dd3fc;
+}
+.cal-top-nav {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+}
+.cal-top-nav .btn-sm {
+  padding: 1px 5px;
+  font-size: 10px;
+  margin-left: 2px;
+}
+.wx-9day-grid {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid #1e2d4a;
+}
+body.theme-light .wx-9day-grid {
+  border-top-color: #e2e8f0;
+}
+.app-shell.ipad2-compact .topbar { padding: 3px 8px; }
+.app-shell.ipad2-compact .ticker-bar { padding: 2px 8px; }
+.app-shell.ipad2-compact .dashboard { padding: 5px 7px; }
+.app-shell.ipad2-compact .card { padding: 5px 7px; margin-bottom: 5px; }
 .app-shell.ipad2-compact .card-wx { margin-bottom: 0; }
-.app-shell.ipad2-compact .card-cal { margin-bottom: 6px; }
-.app-shell.ipad2-compact .card-header { margin-bottom: 4px; padding-bottom: 4px; }
-.app-shell.ipad2-compact .daily-cal-top { padding: 3px 8px; }
-.app-shell.ipad2-compact .daily-cal-body { padding: 4px 8px; }
-.app-shell.ipad2-compact .daily-cal-num { font-size: 56px; }
-.app-shell.ipad2-compact .daily-cal-clock { font-size: 24px; }
+.app-shell.ipad2-compact .card-cal { margin-bottom: 5px; }
+.app-shell.ipad2-compact .daily-cal-top { padding: 3px 7px; }
+.app-shell.ipad2-compact .daily-cal-body { padding: 4px 7px; min-height: 0; }
+.app-shell.ipad2-compact .daily-cal-num { font-size: 50px; line-height: 1; }
+.app-shell.ipad2-compact .daily-cal-clock { font-size: 22px; }
+.app-shell.ipad2-compact .daily-cal-clock-row { padding-bottom: 2px; margin-bottom: 2px; }
+.app-shell.ipad2-compact .daily-cal-lunar-lbl { display: none; }
 .app-shell.ipad2-compact .daily-cal-lunar { font-size: 15px; }
-.app-shell.ipad2-compact .daily-cal-almanac { padding: 4px 8px; font-size: 10px; line-height: 1.35; }
-.app-shell.ipad2-compact .cal-footer { margin-top: 4px; padding-top: 4px; font-size: 10px; }
-.app-shell.ipad2-compact .wx-now { margin-bottom: 4px; }
-.app-shell.ipad2-compact .wx-hourly-hdr { margin-top: 3px; }
-.app-shell.ipad2-compact .wx-hourly-grid { padding: 3px 4px; margin-top: 2px; }
-.app-shell.ipad2-compact .wx-9day-title { margin-top: 4px; margin-bottom: 3px; }
-.app-shell.ipad2-compact .wx-day-item { padding: 3px 2px; }
+.app-shell.ipad2-compact .daily-cal-ganzhi { font-size: 10px; }
+.app-shell.ipad2-compact .daily-cal-almanac { padding: 3px 7px; font-size: 10px; line-height: 1.3; }
+.app-shell.ipad2-compact .cal-detail-bar { margin-top: 3px; padding-top: 3px; font-size: 10px; }
+.app-shell.ipad2-compact .wx-current { padding: 4px 7px; margin-bottom: 4px; }
+.app-shell.ipad2-compact .wx-temp { font-size: 24px; }
+.app-shell.ipad2-compact .wx-hourly-hdr { margin-top: 2px; margin-bottom: 2px; }
+.app-shell.ipad2-compact .wx-hourly-grid { padding: 3px 4px; margin-top: 1px; }
+.app-shell.ipad2-compact .wx-hr-wave-wrap,
+.app-shell.ipad2-compact .wx-hr-wave-svg { height: 60px; }
+.app-shell.ipad2-compact .wx-9day-grid { margin-top: 4px; padding-top: 4px; }
+.app-shell.ipad2-compact .wx-day-box { padding: 3px 1px; }
+.app-shell.ipad2-compact .wx-day-date { font-size: 9px; }
+.app-shell.ipad2-compact .wx-day-temp { font-size: 9px; }
+.app-shell.orient-portrait .col-right { margin-top: 5px; }
 
 /* Narrow Mobile Fallback */
 @media (max-width: 600px) {
@@ -1637,15 +1682,17 @@ body.ios-standalone select {
   <div class="dashboard">
     <!-- Left Column: Calendar (Top) + Weather (Bottom, with Warnings, Moon Phase & 9-day row) -->
     <div class="col-left" id="colLeft">
-      <!-- Perpetual Calendar Card (Daily Tear-Off Calendar Format) -->
+      <!-- Perpetual Calendar Card (Headerless Compact Daily Tear-Off Format) -->
       <div class="card card-cal">
-        <div class="card-header">
+        <span id="calMonthLabel" style="display:none;">----年 --月</span>
+        <div class="daily-cal-top" style="border-radius: 7px 7px 0 0; margin-bottom: 0;">
           <div>
-            <span class="card-title">萬年日曆</span>
-            <span class="cal-month-inline" id="calMonthLabel">----年 --月</span>
-            <span class="card-sub" id="calGanZhiLabel" style="margin-left: 4px;"></span>
+            <span class="daily-cal-ym" id="dailyCalYm">----年 --月</span>
+            <span class="daily-cal-en" id="dailyCalEn">---</span>
+            <span class="card-sub" id="calGanZhiLabel" style="margin-left: 5px;"></span>
           </div>
-          <div>
+          <div class="cal-top-nav">
+            <span class="daily-cal-wk" id="dailyCalWk" style="margin-right: 6px;">星期-</span>
             <button type="button" class="btn btn-sm" id="btnCalPrevMonth" title="上一個月／上一年">«</button>
             <button type="button" class="btn btn-sm" id="btnCalPrevDay" title="前一日／上一個月">‹</button>
             <button type="button" class="btn btn-sm btn-primary" id="btnCalToday">今天</button>
@@ -1655,14 +1702,7 @@ body.ios-standalone select {
           </div>
         </div>
 
-        <div class="daily-cal-wrap" id="dailyCalWrap" title="點擊切換為月曆顯示">
-          <div class="daily-cal-top">
-            <div>
-              <span class="daily-cal-ym" id="dailyCalYm">----年 --月</span>
-              <span class="daily-cal-en" id="dailyCalEn">---</span>
-            </div>
-            <div class="daily-cal-wk" id="dailyCalWk">星期-</div>
-          </div>
+        <div class="daily-cal-wrap" id="dailyCalWrap" title="點擊切換為月曆顯示" style="border-top: none; border-radius: 0 0 8px 8px;">
           <div class="daily-cal-body">
             <div class="daily-cal-num-box">
               <div class="daily-cal-num" id="dailyCalNum">--</div>
@@ -1705,19 +1745,8 @@ body.ios-standalone select {
         </div>
       </div>
 
-      <!-- Weather Card -->
+      <!-- Weather Card (Headerless Compact) -->
       <div class="card card-wx">
-        <div class="card-header">
-          <div>
-            <span class="card-title">香港天文台天氣</span>
-            <span class="card-sub" id="wxStationLabel">（青衣）</span>
-          </div>
-          <div>
-            <span class="status-tag" id="wxStatus">更新中...</span>
-            <button type="button" class="btn btn-sm" id="btnRefreshWx">更新</button>
-          </div>
-        </div>
-
         <div id="wxWarnBar" class="wx-warn-bar"></div>
 
         <div class="wx-current">
@@ -1733,10 +1762,15 @@ body.ios-standalone select {
           </div>
           <div class="wx-metrics">
             <div>
+              <span id="wxStationLabel" style="font-weight:700;">（青衣）</span>
               濕度：<strong id="wxHumidity">--%</strong> ｜ UV：<strong id="wxUv">--</strong>
               <span class="moon-inline" id="moonPhaseBox" title="今日月相"></span>
             </div>
-            <div>更新：<span id="wxUpdateTime">--:--</span> ｜ <span id="sunTimesLabel">日出 --:-- / 日落 --:--</span></div>
+            <div>
+              <span class="status-tag" id="wxStatus" style="margin-right:3px;">更新中...</span>
+              <span id="wxUpdateTime">--:--</span> ｜ <span id="sunTimesLabel">日出 --:-- / 日落 --:--</span>
+              <button type="button" class="btn btn-sm" id="btnRefreshWx" style="padding:1px 5px;font-size:10px;margin-left:3px;" title="更新天氣">↻</button>
+            </div>
           </div>
         </div>
 
@@ -1750,7 +1784,6 @@ body.ios-standalone select {
         </div>
         <div class="wx-hourly-grid" id="wxHourlyGrid"></div>
 
-        <div class="wx-9day-title">未來九天天氣預報</div>
         <div class="wx-9day-grid" id="wx9DayGrid"></div>
       </div>
     </div>
@@ -1758,17 +1791,6 @@ body.ios-standalone select {
     <!-- Right Column: Public Transit (KMB + Citybus + GMB, No MTR, No Location Info) -->
     <div class="col-right" id="colRight">
       <div class="card card-transit" id="transitCard">
-        <div class="card-header" id="transitCardHeader">
-          <div>
-            <span class="card-title">附近公共交通到站</span>
-            <span class="card-sub">九巴・城巴・專線小巴</span>
-          </div>
-          <div>
-            <span class="status-tag" id="transitStatus">更新中...</span>
-            <button type="button" class="btn btn-sm" id="btnRefreshTransit">更新</button>
-          </div>
-        </div>
-
         <div class="transit-scroll" id="transitScroll">
           <div id="transitGroupedList">
             <div class="eta-row"><span class="eta-sub">正在讀取附近車站到站資料...</span></div>
@@ -1788,8 +1810,15 @@ body.ios-standalone select {
         </div>
 
         <div class="auto-bar">
-          <span id="autoRefreshSummary">自動更新：交通每 60 秒・天氣每 10 分鐘・新聞每 15 分鐘</span>
-          <span id="lastFullSync"></span>
+          <span>
+            <span class="status-tag" id="transitStatus" style="margin-right:4px;">更新中...</span>
+            <span id="autoRefreshSummary">自動更新：交通每 60 秒・天氣每 10 分鐘・新聞每 15 分鐘</span>
+          </span>
+          <span>
+            <span id="lastFullSync"></span>
+            <span id="appVerFoot" style="margin-left:5px; color:#64748b;">v2.5.0</span>
+            <button type="button" class="btn btn-sm" id="btnRefreshTransit" style="padding:1px 5px;font-size:10px;margin-left:4px;" title="更新到站">↻</button>
+          </span>
         </div>
       </div>
     </div>
@@ -1806,7 +1835,7 @@ body.ios-standalone select {
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">看板設定</div>
+      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.5.0</span></div>
       <button type="button" class="btn btn-sm" id="btnCloseSettings">關閉</button>
     </div>
 
@@ -2061,8 +2090,11 @@ body.ios-standalone select {
         <div id="reloadCodeStatus" style="margin-top: 4px; font-size: 11px; color: #94a3b8;">會在背景先確認網站連線正常，才會執行免快取重載，斷網時不會白屏。</div>
       </div>
 
-      <div class="form-section-title">iPad 2 全熒幕顯示（保留頂部 iOS 狀態列）</div>
+      <div class="form-section-title">版本資訊與 iPad 2 全熒幕顯示</div>
       <div class="form-group">
+        <div style="font-size: 11px; line-height: 1.5; margin-bottom: 4px;">
+          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.5.0 (2027-01-02)</strong>
+        </div>
         <div id="fullscreenModeStatus" style="font-size: 11px; line-height: 1.5; color: #94a3b8;">於 iPad Safari 按「分享」→「加入主畫面」，再從主畫面開啟即可以全熒幕（上方保留 iOS 系統時間與電量列）顯示。</div>
       </div>
     </div>
@@ -2092,6 +2124,9 @@ body.ios-standalone select {
 <script>
 (function () {
   'use strict';
+
+  var APP_VERSION = 'v2.5.0';
+  var APP_BUILD = '2027-01-02';
 
   /* =========================================================
      1. ES5 Helpers & Default Config
@@ -2363,7 +2398,6 @@ body.ios-standalone select {
     var colLeft = document.getElementById('colLeft');
     var colRight = document.getElementById('colRight');
     var transitCard = document.getElementById('transitCard');
-    var transitHeader = document.getElementById('transitCardHeader');
     var transitScroll = document.getElementById('transitScroll');
     if (!shell || !colLeft || !colRight || !transitCard || !transitScroll) return;
 
@@ -2371,42 +2405,38 @@ body.ios-standalone select {
     var footerEl = transitCard.getElementsByClassName('auto-bar')[0];
     var pagerEl = document.getElementById('transitPager');
     var pagerH = (pagerEl && pagerEl.className.indexOf('active') !== -1) ? (pagerEl.offsetHeight + 4) : 0;
+    var footerH = footerEl ? footerEl.offsetHeight : 20;
+    var dashEl = document.getElementsByClassName('dashboard')[0];
+    var dashH = dashEl ? (dashEl.clientHeight - 10) : Math.max(300, (window.innerHeight || 748) - 70);
+
+    colRight.style.height = '';
+    colRight.style.maxHeight = '';
+    transitCard.style.height = '';
+    transitCard.style.maxHeight = '';
+    transitScroll.style.height = '';
+    transitScroll.style.maxHeight = '';
 
     if (isLandscape) {
-      colRight.style.height = '';
-      colRight.style.maxHeight = '';
-      transitCard.style.height = '';
-      transitCard.style.maxHeight = '';
-      transitScroll.style.height = '';
-      transitScroll.style.maxHeight = '';
-
-      var leftH = colLeft.offsetHeight;
-      if (leftH > 120) {
-        colRight.style.height = leftH + 'px';
-        colRight.style.maxHeight = leftH + 'px';
-        transitCard.style.height = leftH + 'px';
-        transitCard.style.maxHeight = leftH + 'px';
-        var headerH = transitHeader ? transitHeader.offsetHeight : 30;
-        var footerH = footerEl ? footerEl.offsetHeight : 22;
-        var scrollH = Math.max(80, leftH - headerH - footerH - pagerH - 34);
+      var targetH = Math.min(colLeft.offsetHeight || dashH, dashH);
+      if (targetH > 120) {
+        colRight.style.height = targetH + 'px';
+        colRight.style.maxHeight = targetH + 'px';
+        transitCard.style.height = targetH + 'px';
+        transitCard.style.maxHeight = targetH + 'px';
+        var scrollH = Math.max(100, targetH - footerH - pagerH - 18);
         transitScroll.style.height = scrollH + 'px';
         transitScroll.style.maxHeight = scrollH + 'px';
       }
     } else {
-      colRight.style.height = '';
-      colRight.style.maxHeight = '';
-      transitCard.style.height = '';
-      transitCard.style.maxHeight = '';
-      transitScroll.style.height = '';
-      transitScroll.style.maxHeight = '';
-      var cardH = transitCard.clientHeight;
-      if (cardH > 100) {
-        var pHeaderH = transitHeader ? transitHeader.offsetHeight : 30;
-        var pFooterH = footerEl ? footerEl.offsetHeight : 22;
-        var pScrollH = Math.max(80, cardH - pHeaderH - pFooterH - pagerH - 28);
-        transitScroll.style.height = pScrollH + 'px';
-        transitScroll.style.maxHeight = pScrollH + 'px';
-      }
+      var leftH = colLeft.offsetHeight || 0;
+      var rightH = Math.max(200, dashH - leftH - 8);
+      colRight.style.height = rightH + 'px';
+      colRight.style.maxHeight = rightH + 'px';
+      transitCard.style.height = rightH + 'px';
+      transitCard.style.maxHeight = rightH + 'px';
+      var pScrollH = Math.max(120, rightH - footerH - pagerH - 18);
+      transitScroll.style.height = pScrollH + 'px';
+      transitScroll.style.maxHeight = pScrollH + 'px';
     }
   }
 
@@ -2418,7 +2448,7 @@ body.ios-standalone select {
     if (h < 240) h = 640;
     if (w < 240) w = 1024;
     var isLand = (w >= h);
-    var isCompact = (isLand && h <= 760);
+    var isCompact = (isLand && h <= 780) || (!isLand && h <= 1040);
     shell.style.height = h + 'px';
     shell.className = 'app-shell ' + (isLand ? 'orient-landscape' : 'orient-portrait') + (isCompact ? ' ipad2-compact' : '');
     if (window.scrollTo) {
@@ -3612,6 +3642,9 @@ body.ios-standalone select {
 
     gridEl.innerHTML = topRowHtml + waveSvg + botRowHtml;
     syncTransitHeight();
+    if (state.transitGroups && state.transitGroups.length > 0 && typeof paginateAndRenderTransit === 'function') {
+      paginateAndRenderTransit();
+    }
     return curRainProb;
   }
 
@@ -5222,6 +5255,12 @@ body.ios-standalone select {
      12. Init
      ========================================================= */
   function initIosFullscreenMode() {
+    var vb = document.getElementById('settingsVerBadge');
+    if (vb) vb.innerHTML = APP_VERSION;
+    var vt = document.getElementById('settingsVerText');
+    if (vt) vt.innerHTML = APP_VERSION + ' (' + APP_BUILD + ')';
+    var vf = document.getElementById('appVerFoot');
+    if (vf) vf.innerHTML = APP_VERSION;
     var isStandalone = !!(window.navigator && window.navigator.standalone === true);
     if (isStandalone && document.body && document.body.className.indexOf('ios-standalone') === -1) {
       document.body.className = (document.body.className ? document.body.className + ' ' : '') + 'ios-standalone';
