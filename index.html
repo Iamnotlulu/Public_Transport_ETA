@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.5.0 | Build: 2027-01-02 -->
+<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.5.1 | Build: 2027-01-02 -->
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
@@ -1588,14 +1588,7 @@ body.theme-light .ver-badge {
   font-size: 10px;
   margin-left: 2px;
 }
-.wx-9day-grid {
-  margin-top: 5px;
-  padding-top: 5px;
-  border-top: 1px solid #1e2d4a;
-}
-body.theme-light .wx-9day-grid {
-  border-top-color: #e2e8f0;
-}
+.app-shell.ipad2-compact .wx-9day-title { margin-top: 4px; margin-bottom: 2px; font-size: 10px; }
 .app-shell.ipad2-compact .topbar { padding: 3px 8px; }
 .app-shell.ipad2-compact .ticker-bar { padding: 2px 8px; }
 .app-shell.ipad2-compact .dashboard { padding: 5px 7px; }
@@ -1618,7 +1611,7 @@ body.theme-light .wx-9day-grid {
 .app-shell.ipad2-compact .wx-hourly-grid { padding: 3px 4px; margin-top: 1px; }
 .app-shell.ipad2-compact .wx-hr-wave-wrap,
 .app-shell.ipad2-compact .wx-hr-wave-svg { height: 60px; }
-.app-shell.ipad2-compact .wx-9day-grid { margin-top: 4px; padding-top: 4px; }
+.app-shell.ipad2-compact .wx-9day-grid { margin-top: 0; padding-top: 0; }
 .app-shell.ipad2-compact .wx-day-box { padding: 3px 1px; }
 .app-shell.ipad2-compact .wx-day-date { font-size: 9px; }
 .app-shell.ipad2-compact .wx-day-temp { font-size: 9px; }
@@ -1784,6 +1777,7 @@ body.theme-light .wx-9day-grid {
         </div>
         <div class="wx-hourly-grid" id="wxHourlyGrid"></div>
 
+        <div class="wx-9day-title">未來九天天氣預報</div>
         <div class="wx-9day-grid" id="wx9DayGrid"></div>
       </div>
     </div>
@@ -1816,7 +1810,7 @@ body.theme-light .wx-9day-grid {
           </span>
           <span>
             <span id="lastFullSync"></span>
-            <span id="appVerFoot" style="margin-left:5px; color:#64748b;">v2.5.0</span>
+            <span id="appVerFoot" style="margin-left:5px; color:#64748b;">v2.5.1</span>
             <button type="button" class="btn btn-sm" id="btnRefreshTransit" style="padding:1px 5px;font-size:10px;margin-left:4px;" title="更新到站">↻</button>
           </span>
         </div>
@@ -1835,7 +1829,7 @@ body.theme-light .wx-9day-grid {
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.5.0</span></div>
+      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.5.1</span></div>
       <button type="button" class="btn btn-sm" id="btnCloseSettings">關閉</button>
     </div>
 
@@ -2093,7 +2087,7 @@ body.theme-light .wx-9day-grid {
       <div class="form-section-title">版本資訊與 iPad 2 全熒幕顯示</div>
       <div class="form-group">
         <div style="font-size: 11px; line-height: 1.5; margin-bottom: 4px;">
-          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.5.0 (2027-01-02)</strong>
+          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.5.1 (2027-01-02)</strong>
         </div>
         <div id="fullscreenModeStatus" style="font-size: 11px; line-height: 1.5; color: #94a3b8;">於 iPad Safari 按「分享」→「加入主畫面」，再從主畫面開啟即可以全熒幕（上方保留 iOS 系統時間與電量列）顯示。</div>
       </div>
@@ -2125,7 +2119,7 @@ body.theme-light .wx-9day-grid {
 (function () {
   'use strict';
 
-  var APP_VERSION = 'v2.5.0';
+  var APP_VERSION = 'v2.5.1';
   var APP_BUILD = '2027-01-02';
 
   /* =========================================================
@@ -2407,7 +2401,8 @@ body.theme-light .wx-9day-grid {
     var pagerH = (pagerEl && pagerEl.className.indexOf('active') !== -1) ? (pagerEl.offsetHeight + 4) : 0;
     var footerH = footerEl ? footerEl.offsetHeight : 20;
     var dashEl = document.getElementsByClassName('dashboard')[0];
-    var dashH = dashEl ? (dashEl.clientHeight - 10) : Math.max(300, (window.innerHeight || 748) - 70);
+    var padV = (shell.className.indexOf('ipad2-compact') !== -1) ? 10 : 16;
+    var dashInnerH = dashEl ? Math.max(260, dashEl.clientHeight - padV) : Math.max(300, (window.innerHeight || 748) - 70);
 
     colRight.style.height = '';
     colRight.style.maxHeight = '';
@@ -2417,24 +2412,26 @@ body.theme-light .wx-9day-grid {
     transitScroll.style.maxHeight = '';
 
     if (isLandscape) {
-      var targetH = Math.min(colLeft.offsetHeight || dashH, dashH);
-      if (targetH > 120) {
-        colRight.style.height = targetH + 'px';
-        colRight.style.maxHeight = targetH + 'px';
-        transitCard.style.height = targetH + 'px';
-        transitCard.style.maxHeight = targetH + 'px';
-        var scrollH = Math.max(100, targetH - footerH - pagerH - 18);
-        transitScroll.style.height = scrollH + 'px';
-        transitScroll.style.maxHeight = scrollH + 'px';
-      }
+      /* Explicitly lock BOTH columns to full remaining viewport height (fixes Safari 9 flex:1 height:100% collapse) */
+      colLeft.style.height = dashInnerH + 'px';
+      colLeft.style.maxHeight = dashInnerH + 'px';
+      colRight.style.height = dashInnerH + 'px';
+      colRight.style.maxHeight = dashInnerH + 'px';
+      transitCard.style.height = dashInnerH + 'px';
+      transitCard.style.maxHeight = dashInnerH + 'px';
+      var scrollH = Math.max(100, dashInnerH - footerH - pagerH - 16);
+      transitScroll.style.height = scrollH + 'px';
+      transitScroll.style.maxHeight = scrollH + 'px';
     } else {
+      colLeft.style.height = '';
+      colLeft.style.maxHeight = '';
       var leftH = colLeft.offsetHeight || 0;
-      var rightH = Math.max(200, dashH - leftH - 8);
+      var rightH = Math.max(200, dashInnerH - leftH - 6);
       colRight.style.height = rightH + 'px';
       colRight.style.maxHeight = rightH + 'px';
       transitCard.style.height = rightH + 'px';
       transitCard.style.maxHeight = rightH + 'px';
-      var pScrollH = Math.max(120, rightH - footerH - pagerH - 18);
+      var pScrollH = Math.max(120, rightH - footerH - pagerH - 16);
       transitScroll.style.height = pScrollH + 'px';
       transitScroll.style.maxHeight = pScrollH + 'px';
     }
@@ -2451,6 +2448,14 @@ body.theme-light .wx-9day-grid {
     var isCompact = (isLand && h <= 780) || (!isLand && h <= 1040);
     shell.style.height = h + 'px';
     shell.className = 'app-shell ' + (isLand ? 'orient-landscape' : 'orient-portrait') + (isCompact ? ' ipad2-compact' : '');
+    var topbarEl = document.getElementsByClassName('topbar')[0];
+    var tickerEl = document.getElementsByClassName('ticker-bar')[0];
+    var wakeEl = document.getElementById('wakeBanner');
+    var dashEl = document.getElementsByClassName('dashboard')[0];
+    if (dashEl) {
+      var usedTop = (topbarEl ? topbarEl.offsetHeight : 34) + (tickerEl ? tickerEl.offsetHeight : 26) + (wakeEl && wakeEl.offsetHeight ? wakeEl.offsetHeight : 0);
+      dashEl.style.height = Math.max(260, h - usedTop) + 'px';
+    }
     if (window.scrollTo) {
       try { window.scrollTo(0, 0); } catch (e) {}
     }
