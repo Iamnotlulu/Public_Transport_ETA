@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.12.1 | Build: 2027-01-02 -->
+<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.14.3 | Build: 2027-01-02 -->
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
@@ -807,6 +807,119 @@ html, body {
   white-space: nowrap;
   line-height: 1.2;
 }
+.wx-hr-note {
+  font-size: 9px;
+  color: #cbd5e1;
+  text-align: center;
+  margin-top: 3px;
+  padding-top: 2px;
+  border-top: 1px dashed rgba(148,163,184,0.22);
+  line-height: 1.25;
+}
+.wx-flw-box {
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 1.48;
+  color: #f1f5f9;
+}
+.wx-flw-period {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #38bdf8;
+  background-color: rgba(56,189,248,0.12);
+  border: 1px solid rgba(56,189,248,0.35);
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-bottom: 4px;
+}
+.wx-flw-desc {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+.wx-flw-line {
+  font-size: 11px;
+  color: #cbd5e1;
+  margin-bottom: 3px;
+}
+.wx-flw-meta {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(148,163,184,0.25);
+  font-size: 10px;
+  color: #cbd5e1;
+}
+.wx-model-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid #2a3f66;
+  background-color: #172540;
+  color: #38bdf8;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.wx-model-dots {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-left: 5px;
+}
+.wx-model-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #334155;
+  margin-left: 3px;
+}
+.wx-model-dot.active {
+  width: 12px;
+  border-radius: 3px;
+  background-color: #38bdf8;
+}
+body.theme-light .wx-model-pill {
+  background-color: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+body.theme-light .wx-model-dot { background-color: #cbd5e1; }
+body.theme-light .wx-model-dot.active { background-color: #0284c7; }
+.wx-flw-tc {
+  font-size: 10.5px;
+  color: #fbbf24;
+  background-color: rgba(245,158,11,0.12);
+  border-left: 3px solid #f59e0b;
+  padding: 3px 6px;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+.wx-hr-sw-solid {
+  display: inline-block;
+  width: 12px;
+  height: 0;
+  border-top: 2px solid #f59e0b;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+.wx-hr-sw-dash {
+  display: inline-block;
+  width: 12px;
+  height: 0;
+  border-top: 1.5px dashed #38bdf8;
+  vertical-align: middle;
+  margin-right: 3px;
+}
 .wx-9day-grid {
   display: -webkit-flex;
   display: flex;
@@ -1527,6 +1640,13 @@ body.theme-light .wx-hr-time { color: #64748b; }
 body.theme-light .wx-hr-cond { color: #475569; }
 body.theme-light .wx-hr-hum { color: #0891b2; }
 body.theme-light .wx-hr-rain { color: #2563eb; }
+body.theme-light .wx-hr-note { color: #64748b; border-top-color: rgba(100,116,139,0.2); }
+body.theme-light .wx-flw-box { color: #1e293b; }
+body.theme-light .wx-flw-period { color: #0369a1; background-color: #e0f2fe; border-color: #7dd3fc; }
+body.theme-light .wx-flw-desc { color: #0f172a; }
+body.theme-light .wx-flw-line { color: #475569; }
+body.theme-light .wx-flw-meta { color: #64748b; border-top-color: rgba(100,116,139,0.22); }
+body.theme-light .wx-flw-tc { color: #92400e; background-color: #fef3c7; border-left-color: #f59e0b; }
 body.theme-light .wx-day-date { color: #64748b; }
 body.theme-light .wx-day-temp { color: #0f172a; }
 body.theme-light .wx-day-psr { color: #0284c7; }
@@ -1649,10 +1769,20 @@ body.theme-light .map-picker-box { border-color: #cbd5e1; background-color: #f1f
   -webkit-justify-content: center;
   justify-content: center;
 }
-.sleep-clock { font-size: 64px; font-weight: 300; color: #333333; letter-spacing: 2px; }
-.sleep-hint { margin-top: 16px; font-size: 13px; color: #262626; }
-.sleep-overlay.pure-black .sleep-clock,
-.sleep-overlay.pure-black .sleep-hint { display: none; }
+.sleep-clock {
+  font-size: 168px;
+  font-weight: 500;
+  color: #a82800; /* 去藍光暖紅橙 (R:168 G:40 B:0) */
+  letter-spacing: 6px;
+  line-height: 1;
+  text-shadow: 0 0 18px rgba(168, 40, 0, 0.25);
+  -webkit-user-select: none;
+  user-select: none;
+}
+@media screen and (max-width: 820px) {
+  .sleep-clock { font-size: 120px; letter-spacing: 4px; }
+}
+.sleep-overlay.pure-black .sleep-clock { display: none; }
 
 /* Temporary Wake Banner */
 .wake-banner {
@@ -2085,14 +2215,14 @@ body.theme-light .topbar-auto-info {
         </div>
 
         <div class="wx-hourly-hdr">
-          <div class="wx-hourly-title" id="wxHourlyTitle" style="margin-bottom:0;">地區每小時天氣預測</div>
+          <div class="wx-hourly-title" id="wxHourlyTitle" style="margin-bottom:0;">每小時天氣預測</div>
           <div class="wx-hourly-legend">
-            <span class="wx-leg-item"><span class="wx-leg-dot" style="background:#f59e0b;"></span>溫度</span>
-            <span class="wx-leg-item"><span class="wx-leg-dot" style="background:#22d3ee;"></span>濕度</span>
-            <span class="wx-leg-item"><span class="wx-leg-dot" style="background:#3b82f6;"></span>下雨概率</span>
+            <span id="wxFlwTime" style="font-size:10px;"></span>
+            <span class="wx-model-pill" id="wxModelLabel">ECMWF 歐洲</span>
+            <span class="wx-model-dots" id="wxModelDots"></span>
           </div>
         </div>
-        <div class="wx-hourly-grid" id="wxHourlyGrid"></div>
+        <div class="wx-hourly-grid" id="wxHourlyGrid" title="左右撥動切換預報模式" style="cursor:pointer; -webkit-user-select:none; user-select:none;"></div>
 
         <div class="wx-9day-title">未來九天天氣預報</div>
         <div class="wx-9day-grid" id="wx9DayGrid"></div>
@@ -2130,7 +2260,7 @@ body.theme-light .topbar-auto-info {
           </span>
           <span>
             <span id="lastFullSync"></span>
-            <span id="appVerFoot" style="margin-left:5px; color:#cbd5e1;">v2.12.1</span>
+            <span id="appVerFoot" style="margin-left:5px; color:#cbd5e1;">v2.14.3</span>
             <button type="button" class="btn btn-sm" id="btnRefreshTransit" style="padding:1px 5px;font-size:10px;margin-left:4px;" title="更新到站">↻</button>
           </span>
         </div>
@@ -2142,14 +2272,13 @@ body.theme-light .topbar-auto-info {
 <!-- Sleep Overlay (Scheduled Screen Off) -->
 <div id="sleepOverlay" class="sleep-overlay">
   <div class="sleep-clock" id="sleepClock">--:--</div>
-  <div class="sleep-hint">排程休眠模式・輕觸屏幕暫時喚醒</div>
 </div>
 
 <!-- Settings Modal -->
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.12.1</span></div>
+      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.14.3</span></div>
       <button type="button" class="btn btn-sm" id="btnCloseSettings">關閉</button>
     </div>
 
@@ -2440,7 +2569,7 @@ body.theme-light .topbar-auto-info {
       <div class="form-section-title">版本資訊與 iPad 2 全熒幕顯示</div>
       <div class="form-group">
         <div style="font-size: 11px; line-height: 1.5; margin-bottom: 4px;">
-          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.12.1 (2027-01-02)</strong>
+          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.14.3 (2027-01-02)</strong>
         </div>
         <div id="fullscreenModeStatus" style="font-size: 11px; line-height: 1.5; color: #cbd5e1;">於 iPad Safari 按「分享」→「加入主畫面」，再從主畫面開啟即可以全熒幕（上方保留 iOS 系統時間與電量列）顯示。</div>
       </div>
@@ -2472,7 +2601,7 @@ body.theme-light .topbar-auto-info {
 (function () {
   'use strict';
 
-  var APP_VERSION = 'v2.12.1';
+  var APP_VERSION = 'v2.14.3';
   var APP_BUILD = '2027-01-02';
 
   /* =========================================================
@@ -2542,6 +2671,7 @@ body.theme-light .topbar-auto-info {
     autoReloadM: 0,
     autoReloadIntervalMin: 60,
     wxStation: '青衣',
+    wxForecastModel: 'ecmwf_ifs025',
     kmbRoutes: '249M,279X',
     ctbRoutes: '948',
     gmbRegion: 'NT',
@@ -3934,10 +4064,12 @@ body.theme-light .topbar-auto-info {
     return { lat: 22.3442, lng: 114.1100 };
   }
 
-  function buildSmoothWavePath(pts) {
+  function buildSmoothWavePath(pts, minY, maxY) {
     if (!pts || pts.length === 0) return '';
     if (pts.length === 1) return 'M' + pts[0].x.toFixed(1) + ',' + pts[0].y.toFixed(1);
     var d = 'M' + pts[0].x.toFixed(1) + ',' + pts[0].y.toFixed(1), i;
+    var hasMin = (typeof minY === 'number');
+    var hasMax = (typeof maxY === 'number');
     for (i = 0; i < pts.length - 1; i++) {
       var p0 = pts[i > 0 ? i - 1 : 0];
       var p1 = pts[i];
@@ -3947,6 +4079,14 @@ body.theme-light .topbar-auto-info {
       var cp1y = p1.y + (p2.y - p0.y) / 6;
       var cp2x = p2.x - (p3.x - p1.x) / 6;
       var cp2y = p2.y - (p3.y - p1.y) / 6;
+      var segMin = Math.min(p1.y, p2.y);
+      var segMax = Math.max(p1.y, p2.y);
+      if (hasMin && segMin < minY) segMin = minY;
+      if (hasMax && segMax > maxY) segMax = maxY;
+      if (cp1y < segMin) cp1y = segMin;
+      if (cp1y > segMax) cp1y = segMax;
+      if (cp2y < segMin) cp2y = segMin;
+      if (cp2y > segMax) cp2y = segMax;
       d += ' C' + cp1x.toFixed(1) + ',' + cp1y.toFixed(1) + ' ' +
         cp2x.toFixed(1) + ',' + cp2y.toFixed(1) + ' ' +
         p2.x.toFixed(1) + ',' + p2.y.toFixed(1);
@@ -3954,9 +4094,9 @@ body.theme-light .topbar-auto-info {
     return d;
   }
 
-  function buildWaveAreaPath(pts, baseY) {
+  function buildWaveAreaPath(pts, baseY, minY, maxY) {
     if (!pts || pts.length === 0) return '';
-    var linePath = buildSmoothWavePath(pts);
+    var linePath = buildSmoothWavePath(pts, minY, maxY);
     var last = pts[pts.length - 1];
     var first = pts[0];
     return linePath + ' L' + last.x.toFixed(1) + ',' + baseY.toFixed(1) +
@@ -3966,7 +4106,7 @@ body.theme-light .topbar-auto-info {
   function renderHourlyCards(hourly, stationLabel, daily) {
     var gridEl = document.getElementById('wxHourlyGrid');
     var titleEl = document.getElementById('wxHourlyTitle');
-    if (titleEl) titleEl.innerHTML = '地區每小時天氣預測（' + escapeHtml(stationLabel) + '）';
+    if (titleEl) titleEl.innerHTML = '每小時天氣預測（' + escapeHtml(stationLabel) + '）';
     if (!hourly || !hourly.time || hourly.time.length === 0) {
       gridEl.innerHTML = '<div style="padding:4px;font-size:11px;color:#cbd5e1;">暫無每小時預測資料</div>';
       return null;
@@ -4007,7 +4147,7 @@ body.theme-light .topbar-auto-info {
     var dayMaxT = (daily && daily.temperature_2m_max && typeof daily.temperature_2m_max[0] === 'number') ? Math.round(daily.temperature_2m_max[0]) : maxT;
     var dayMinT = (daily && daily.temperature_2m_min && typeof daily.temperature_2m_min[0] === 'number') ? Math.round(daily.temperature_2m_min[0]) : minT;
     if (titleEl) {
-      titleEl.innerHTML = '地區每小時天氣預測（' + escapeHtml(stationLabel) + '）' +
+      titleEl.innerHTML = '每小時天氣預測（' + escapeHtml(stationLabel) + '）' +
         '<span style="margin-left:6px;color:#f59e0b;font-weight:700;">最高 ' + dayMaxT + '°</span>' +
         '<span style="margin:0 3px;color:#94a3b8;">/</span>' +
         '<span style="color:#38bdf8;font-weight:700;">最低 ' + dayMinT + '°</span>';
@@ -4026,9 +4166,34 @@ body.theme-light .topbar-auto-info {
     var tempPts = [], humPts = [], rainPts = [];
     var topRowHtml = '<div class="wx-hr-top-row">';
     var botRowHtml = '<div class="wx-hr-bot-row">';
-    var hiRefY = 18;
-    var loRefY = Math.round(svgH * 0.62);
-    var refSpan = Math.max(4, dayMaxT - dayMinT);
+
+    /* Shared temperature scale covering today's high/low and any overnight visible points */
+    var tempTopY = 18;
+    var tempBotY = Math.round(svgH * 0.64);
+    var scaleMaxT = Math.max(dayMaxT, maxT);
+    var scaleMinT = Math.min(dayMinT, minT);
+    if (scaleMaxT === scaleMinT) {
+      scaleMaxT += 1;
+      scaleMinT -= 1;
+    }
+    var scaleSpanT = scaleMaxT - scaleMinT;
+    function tempToY(val) {
+      var norm = (val - scaleMinT) / scaleSpanT;
+      if (norm < 0) norm = 0;
+      if (norm > 1) norm = 1;
+      return tempTopY + (1 - norm) * (tempBotY - tempTopY);
+    }
+    var hiRefY = tempToY(dayMaxT);
+    var loRefY = tempToY(dayMinT);
+
+    /* Unified 0-100% Y-axis for both humidity and rain probability */
+    var pctTopY = Math.round(svgH * 0.24);
+    var pctBotY = baseY - 2;
+    var pctSpan = pctBotY - pctTopY;
+    function pctToY(pctVal) {
+      var clamped = Math.max(0, Math.min(100, pctVal));
+      return pctBotY - (clamped / 100) * pctSpan;
+    }
 
     for (i = 0; i < items.length; i++) {
       var it = items[i];
@@ -4037,10 +4202,9 @@ body.theme-light .topbar-auto-info {
       var hVal = it.hum !== null ? it.hum : 50;
       var rVal = it.prob !== null ? it.prob : 0;
 
-      var normT = Math.max(0, Math.min(1, (tVal - dayMinT) / refSpan));
-      var ty = hiRefY + (1 - normT) * (loRefY - hiRefY);
-      var hy = Math.round(svgH * 0.26) + (1 - Math.max(0, Math.min(100, hVal)) / 100) * Math.round(svgH * 0.66);
-      var ry = Math.round(svgH * 0.34) + (1 - Math.max(0, Math.min(100, rVal)) / 100) * Math.round(svgH * 0.58);
+      var ty = tempToY(tVal);
+      var hy = pctToY(hVal);
+      var ry = pctToY(rVal);
 
       tempPts.push({ x: cx, y: ty, val: it.temp });
       humPts.push({ x: cx, y: hy, val: it.hum });
@@ -4060,6 +4224,8 @@ body.theme-light .topbar-auto-info {
     topRowHtml += '</div>';
     botRowHtml += '</div>';
 
+    var hiBadgeY = Math.max(1, hiRefY - 13);
+    var loBadgeY = Math.min(baseY - 14, loRefY + 3);
     var dotsAndLabels = '';
     for (i = 0; i < items.length; i++) {
       var tp = tempPts[i], hp = humPts[i], rp = rainPts[i];
@@ -4068,44 +4234,77 @@ body.theme-light .topbar-auto-info {
       dotsAndLabels += '<circle cx="' + tp.x.toFixed(1) + '" cy="' + tp.y.toFixed(1) + '" r="3.4" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>';
       if (tp.val !== null) {
         var lblY = Math.max(12, tp.y - 6);
-        if (i === 0 && tp.x < 54 && Math.abs(lblY - (hiRefY - 4)) < 12) {
-          lblY = tp.y + 13;
+        if (i === 0 && tp.x < 58) {
+          var hitHi = (lblY >= hiBadgeY && lblY - 10 <= hiBadgeY + 13);
+          var hitLo = (lblY >= loBadgeY && lblY - 10 <= loBadgeY + 13);
+          if (hitHi) {
+            lblY = Math.min(baseY - 3, tp.y + 14);
+            hitLo = (lblY >= loBadgeY && lblY - 10 <= loBadgeY + 13);
+            if (hitLo) lblY = Math.max(12, hiBadgeY + 24);
+          } else if (hitLo) {
+            lblY = Math.max(12, tp.y - 7);
+          }
         }
         dotsAndLabels += '<text x="' + tp.x.toFixed(1) + '" y="' + lblY.toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#f59e0b">' + tp.val + '°</text>';
       }
     }
 
+    var rangeBandH = Math.max(0, loRefY - hiRefY);
     var hiLoGuides =
-      '<line x1="0" y1="' + hiRefY + '" x2="' + svgW + '" y2="' + hiRefY + '" stroke="rgba(245,158,11,0.45)" stroke-dasharray="4,3" stroke-width="1"/>' +
-      '<rect x="2" y="' + (hiRefY - 13) + '" width="48" height="13" rx="3" fill="rgba(180,83,9,0.88)"/>' +
-      '<text x="26" y="' + (hiRefY - 3.5) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#fef3c7">最高 ' + dayMaxT + '°</text>' +
-      '<line x1="0" y1="' + loRefY + '" x2="' + svgW + '" y2="' + loRefY + '" stroke="rgba(56,189,248,0.45)" stroke-dasharray="4,3" stroke-width="1"/>' +
-      '<rect x="2" y="' + (loRefY + 3) + '" width="48" height="13" rx="3" fill="rgba(3,105,161,0.88)"/>' +
-      '<text x="26" y="' + (loRefY + 12.5) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#e0f2fe">最低 ' + dayMinT + '°</text>';
+      '<rect x="0" y="' + hiRefY.toFixed(1) + '" width="' + svgW + '" height="' + rangeBandH.toFixed(1) + '" fill="url(#gradDailyRange)"/>' +
+      '<line x1="0" y1="' + hiRefY.toFixed(1) + '" x2="' + svgW + '" y2="' + hiRefY.toFixed(1) + '" stroke="rgba(245,158,11,0.55)" stroke-dasharray="4,3" stroke-width="1"/>' +
+      '<rect x="2" y="' + hiBadgeY.toFixed(1) + '" width="48" height="13" rx="3" fill="rgba(180,83,9,0.88)"/>' +
+      '<text x="26" y="' + (hiBadgeY + 9.5).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#fef3c7">最高 ' + dayMaxT + '°</text>' +
+      '<line x1="0" y1="' + loRefY.toFixed(1) + '" x2="' + svgW + '" y2="' + loRefY.toFixed(1) + '" stroke="rgba(56,189,248,0.55)" stroke-dasharray="4,3" stroke-width="1"/>' +
+      '<rect x="2" y="' + loBadgeY.toFixed(1) + '" width="48" height="13" rx="3" fill="rgba(3,105,161,0.88)"/>' +
+      '<text x="26" y="' + (loBadgeY + 9.5).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#e0f2fe">最低 ' + dayMinT + '°</text>';
 
     var waveSvg = '<div class="wx-hr-wave-wrap" style="height:' + svgH + 'px;"><svg class="wx-hr-wave-svg" width="' + svgW + '" height="' + svgH + '" viewBox="0 0 ' + svgW + ' ' + svgH + '" style="width:' + svgW + 'px;height:' + svgH + 'px;">' +
       '<defs>' +
       '<linearGradient id="gradRainWave" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.34"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.03"/></linearGradient>' +
       '<linearGradient id="gradHumWave" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0.02"/></linearGradient>' +
-      '<linearGradient id="gradTempWave" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.25"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.02"/></linearGradient>' +
+      '<linearGradient id="gradDailyRange" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.20"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0.16"/></linearGradient>' +
       '</defs>' +
       '<line x1="0" y1="' + baseY + '" x2="' + svgW + '" y2="' + baseY + '" stroke="rgba(148,163,184,0.22)"/>' +
       hiLoGuides +
-      '<path d="' + buildWaveAreaPath(rainPts, baseY) + '" fill="url(#gradRainWave)"/>' +
-      '<path d="' + buildSmoothWavePath(rainPts) + '" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>' +
-      '<path d="' + buildWaveAreaPath(humPts, baseY) + '" fill="url(#gradHumWave)"/>' +
-      '<path d="' + buildSmoothWavePath(humPts) + '" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="4,2" stroke-linecap="round"/>' +
-      '<path d="' + buildWaveAreaPath(tempPts, baseY) + '" fill="url(#gradTempWave)"/>' +
-      '<path d="' + buildSmoothWavePath(tempPts) + '" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="' + buildWaveAreaPath(rainPts, baseY, pctTopY, pctBotY) + '" fill="url(#gradRainWave)"/>' +
+      '<path d="' + buildSmoothWavePath(rainPts, pctTopY, pctBotY) + '" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="' + buildWaveAreaPath(humPts, baseY, pctTopY, pctBotY) + '" fill="url(#gradHumWave)"/>' +
+      '<path d="' + buildSmoothWavePath(humPts, pctTopY, pctBotY) + '" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="4,2" stroke-linecap="round"/>' +
+      '<path d="' + buildSmoothWavePath(tempPts, tempTopY, tempBotY) + '" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>' +
       dotsAndLabels +
       '</svg></div>';
 
-    gridEl.innerHTML = topRowHtml + waveSvg + botRowHtml;
+    var chartNoteHtml = '<div class="wx-hr-note">' +
+      '<span class="wx-hr-sw-solid"></span>實線：未來 8 小時溫度走勢　｜　' +
+      '<span class="wx-hr-sw-dash"></span>虛線：今日全日高低溫範圍' +
+      '</div>';
+    gridEl.innerHTML = topRowHtml + waveSvg + botRowHtml + chartNoteHtml;
     syncTransitHeight();
     if (state.transitGroups && state.transitGroups.length > 0 && typeof paginateAndRenderTransit === 'function') {
       paginateAndRenderTransit();
     }
     return curRainProb;
+  }
+
+  function updateWxModelIndicator(modelKey) {
+    var list = [
+      { id: 'ecmwf_ifs025', label: 'ECMWF 歐洲' },
+      { id: 'cma_grapes_global', label: 'CMA 中國' },
+      { id: 'jma_seamless', label: 'JMA 日本' },
+      { id: 'best_match', label: 'Open-Meteo' },
+      { id: 'hko_flw', label: '天文台預報' }
+    ];
+    var curLabel = 'ECMWF 歐洲', dotsHtml = '', i;
+    for (i = 0; i < list.length; i++) {
+      var isAct = (list[i].id === modelKey);
+      if (isAct) curLabel = list[i].label;
+      dotsHtml += '<span class="wx-model-dot' + (isAct ? ' active' : '') + '"></span>';
+    }
+    var lblEl = document.getElementById('wxModelLabel');
+    var dotsEl = document.getElementById('wxModelDots');
+    if (lblEl) lblEl.innerHTML = curLabel;
+    if (dotsEl) dotsEl.innerHTML = dotsHtml;
   }
 
   function fetchWeather() {
@@ -4174,6 +4373,13 @@ body.theme-light .topbar-auto-info {
         latestWarnMsgs = (data.warningMessage && data.warningMessage.length > 0) ? data.warningMessage : [];
         renderWarningBar(latestWarnSum, latestWarnMsgs);
 
+        if (data.rainfall && data.rainfall.data) {
+          var rfVal = findHkoDistrictRainfall(data.rainfall.data, placeUsed);
+          if (rfVal !== null) {
+            latestRainfallText = escapeHtml(placeUsed) + '過去1小時雨量 ' + rfVal + ' mm';
+            if ((cfg.wxForecastModel || 'ecmwf_ifs025') === 'hko_flw') renderLocalForecastBox();
+          }
+        }
         statusEl.className = 'status-tag';
         statusEl.innerHTML = '天文台即時';
       },
@@ -4188,7 +4394,9 @@ body.theme-light .topbar-auto-info {
       'https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc',
       function (data) {
         if (data.weatherForecast && data.weatherForecast.length > 0) {
+          latestFndToday = data.weatherForecast[0];
           render9DayCards(data.weatherForecast);
+          if ((cfg.wxForecastModel || 'ecmwf_ifs025') === 'hko_flw') renderLocalForecastBox();
           if (!latestRainProbText && data.weatherForecast[0].PSR) {
             latestRainProbText = data.weatherForecast[0].PSR;
             updateWxDescDisplay();
@@ -4201,24 +4409,129 @@ body.theme-light .topbar-auto-info {
       }
     );
 
-    var hrCoords = getStationCoords(targetStation);
-    var hourlyUrl = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(hrCoords.lat.toFixed(4)) +
-      '&longitude=' + encodeURIComponent(hrCoords.lng.toFixed(4)) +
-      '&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FHong_Kong&forecast_days=2';
-    xhrGetJson(
-      hourlyUrl,
-      function (hData) {
-        var curProb = renderHourlyCards(hData ? hData.hourly : null, targetStation, hData ? hData.daily : null);
-        if (curProb) {
-          latestRainProbText = curProb;
-          updateWxDescDisplay();
+    var latestFlwData = null;
+    var latestFndToday = null;
+    var latestRainfallText = '';
+
+    function findHkoDistrictRainfall(rainfallData, stationName) {
+      if (!rainfallData || !rainfallData.length) return null;
+      var alias = {
+        '青衣': '葵青', '荃灣城門谷': '荃灣', '荃灣可觀': '荃灣',
+        '打鼓嶺': '北區', '上水': '北區', '流浮山': '元朗', '石崗': '元朗',
+        '將軍澳': '西貢', '跑馬地': '灣仔', '香港公園': '中西區', '山頂': '中西區',
+        '黃竹坑': '南區', '赤柱': '南區', '筲箕灣': '東區', '橫瀾島': '離島區',
+        '長洲': '離島區', '赤鱲角': '離島區', '啟德跑道公園': '九龍城',
+        '元朗公園': '元朗', '香港天文台': '油尖旺', '京士柏': '油尖旺'
+      };
+      var want = alias[stationName] || stationName;
+      var ri;
+      for (ri = 0; ri < rainfallData.length; ri++) {
+        var rp = rainfallData[ri].place || '';
+        if (rp === want || rp === stationName || rp.indexOf(want) !== -1 || want.indexOf(rp) !== -1) {
+          if (typeof rainfallData[ri].max === 'number') return rainfallData[ri].max;
         }
-      },
-      function () {
-        document.getElementById('wxHourlyGrid').innerHTML =
-          '<div style="padding:4px;font-size:11px;color:#cbd5e1;">未能讀取每小時天氣預測，請稍後重試。</div>';
       }
-    );
+      return null;
+    }
+
+    function renderLocalForecastBox() {
+      var gridEl = document.getElementById('wxHourlyGrid');
+      var timeEl = document.getElementById('wxFlwTime');
+      if (!gridEl) return;
+      if (!latestFlwData) return;
+
+      var d = latestFlwData;
+      var upd = d.updateTime ? d.updateTime.substring(11, 16) : '';
+      if (timeEl) {
+        timeEl.innerHTML = upd ? (upd + ' 更新') : '';
+      }
+
+      var html = '<div class="wx-flw-box">';
+      if (d.forecastPeriod) {
+        html += '<div class="wx-flw-period">' + escapeHtml(d.forecastPeriod) + '</div>';
+      }
+      if (d.tcInfo) {
+        html += '<div class="wx-flw-tc">' + escapeHtml(d.tcInfo) + '</div>';
+      }
+      if (d.forecastDesc) {
+        html += '<div class="wx-flw-desc">' + escapeHtml(d.forecastDesc) + '</div>';
+      }
+      if (d.generalSituation) {
+        html += '<div class="wx-flw-line"><strong>概況：</strong>' + escapeHtml(d.generalSituation) + '</div>';
+      }
+      if (d.outlook) {
+        html += '<div class="wx-flw-line"><strong>展望：</strong>' + escapeHtml(d.outlook) + '</div>';
+      }
+
+      var leftMeta = [];
+      if (latestFndToday) {
+        var mn = latestFndToday.forecastMintemp ? latestFndToday.forecastMintemp.value : null;
+        var mx = latestFndToday.forecastMaxtemp ? latestFndToday.forecastMaxtemp.value : null;
+        if (mn !== null && mx !== null) leftMeta.push('氣溫 ' + mn + '–' + mx + '°C');
+        var rhn = latestFndToday.forecastMinrh ? latestFndToday.forecastMinrh.value : null;
+        var rhx = latestFndToday.forecastMaxrh ? latestFndToday.forecastMaxrh.value : null;
+        if (rhn !== null && rhx !== null) leftMeta.push('濕度 ' + rhn + '–' + rhx + '%');
+        if (latestFndToday.PSR) leftMeta.push('降雨概率 ' + escapeHtml(latestFndToday.PSR));
+      }
+      var rightMeta = latestRainfallText ? escapeHtml(latestRainfallText) : '';
+      if (leftMeta.length > 0 || rightMeta) {
+        html += '<div class="wx-flw-meta">' +
+          '<span>' + leftMeta.join(' ｜ ') + '</span>' +
+          '<span>' + rightMeta + '</span>' +
+          '</div>';
+      }
+      html += '</div>';
+      gridEl.innerHTML = html;
+
+      syncTransitHeight();
+      if (state.transitGroups && state.transitGroups.length > 0 && typeof paginateAndRenderTransit === 'function') {
+        paginateAndRenderTransit();
+      }
+    }
+
+    var activeModel = cfg.wxForecastModel || 'ecmwf_ifs025';
+    updateWxModelIndicator(activeModel);
+    var titleEl = document.getElementById('wxHourlyTitle');
+    var timeEl = document.getElementById('wxFlwTime');
+
+    if (activeModel === 'hko_flw') {
+      if (titleEl) titleEl.innerHTML = '本港地區天氣預報';
+      if (timeEl) timeEl.innerHTML = '';
+      xhrGetJson(
+        'https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=flw&lang=tc',
+        function (flwData) {
+          latestFlwData = flwData || null;
+          renderLocalForecastBox();
+        },
+        function () {
+          document.getElementById('wxHourlyGrid').innerHTML =
+            '<div style="padding:6px 8px;font-size:11px;color:#cbd5e1;">未能讀取香港天文台本港地區天氣預報，請稍後重試。</div>';
+        }
+      );
+    } else {
+      if (timeEl) timeEl.innerHTML = '';
+      var hrCoords = getStationCoords(targetStation);
+      var hourlyUrl = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(hrCoords.lat.toFixed(4)) +
+        '&longitude=' + encodeURIComponent(hrCoords.lng.toFixed(4)) +
+        '&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FHong_Kong&forecast_days=2';
+      if (activeModel !== 'best_match') {
+        hourlyUrl += '&models=' + encodeURIComponent(activeModel);
+      }
+      xhrGetJson(
+        hourlyUrl,
+        function (hData) {
+          var curProb = renderHourlyCards(hData ? hData.hourly : null, targetStation, hData ? hData.daily : null);
+          if (curProb) {
+            latestRainProbText = curProb;
+            updateWxDescDisplay();
+          }
+        },
+        function () {
+          document.getElementById('wxHourlyGrid').innerHTML =
+            '<div style="padding:6px 8px;font-size:11px;color:#cbd5e1;">未能讀取 Open-Meteo 數值模式預報，請稍後重試或切換其他模式。</div>';
+        }
+      );
+    }
   }
 
   /* =========================================================
@@ -4435,40 +4748,36 @@ body.theme-light .topbar-auto-info {
     }
 
     syncTransitHeight();
+    var shell = document.getElementById('appShell');
     var scrollEl = document.getElementById('transitScroll');
     var listEl = document.getElementById('transitGroupedList');
-    var availH = (scrollEl && scrollEl.clientHeight > 60) ? Math.max(60, scrollEl.clientHeight - 4) : 400;
-    var HEADER_H = 32;
-    var ROW_H = (cfg.etaDisplayMode === 'both') ? 54 : 50;
-    var GROUP_GAP = 8;
+    var isLandscape = !shell || shell.className.indexOf('orient-landscape') !== -1;
 
-    if (listEl) {
-      var sampleHdrs = listEl.getElementsByClassName('stop-group-header');
-      if (sampleHdrs && sampleHdrs.length > 0 && sampleHdrs[0].offsetHeight > 0) {
-        HEADER_H = Math.max(HEADER_H, sampleHdrs[0].offsetHeight + 6);
-      }
-      var sampleRows = listEl.getElementsByClassName('eta-row');
-      if (sampleRows && sampleRows.length > 0 && sampleRows[0].offsetHeight > 0) {
-        ROW_H = Math.max(ROW_H, sampleRows[0].offsetHeight + 6);
-      }
-    }
+    /* Slot-budget pagination calibrated for iPad 2:
+       - Portrait: 1 station + 5 routes (maxRoutes = 5 - (stations - 1))
+       - Landscape: 1 station + 12 routes (maxRoutes = 12 - (stations - 1))
+       Each additional station header + group gap deducts 1 route slot. */
+    var baseBudget = isLandscape ? 12 : 5;
+    var EXTRA_STATION_COST = 1;
 
-    function packIntoPages(maxH) {
-      var pages = [], curPage = [], curH = 0, gi;
+    function packBySlotBudget(slotBudget) {
+      var pages = [], curPage = [], usedSlots = 0, stationCount = 0, gi;
       for (gi = 0; gi < groups.length; gi++) {
         var g = groups[gi];
         var idx = 0;
         var isCont = false;
         while (idx < g.items.length) {
-          var neededMin = HEADER_H + ROW_H + (curPage.length > 0 ? GROUP_GAP : 0);
-          if (curPage.length > 0 && curH + neededMin > maxH) {
+          var headerCost = (stationCount === 0) ? 0 : EXTRA_STATION_COST;
+          var neededMin = headerCost + 1;
+          if (curPage.length > 0 && usedSlots + neededMin > slotBudget) {
             pages.push(curPage);
             curPage = [];
-            curH = 0;
+            usedSlots = 0;
+            stationCount = 0;
+            headerCost = 0;
           }
-          var usedGap = curPage.length > 0 ? GROUP_GAP : 0;
-          var remain = maxH - curH - usedGap - HEADER_H;
-          var fitCount = Math.max(1, Math.floor(remain / ROW_H));
+          var remainSlots = slotBudget - usedSlots - headerCost;
+          var fitCount = Math.max(1, remainSlots);
           var sliceItems = g.items.slice(idx, idx + fitCount);
           curPage.push({
             stopName: g.stopName,
@@ -4476,7 +4785,8 @@ body.theme-light .topbar-auto-info {
             isCont: isCont,
             items: sliceItems
           });
-          curH += usedGap + HEADER_H + sliceItems.length * ROW_H;
+          usedSlots += headerCost + sliceItems.length;
+          stationCount += 1;
           idx += sliceItems.length;
           isCont = true;
         }
@@ -4485,18 +4795,17 @@ body.theme-light .topbar-auto-info {
       return pages;
     }
 
-    var targetMaxH = availH;
-    var pages = packIntoPages(targetMaxH);
+    var targetBudget = baseBudget;
+    var pages = packBySlotBudget(targetBudget);
     state.transitPages = pages;
     if (state.transitPageIdx >= pages.length) state.transitPageIdx = 0;
     renderTransitPage();
 
-    /* Live DOM overflow guard: re-pack tightly if rendered content exceeds container in either orientation */
+    /* Secondary DOM overflow guard: only trims if an unusually short viewport or tall warning bar causes overflow */
     var guardLoop = 0;
-    while (scrollEl && listEl && guardLoop < 4 && scrollEl.clientHeight > 60 && listEl.scrollHeight > scrollEl.clientHeight + 2) {
-      var excess = listEl.scrollHeight - scrollEl.clientHeight;
-      targetMaxH = Math.max(HEADER_H + ROW_H, targetMaxH - Math.max(ROW_H, excess + 6));
-      pages = packIntoPages(targetMaxH);
+    while (scrollEl && listEl && guardLoop < 4 && targetBudget > 1 && scrollEl.clientHeight > 60 && listEl.scrollHeight > scrollEl.clientHeight + 2) {
+      targetBudget -= 1;
+      pages = packBySlotBudget(targetBudget);
       state.transitPages = pages;
       if (state.transitPageIdx >= pages.length) state.transitPageIdx = 0;
       renderTransitPage();
@@ -5675,6 +5984,54 @@ body.theme-light .topbar-auto-info {
       fetchWeather(); fetchTransit(); fetchNews();
     });
     document.getElementById('btnRefreshWx').addEventListener('click', fetchWeather);
+    updateWxModelIndicator(cfg.wxForecastModel || 'ecmwf_ifs025');
+    var wxGridEl = document.getElementById('wxHourlyGrid');
+    var wxSwipeX = 0, wxSwipeY = 0, wxTracking = false;
+    function cycleWxForecastModel(dir) {
+      var list = ['ecmwf_ifs025', 'cma_grapes_global', 'jma_seamless', 'best_match', 'hko_flw'];
+      var cur = cfg.wxForecastModel || 'ecmwf_ifs025';
+      var idx = list.indexOf(cur);
+      if (idx === -1) idx = 0;
+      idx = (idx + dir + list.length) % list.length;
+      cfg.wxForecastModel = list[idx];
+      saveConfig(cfg);
+      updateWxModelIndicator(cfg.wxForecastModel);
+      fetchWeather();
+    }
+    if (wxGridEl) {
+      wxGridEl.addEventListener('touchstart', function (ev) {
+        if (ev.touches && ev.touches.length === 1) {
+          wxSwipeX = ev.touches[0].clientX;
+          wxSwipeY = ev.touches[0].clientY;
+          wxTracking = true;
+        }
+      }, false);
+      wxGridEl.addEventListener('touchend', function (ev) {
+        if (!wxTracking || !ev.changedTouches || ev.changedTouches.length === 0) return;
+        wxTracking = false;
+        var dx = ev.changedTouches[0].clientX - wxSwipeX;
+        var dy = ev.changedTouches[0].clientY - wxSwipeY;
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+          cycleWxForecastModel(dx < 0 ? 1 : -1);
+        }
+      }, false);
+      wxGridEl.addEventListener('mousedown', function (ev) {
+        if (ev.button === 0) {
+          wxSwipeX = ev.clientX;
+          wxSwipeY = ev.clientY;
+          wxTracking = true;
+        }
+      }, false);
+      wxGridEl.addEventListener('mouseup', function (ev) {
+        if (!wxTracking) return;
+        wxTracking = false;
+        var dx = ev.clientX - wxSwipeX;
+        var dy = ev.clientY - wxSwipeY;
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+          cycleWxForecastModel(dx < 0 ? 1 : -1);
+        }
+      }, false);
+    }
     document.getElementById('btnRefreshTransit').addEventListener('click', fetchTransit);
 
     var transitModeEl = document.getElementById('transitPagerMode');
