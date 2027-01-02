@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.9.3 | Build: 2027-01-02 -->
+<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.12.0 | Build: 2027-01-02 -->
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
@@ -383,27 +383,24 @@ html, body {
   width: 0;
   height: 0;
 }
-.transit-pager {
-  display: none;
+.transit-top-pager {
+  display: -webkit-flex;
+  display: flex;
   -webkit-flex-shrink: 0;
   flex-shrink: 0;
   -webkit-align-items: center;
   align-items: center;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-  padding: 5px 2px 2px 2px;
-  border-top: 1px solid #1e2d4a;
-  margin-top: 4px;
-}
-.transit-pager.active {
-  display: -webkit-flex;
-  display: flex;
+  -webkit-justify-content: flex-end;
+  justify-content: flex-end;
+  padding: 0 2px 4px 2px;
+  min-height: 18px;
 }
 .pager-dots {
   display: -webkit-flex;
   display: flex;
   -webkit-align-items: center;
   align-items: center;
+  margin-right: 4px;
 }
 .pager-dot {
   width: 7px;
@@ -414,23 +411,30 @@ html, body {
   cursor: pointer;
 }
 .pager-dot.active {
-  width: 18px;
+  width: 16px;
   border-radius: 4px;
   background-color: #38bdf8;
 }
 .pager-info {
   font-size: 11px;
+  font-weight: 600;
   color: #cbd5e1;
-  margin-left: 4px;
 }
-.pager-controls {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-align-items: center;
-  align-items: center;
+.pager-mode-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+  background-color: #172540;
+  border: 1px solid #2a3f66;
+  color: #38bdf8;
+  cursor: pointer;
 }
-.pager-controls .btn {
-  margin-left: 4px;
+.pager-mode-tag.paused {
+  background-color: #451a03;
+  border-color: #d97706;
+  color: #fbbf24;
 }
 .stop-group {
   margin-bottom: 8px;
@@ -1147,32 +1151,6 @@ html, body {
   color: #cbd5e1;
   margin-top: 3px;
 }
-.daily-cal-zodiac-strip {
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  margin-top: 4px;
-  max-width: 176px;
-}
-.zodiac-item {
-  width: 16.6666%;
-  text-align: center;
-  font-size: 10px;
-  line-height: 1.45;
-  color: #cbd5e1;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  padding: 0;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-}
-.zodiac-item.active {
-  border: 1.5px solid #f59e0b;
-  background-color: rgba(245, 158, 11, 0.22);
-  color: #fef08a;
-  font-weight: 800;
-}
 .daily-cal-badge-row {
   margin-top: 5px;
 }
@@ -1395,8 +1373,9 @@ html, body {
 .badge-ctb { background-color: #d97706; color: #ffffff; }
 .badge-gmb { background-color: #059669; }
 .eta-dest {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
   color: #f1f5f9;
   white-space: nowrap;
   overflow: hidden;
@@ -1410,6 +1389,8 @@ html, body {
 }
 .eta-sub {
   font-size: 10px;
+  line-height: 1.2;
+  margin-top: 1px;
   color: #cbd5e1;
   white-space: nowrap;
   overflow: hidden;
@@ -1571,8 +1552,6 @@ body.theme-light .almanac-luck.luck-mid  { background-color: #fef3c7; color: #92
 body.theme-light .almanac-luck.luck-bad  { background-color: #fee2e2; color: #991b1b; border-color: #fca5a5; }
 body.theme-light .daily-cal-wrap.is-red { border-color: #fca5a5; }
 body.theme-light .daily-cal-top { background-color: #f1f5f9; border-bottom-color: #e2e8f0; }
-body.theme-light .zodiac-item { color: #475569; }
-body.theme-light .zodiac-item.active { border-color: #d97706; background-color: #fef3c7; color: #92400e; }
 body.theme-light .daily-cal-wrap.is-red .daily-cal-top { background-color: #fee2e2; border-bottom-color: #fca5a5; }
 body.theme-light .daily-cal-ym { color: #0f172a; }
 body.theme-light .daily-cal-en { color: #64748b; }
@@ -1631,6 +1610,8 @@ body.theme-light .transit-pager { border-top-color: #e2e8f0; }
 body.theme-light .pager-dot { background-color: #cbd5e1; }
 body.theme-light .pager-dot.active { background-color: #0284c7; }
 body.theme-light .pager-info { color: #64748b; }
+body.theme-light .pager-mode-tag { background-color: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+body.theme-light .pager-mode-tag.paused { background-color: #fef3c7; border-color: #f59e0b; color: #b45309; }
 body.theme-light .auto-bar { border-top-color: #e2e8f0; color: #475569; }
 body.theme-light #appVerFoot { color: #64748b !important; }
 body.theme-light .modal-box { background-color: #ffffff; border-color: #cbd5e1; color: #0f172a; }
@@ -1894,8 +1875,6 @@ body.theme-light .topbar-auto-info {
 .app-shell.ipad2-compact .daily-cal-lunar-lbl { display: none; }
 .app-shell.ipad2-compact .daily-cal-lunar { font-size: 18px; }
 .app-shell.ipad2-compact .daily-cal-ganzhi { font-size: 10px; }
-.app-shell.ipad2-compact .daily-cal-zodiac-strip { margin-top: 3px; }
-.app-shell.ipad2-compact .zodiac-item { font-size: 9.5px; line-height: 1.35; }
 .app-shell.ipad2-compact .daily-cal-almanac { padding-left: 8px; font-size: 10px; line-height: 1.3; }
 .app-shell.ipad2-compact .daily-cal-shichen { padding: 3px 6px; }
 .app-shell.ipad2-compact .shichen-hdr { margin-bottom: 2px; font-size: 9px; }
@@ -1919,8 +1898,6 @@ body.theme-light .topbar-auto-info {
 .app-shell.orient-landscape .daily-cal-clock { font-size: 44px; line-height: 1.0; }
 .app-shell.orient-landscape .daily-cal-clock-sec { font-size: 19px; }
 .app-shell.orient-landscape .daily-cal-lunar { font-size: 28px; }
-.app-shell.orient-landscape .daily-cal-zodiac-strip { max-width: 210px; }
-.app-shell.orient-landscape .zodiac-item { font-size: 11px; }
 .app-shell.orient-landscape .daily-cal-ganzhi { font-size: 12px; margin-top: 4px; }
 .app-shell.orient-landscape .daily-cal-almanac { font-size: 12px; line-height: 1.5; padding-left: 12px; }
 .app-shell.orient-landscape .almanac-head { font-size: 12px; margin-bottom: 5px; }
@@ -1937,8 +1914,6 @@ body.theme-light .topbar-auto-info {
 .app-shell.orient-landscape.ipad2-compact .daily-cal-clock { font-size: 38px; line-height: 1.0; }
 .app-shell.orient-landscape.ipad2-compact .daily-cal-clock-sec { font-size: 16px; }
 .app-shell.orient-landscape.ipad2-compact .daily-cal-lunar { font-size: 24px; }
-.app-shell.orient-landscape.ipad2-compact .daily-cal-zodiac-strip { max-width: 185px; }
-.app-shell.orient-landscape.ipad2-compact .zodiac-item { font-size: 10.5px; }
 .app-shell.orient-landscape.ipad2-compact .daily-cal-ganzhi { font-size: 11px; margin-top: 3px; }
 .app-shell.orient-landscape.ipad2-compact .daily-cal-almanac { font-size: 11px; line-height: 1.45; padding-left: 10px; }
 .app-shell.orient-landscape.ipad2-compact .almanac-head { font-size: 12px; margin-bottom: 4px; }
@@ -2044,7 +2019,6 @@ body.theme-light .topbar-auto-info {
               <div class="daily-cal-lunar-lbl">農曆日期</div>
               <div class="daily-cal-lunar" id="dailyCalLunar">----</div>
               <div class="daily-cal-ganzhi" id="dailyCalGanZhi">----</div>
-              <div class="daily-cal-zodiac-strip" id="dailyCalZodiacStrip"></div>
               <div class="daily-cal-badge-row" id="dailyCalBadgeRow"></div>
             </div>
             <div class="daily-cal-almanac" id="dailyCalAlmanac"></div>
@@ -2135,21 +2109,15 @@ body.theme-light .topbar-auto-info {
     <!-- Right Column: Public Transit (KMB + Citybus + GMB, No MTR, No Location Info) -->
     <div class="col-right" id="colRight">
       <div class="card card-transit" id="transitCard">
-        <div class="transit-scroll" id="transitScroll">
-          <div id="transitGroupedList">
-            <div class="eta-row"><span class="eta-sub">正在讀取附近車站到站資料...</span></div>
-          </div>
+        <div class="transit-top-pager" id="transitTopPager">
+          <span class="pager-dots" id="transitPagerDots"></span>
+          <span class="pager-info" id="transitPagerInfo">第 1 / 1 頁</span>
+          <span class="pager-mode-tag" id="transitPagerMode" title="點擊切換自動／手動翻頁">自動</span>
         </div>
 
-        <div class="transit-pager" id="transitPager">
-          <div class="pager-dots">
-            <span id="transitPagerDots"></span>
-            <span class="pager-info" id="transitPagerInfo">第 1 / 1 頁</span>
-          </div>
-          <div class="pager-controls">
-            <button type="button" class="btn btn-sm" id="btnTransitAutoPlay">自動翻頁</button>
-            <button type="button" class="btn btn-sm" id="btnTransitPrev">‹</button>
-            <button type="button" class="btn btn-sm" id="btnTransitNext">›</button>
+        <div class="transit-scroll" id="transitScroll" title="左右撥動手動翻頁・點擊任意位置切換自動／手動翻頁" style="cursor:pointer; -webkit-user-select:none; user-select:none;">
+          <div id="transitGroupedList">
+            <div class="eta-row"><span class="eta-sub">正在讀取附近車站到站資料...</span></div>
           </div>
         </div>
 
@@ -2159,7 +2127,7 @@ body.theme-light .topbar-auto-info {
           </span>
           <span>
             <span id="lastFullSync"></span>
-            <span id="appVerFoot" style="margin-left:5px; color:#cbd5e1;">v2.9.3</span>
+            <span id="appVerFoot" style="margin-left:5px; color:#cbd5e1;">v2.12.0</span>
             <button type="button" class="btn btn-sm" id="btnRefreshTransit" style="padding:1px 5px;font-size:10px;margin-left:4px;" title="更新到站">↻</button>
           </span>
         </div>
@@ -2178,7 +2146,7 @@ body.theme-light .topbar-auto-info {
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.9.3</span></div>
+      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.12.0</span></div>
       <button type="button" class="btn btn-sm" id="btnCloseSettings">關閉</button>
     </div>
 
@@ -2335,57 +2303,20 @@ body.theme-light .topbar-auto-info {
             <option value="both">分鐘及實際時間（上下顯示：5 分鐘 / 17:49）</option>
           </select>
         </div>
+        <div class="form-row" style="margin-top: 6px;">
+          <span style="font-size: 11px; margin-right: 4px;">手動翻頁自動切回：</span>
+          <select id="cfgTransitManualResumeSec" class="form-select">
+            <option value="0">不自動切回（保持手動）</option>
+            <option value="15">15 秒後自動切回自動翻頁</option>
+            <option value="30">30 秒後自動切回自動翻頁</option>
+            <option value="60">1 分鐘後自動切回自動翻頁</option>
+            <option value="120">2 分鐘後自動切回自動翻頁</option>
+            <option value="300">5 分鐘後自動切回自動翻頁</option>
+          </select>
+        </div>
         <div style="margin-top: 4px; font-size: 10px; color: #cbd5e1;">註：九巴、城巴及專線小巴官方 API 單一路線方向一般最多回傳最近 3 班。</div>
       </div>
 
-      <div class="form-section-title">九巴連線及中轉代理</div>
-      <div class="form-group">
-        <label class="form-label">九巴中轉代理網址（已裝香港郵政證書或 Cloudflare 可留空）</label>
-        <input type="text" id="cfgKmbProxyUrl" class="form-input" placeholder="留空：自動偵測 /api/kmb 或直連（亦可手動貼代理網址）">
-        <div class="form-row" style="margin-top: 6px;">
-          <button type="button" class="btn" id="btnTestKmb" style="margin-right: 6px;">測試九巴連線</button>
-          <button type="button" class="btn" id="btnToggleKmbGuide">查看 1 分鐘免費設定教學</button>
-        </div>
-        <div id="kmbTestStatus" style="display:none; margin-top: 6px; font-size: 11px; line-height: 1.45; padding: 6px 8px; border-radius: 5px; background: rgba(15,23,42,0.45); border: 1px solid #334155;"></div>
-        <div id="kmbGuideBox" style="display:none; margin-top: 6px; padding: 8px; border-radius: 6px; background: rgba(15,23,42,0.55); border: 1px solid #334155; font-size: 11px; line-height: 1.5;">
-          <div style="margin-bottom: 5px; font-weight: bold;">免費建立九巴中轉代理（Google Apps Script）：</div>
-          <div>1. 用電腦開啟 <b>script.google.com</b> → 按「新專案」，將下方程式碼貼上取代全部內容。</div>
-          <div>2. 按右上角「部署」→「新增部署作業」→ 類型選「網頁應用程式」→ 誰可以存取選「<b>所有人</b>」→ 按「部署」。</div>
-          <div style="margin-bottom: 6px;">3. 複製產生的 <code>https://script.google.com/macros/s/.../exec</code> 網址貼入上方欄位並按「儲存並套用」。</div>
-          <textarea id="kmbGasCode" readonly="readonly" style="width: 100%; height: 110px; font-family: monospace; font-size: 10px; background: #0f172a; color: #e2e8f0; border: 1px solid #475569; border-radius: 4px; padding: 5px; box-sizing: border-box;">function doGet(e) {
-  var p = e.parameter || {};
-  var cb = p.callback || '';
-  var out = '{"data":[]}';
-  try {
-    if (p.action === 'nearby') {
-      var lat = parseFloat(p.lat), lng = parseFloat(p.lng);
-      var rad = Math.max(parseFloat(p.radius) || 500, 1200);
-      var res = UrlFetchApp.fetch('https://data.etabus.gov.hk/v1/transport/kmb/stop', {muteHttpExceptions: true});
-      var list = JSON.parse(res.getContentText()).data || [];
-      var hit = [];
-      for (var i = 0; i &lt; list.length; i++) {
-        var s = list[i], dLat = (parseFloat(s.lat) - lat) * 111320;
-        var dLng = (parseFloat(s.long) - lng) * 111320 * Math.cos(lat * Math.PI / 180);
-        if (Math.sqrt(dLat * dLat + dLng * dLng) &lt;= rad) hit.push(s);
-      }
-      out = JSON.stringify({data: hit});
-    } else if (p.url &amp;&amp; p.url.indexOf('https://data.etabus.gov.hk/') === 0) {
-      out = UrlFetchApp.fetch(p.url, {muteHttpExceptions: true}).getContentText();
-    }
-  } catch (err) {
-    out = JSON.stringify({error: String(err), data: []});
-  }
-  if (cb &amp;&amp; /^[A-Za-z0-9_$.]+$/.test(cb)) {
-    return ContentService.createTextOutput(cb + '(' + out + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
-  }
-  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
-}</textarea>
-          <div class="form-row" style="margin-top: 5px;">
-            <button type="button" class="btn" id="btnCopyKmbGas">複製程式碼</button>
-            <span id="kmbCopyHint" style="margin-left: 8px; font-size: 11px; color: #38bdf8;"></span>
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- Tab 4: System, Appearance & Schedule -->
@@ -2506,7 +2437,7 @@ body.theme-light .topbar-auto-info {
       <div class="form-section-title">版本資訊與 iPad 2 全熒幕顯示</div>
       <div class="form-group">
         <div style="font-size: 11px; line-height: 1.5; margin-bottom: 4px;">
-          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.9.3 (2027-01-02)</strong>
+          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.12.0 (2027-01-02)</strong>
         </div>
         <div id="fullscreenModeStatus" style="font-size: 11px; line-height: 1.5; color: #cbd5e1;">於 iPad Safari 按「分享」→「加入主畫面」，再從主畫面開啟即可以全熒幕（上方保留 iOS 系統時間與電量列）顯示。</div>
       </div>
@@ -2538,7 +2469,7 @@ body.theme-light .topbar-auto-info {
 (function () {
   'use strict';
 
-  var APP_VERSION = 'v2.9.3';
+  var APP_VERSION = 'v2.12.0';
   var APP_BUILD = '2027-01-02';
 
   /* =========================================================
@@ -2594,127 +2525,6 @@ body.theme-light .topbar-auto-info {
     try { xhr.send(); } catch (e) { fail('send error'); }
   }
 
-  var jsonpSeq = 0;
-  function jsonpGet(url, onSuccess, onError, timeoutMs) {
-    var cbName = '__kmbJsonp_' + (++jsonpSeq) + '_' + (new Date().getTime());
-    var settled = false;
-    var script = document.createElement('script');
-    var timer = null;
-
-    function cleanup() {
-      if (timer) { window.clearTimeout(timer); timer = null; }
-      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
-      if (script && script.parentNode) {
-        try { script.parentNode.removeChild(script); } catch (e2) {}
-      }
-    }
-
-    window[cbName] = function (data) {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      onSuccess(data);
-    };
-
-    script.type = 'text/javascript';
-    script.async = true;
-    script.onerror = function () {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      onError('jsonp error');
-    };
-    timer = window.setTimeout(function () {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      onError('jsonp timeout');
-    }, timeoutMs || 15000);
-
-    var sep = url.indexOf('?') === -1 ? '?' : '&';
-    script.src = url + sep + 'callback=' + encodeURIComponent(cbName);
-    (document.head || document.getElementsByTagName('head')[0] || document.body).appendChild(script);
-  }
-
-  function buildKmbProxyUrl(proxyUrl, targetUrl) {
-    var p = (proxyUrl || '').replace(/^\s+|\s+$/g, '');
-    if (!p) return targetUrl;
-    if (p.indexOf('url=') === p.length - 4) return p + encodeURIComponent(targetUrl);
-    return p + (p.indexOf('?') === -1 ? '?url=' : '&url=') + encodeURIComponent(targetUrl);
-  }
-
-  var cfApiBroken = false;
-  function getAutoKmbProxy() {
-    if (cfApiBroken) return '';
-    try {
-      var loc = window.location;
-      if (!loc || (loc.protocol !== 'https:' && loc.protocol !== 'http:')) return '';
-      var host = (loc.hostname || '').toLowerCase();
-      if (!host || host === 'localhost' || host === '127.0.0.1') return '';
-      if (host.indexOf('googleusercontent.com') !== -1 || host.indexOf('github.io') !== -1) return '';
-      return '/api/kmb';
-    } catch (e) {
-      return '';
-    }
-  }
-
-  function getEffectiveKmbProxy(explicitProxy) {
-    var p = (explicitProxy || '').replace(/^\s+|\s+$/g, '');
-    return p || getAutoKmbProxy();
-  }
-
-  function kmbSmartFetch(proxyUrl, targetUrl, onSuccess, onError, timeoutMs) {
-    var explicit = (proxyUrl || '').replace(/^\s+|\s+$/g, '');
-    var p = explicit || getAutoKmbProxy();
-    if (!p) {
-      xhrGetJson(targetUrl, onSuccess, onError, timeoutMs);
-      return;
-    }
-    var proxied = buildKmbProxyUrl(p, targetUrl);
-    if (!explicit && p === '/api/kmb') {
-      xhrGetJson(proxied, onSuccess, function () {
-        cfApiBroken = true;
-        xhrGetJson(targetUrl, onSuccess, onError, timeoutMs);
-      }, timeoutMs || 12000);
-      return;
-    }
-    var preferJsonp = (p.indexOf('script.google.com') !== -1 || p.indexOf('googleusercontent.com') !== -1);
-    if (preferJsonp) {
-      jsonpGet(proxied, onSuccess, function () {
-        xhrGetJson(proxied, onSuccess, onError, timeoutMs);
-      }, timeoutMs || 15000);
-    } else {
-      xhrGetJson(proxied, onSuccess, function () {
-        jsonpGet(proxied, onSuccess, onError, timeoutMs);
-      }, timeoutMs || 15000);
-    }
-  }
-
-  function kmbFetchNearbyViaProxy(proxyUrl, lat, lng, radius, onSuccess, onError, timeoutMs) {
-    var explicit = (proxyUrl || '').replace(/^\s+|\s+$/g, '');
-    var p = explicit || getAutoKmbProxy();
-    if (!p) { onError('no proxy'); return; }
-    var sep = p.indexOf('?') === -1 ? '?' : '&';
-    var nearUrl = p + sep + 'action=nearby&lat=' + encodeURIComponent(lat) + '&lng=' + encodeURIComponent(lng) + '&radius=' + encodeURIComponent(radius);
-    if (!explicit && p === '/api/kmb') {
-      xhrGetJson(nearUrl, onSuccess, function (err) {
-        if (err === 'HTTP 404' || err === 'HTTP 405') cfApiBroken = true;
-        onError(err);
-      }, timeoutMs || 12000);
-      return;
-    }
-    var preferJsonp = (p.indexOf('script.google.com') !== -1 || p.indexOf('googleusercontent.com') !== -1);
-    if (preferJsonp) {
-      jsonpGet(nearUrl, onSuccess, function () {
-        xhrGetJson(nearUrl, onSuccess, onError, timeoutMs);
-      }, timeoutMs || 15000);
-    } else {
-      xhrGetJson(nearUrl, onSuccess, function () {
-        jsonpGet(nearUrl, onSuccess, onError, timeoutMs);
-      }, timeoutMs || 15000);
-    }
-  }
-
   var DEFAULT_CFG = {
     themeMode: 'auto',
     schedEnabled: false,
@@ -2730,7 +2540,6 @@ body.theme-light .topbar-auto-info {
     autoReloadIntervalMin: 60,
     wxStation: '青衣',
     kmbRoutes: '249M,279X',
-    kmbProxyUrl: '',
     ctbRoutes: '948',
     gmbRegion: 'NT',
     gmbRoutes: '88F,88A',
@@ -2738,6 +2547,7 @@ body.theme-light .topbar-auto-info {
     etaSoonMin: 5,
     etaMaxMin: 0,
     etaDisplayMode: 'min',
+    transitManualAutoResumeSec: 30,
     idleResetSec: 60,
     transitRefreshSec: 60,
     wxRefreshMin: 10,
@@ -2770,6 +2580,7 @@ body.theme-light .topbar-auto-info {
     transitPageIdx: 0,
     transitPagePaused: false,
     transitPageTimer: null,
+    transitManualResumeTimer: null,
     transitFetchSeq: 0,
     wxTimer: null,
     newsTimer: null,
@@ -2823,8 +2634,8 @@ body.theme-light .topbar-auto-info {
 
     var isLandscape = shell.className.indexOf('orient-landscape') !== -1;
     var footerEl = transitCard.getElementsByClassName('auto-bar')[0];
-    var pagerEl = document.getElementById('transitPager');
-    var pagerH = (pagerEl && pagerEl.className.indexOf('active') !== -1) ? (pagerEl.offsetHeight + 4) : 0;
+    var topPagerEl = document.getElementById('transitTopPager');
+    var pagerH = topPagerEl ? topPagerEl.offsetHeight : 0;
     var footerH = footerEl ? footerEl.offsetHeight : 20;
     var dashEl = document.getElementsByClassName('dashboard')[0];
     var padV = (shell.className.indexOf('ipad2-compact') !== -1) ? 10 : 16;
@@ -3571,16 +3382,6 @@ body.theme-light .topbar-auto-info {
       document.getElementById('dailyCalTodayTag').style.display = isToday ? 'inline-block' : 'none';
       document.getElementById('dailyCalLunar').innerHTML = lunar.monthStr + lunar.dayStr;
       document.getElementById('dailyCalGanZhi').innerHTML = '農曆 ' + lunar.ganZhi + '年（' + lunar.zodiac + '年）';
-      var zOrder = ['鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊', '猴', '雞', '狗', '豬'];
-      var zStripEl = document.getElementById('dailyCalZodiacStrip');
-      if (zStripEl) {
-        var zHtml = '', zi;
-        for (zi = 0; zi < zOrder.length; zi++) {
-          var zCh = zOrder[zi];
-          zHtml += '<span class="zodiac-item' + (zCh === lunar.zodiac ? ' active' : '') + '">' + zCh + '</span>';
-        }
-        zStripEl.innerHTML = zHtml;
-      }
 
       var badgeHtml = '';
       if (hol) {
@@ -4523,11 +4324,32 @@ body.theme-light .topbar-auto-info {
     return ka.raw < kb.raw ? -1 : (ka.raw > kb.raw ? 1 : 0);
   }
 
+  function scheduleTransitManualAutoResume() {
+    if (state.transitManualResumeTimer) {
+      window.clearTimeout(state.transitManualResumeTimer);
+      state.transitManualResumeTimer = null;
+    }
+    if (!state.transitPagePaused) return;
+    var rawSec = parseInt(cfg.transitManualAutoResumeSec, 10);
+    var sec = isNaN(rawSec) ? 30 : rawSec;
+    if (sec > 0) {
+      state.transitManualResumeTimer = window.setTimeout(function () {
+        state.transitManualResumeTimer = null;
+        if (state.transitPagePaused) {
+          state.transitPagePaused = false;
+          renderTransitPage();
+          startTransitPageTimer();
+        }
+      }, sec * 1000);
+    }
+  }
+
   function startTransitPageTimer() {
     if (state.transitPageTimer) {
       window.clearInterval(state.transitPageTimer);
       state.transitPageTimer = null;
     }
+    scheduleTransitManualAutoResume();
     if (state.transitPages.length <= 1 || state.transitPagePaused) return;
     state.transitPageTimer = window.setInterval(function () {
       if (state.transitPages.length <= 1 || state.transitPagePaused) return;
@@ -4538,15 +4360,20 @@ body.theme-light .topbar-auto-info {
 
   function renderTransitPage() {
     var listEl = document.getElementById('transitGroupedList');
-    var pagerEl = document.getElementById('transitPager');
     var dotsEl = document.getElementById('transitPagerDots');
     var infoEl = document.getElementById('transitPagerInfo');
-    var autoBtn = document.getElementById('btnTransitAutoPlay');
+    var modeEl = document.getElementById('transitPagerMode');
     var totalPages = state.transitPages.length;
+
+    if (modeEl) {
+      modeEl.innerHTML = state.transitPagePaused ? '手動' : '自動';
+      modeEl.className = state.transitPagePaused ? 'pager-mode-tag paused' : 'pager-mode-tag';
+    }
 
     if (totalPages === 0) {
       listEl.innerHTML = '<div class="eta-row"><span class="eta-sub">暫無實時到站班次</span></div>';
-      pagerEl.className = 'transit-pager';
+      if (dotsEl) dotsEl.innerHTML = '';
+      if (infoEl) infoEl.innerHTML = '第 1 / 1 頁';
       return;
     }
     if (state.transitPageIdx >= totalPages) state.transitPageIdx = 0;
@@ -4583,16 +4410,15 @@ body.theme-light .topbar-auto-info {
     listEl.innerHTML = html;
 
     if (totalPages > 1) {
-      pagerEl.className = 'transit-pager active';
       var dotsHtml = '', p;
       for (p = 0; p < totalPages; p++) {
         dotsHtml += '<span class="pager-dot' + (p === state.transitPageIdx ? ' active' : '') + '" data-page="' + p + '"></span>';
       }
-      dotsEl.innerHTML = dotsHtml;
-      infoEl.innerHTML = '第 ' + (state.transitPageIdx + 1) + ' / ' + totalPages + ' 頁';
-      if (autoBtn) autoBtn.innerHTML = state.transitPagePaused ? '已暫停' : '自動翻頁';
+      if (dotsEl) dotsEl.innerHTML = dotsHtml;
+      if (infoEl) infoEl.innerHTML = '第 ' + (state.transitPageIdx + 1) + ' / ' + totalPages + ' 頁';
     } else {
-      pagerEl.className = 'transit-pager';
+      if (dotsEl) dotsEl.innerHTML = '';
+      if (infoEl) infoEl.innerHTML = '第 1 / 1 頁';
     }
     syncTransitHeight();
   }
@@ -4646,10 +4472,6 @@ body.theme-light .topbar-auto-info {
     }
 
     var pages = packIntoPages(availH);
-    if (pages.length > 1) {
-      /* Reserve ~34px for the sleek pager bar at the bottom */
-      pages = packIntoPages(Math.max(110, availH - 34));
-    }
 
     state.transitPages = pages;
     if (state.transitPageIdx >= pages.length) state.transitPageIdx = 0;
@@ -4729,7 +4551,7 @@ body.theme-light .topbar-auto-info {
 
     /* --- 9A. KMB --- */
     function kmbGet(targetUrl, onSuccess, onError, timeoutMs) {
-      kmbSmartFetch(cfg.kmbProxyUrl, targetUrl, onSuccess, onError, timeoutMs);
+      xhrGetJson(targetUrl, onSuccess, onError, timeoutMs);
     }
     var kmbRoutes = parseRoutes(cfg.kmbRoutes, []);
     var kmbRouteRecords = [], kmbDone = 0, kmbOk = false;
@@ -4819,7 +4641,7 @@ body.theme-light .topbar-auto-info {
         },
         function (errMsg) {
           kmbDone++;
-          var errHint = (errMsg === 'HTTP 0' || errMsg === 'network error') ? '無法連線（網絡／舊版TLS限制）' : ('暫時無法連線（' + (errMsg || '逾時') + '）');
+          var errHint = (errMsg === 'HTTP 0' || errMsg === 'network error') ? '暫時無法連線' : ('暫時無法連線（' + (errMsg || '逾時') + '）');
           kmbRouteRecords.push({
             op: 'kmb',
             opLabel: '九巴',
@@ -4975,31 +4797,7 @@ body.theme-light .topbar-auto-info {
       }
 
       function loadAllKmbStops() {
-        var proxyStr = getEffectiveKmbProxy(cfg.kmbProxyUrl);
-        if (proxyStr) {
-          var rad = parseInt(cfg.gpsRadiusM, 10) || 500;
-          kmbFetchNearbyViaProxy(
-            proxyStr,
-            state.gpsLat,
-            state.gpsLng,
-            rad,
-            function (data) {
-              if (mySeq !== state.transitFetchSeq) return;
-              if (data && data.data && data.data.length > 0) {
-                useStopsList(data.data);
-              } else {
-                loadFullStopsList();
-              }
-            },
-            function () {
-              if (mySeq !== state.transitFetchSeq) return;
-              loadFullStopsList();
-            },
-            15000
-          );
-        } else {
-          loadFullStopsList();
-        }
+        loadFullStopsList();
       }
 
       if (state.kmbStopsCache) {
@@ -5721,7 +5519,6 @@ body.theme-light .topbar-auto-info {
     document.getElementById('cfgGpsRadius').value = String(cfg.gpsRadiusM || 500);
     document.getElementById('cfgDistrictPreset').value = '';
     document.getElementById('cfgKmbRoutes').value = cfg.kmbRoutes;
-    document.getElementById('cfgKmbProxyUrl').value = cfg.kmbProxyUrl || '';
     document.getElementById('cfgCtbRoutes').value = cfg.ctbRoutes;
     document.getElementById('cfgGmbRegion').value = cfg.gmbRegion;
     document.getElementById('cfgGmbRoutes').value = cfg.gmbRoutes;
@@ -5730,6 +5527,8 @@ body.theme-light .topbar-auto-info {
     document.getElementById('cfgEtaSoonMin').value = String(typeof cfg.etaSoonMin === 'number' ? cfg.etaSoonMin : 5);
     document.getElementById('cfgEtaMaxMin').value = String(typeof cfg.etaMaxMin === 'number' ? cfg.etaMaxMin : 0);
     document.getElementById('cfgEtaDisplayMode').value = cfg.etaDisplayMode || 'min';
+    var rawResumeSec = typeof cfg.transitManualAutoResumeSec === 'number' ? cfg.transitManualAutoResumeSec : 30;
+    document.getElementById('cfgTransitManualResumeSec').value = String(rawResumeSec);
     document.getElementById('cfgTransitSec').value = String(cfg.transitRefreshSec);
     document.getElementById('cfgWxMin').value = String(cfg.wxRefreshMin);
     document.getElementById('cfgNewsMin').value = String(cfg.newsRefreshMin);
@@ -5852,56 +5651,88 @@ body.theme-light .topbar-auto-info {
     document.getElementById('btnRefreshWx').addEventListener('click', fetchWeather);
     document.getElementById('btnRefreshTransit').addEventListener('click', fetchTransit);
 
-    document.getElementById('btnTransitPrev').addEventListener('click', function () {
-      if (state.transitPages.length <= 1) return;
-      state.transitPageIdx = (state.transitPageIdx - 1 + state.transitPages.length) % state.transitPages.length;
-      renderTransitPage();
-      startTransitPageTimer();
-    });
-    document.getElementById('btnTransitNext').addEventListener('click', function () {
-      if (state.transitPages.length <= 1) return;
-      state.transitPageIdx = (state.transitPageIdx + 1) % state.transitPages.length;
-      renderTransitPage();
-      startTransitPageTimer();
-    });
-    document.getElementById('btnTransitAutoPlay').addEventListener('click', function () {
-      state.transitPagePaused = !state.transitPagePaused;
-      renderTransitPage();
-      startTransitPageTimer();
-    });
-    document.getElementById('transitPagerDots').addEventListener('click', function (ev) {
-      var target = ev.target;
-      if (target && target.getAttribute && target.getAttribute('data-page') !== null) {
-        var p = parseInt(target.getAttribute('data-page'), 10);
-        if (!isNaN(p)) {
-          state.transitPageIdx = p;
+    var transitModeEl = document.getElementById('transitPagerMode');
+    if (transitModeEl) {
+      transitModeEl.addEventListener('click', function () {
+        state.transitPagePaused = !state.transitPagePaused;
+        renderTransitPage();
+        startTransitPageTimer();
+        resetIdleAutoRestoreTimer();
+      });
+    }
+    var transitDotsEl = document.getElementById('transitPagerDots');
+    if (transitDotsEl) {
+      transitDotsEl.addEventListener('click', function (ev) {
+        var target = ev.target;
+        if (target && target.getAttribute && target.getAttribute('data-page') !== null) {
+          var p = parseInt(target.getAttribute('data-page'), 10);
+          if (!isNaN(p)) {
+            state.transitPageIdx = p;
+            renderTransitPage();
+            startTransitPageTimer();
+            resetIdleAutoRestoreTimer();
+          }
+        }
+      });
+    }
+
+    var transitScrollEl = document.getElementById('transitScroll');
+    var tSwipeX = 0, tSwipeY = 0, tTracking = false;
+    var transitJustSwiped = false, transitSwipeTimer = null;
+
+    function beginTransitSwipe(x, y) {
+      tSwipeX = x;
+      tSwipeY = y;
+      tTracking = true;
+    }
+    function endTransitSwipe(x, y) {
+      if (!tTracking) return;
+      tTracking = false;
+      var dx = x - tSwipeX;
+      var dy = y - tSwipeY;
+      if (Math.abs(dx) >= 40 || Math.abs(dy) >= 40) {
+        transitJustSwiped = true;
+        if (transitSwipeTimer) clearTimeout(transitSwipeTimer);
+        transitSwipeTimer = setTimeout(function () { transitJustSwiped = false; }, 280);
+        if (state.transitPages.length > 1) {
+          if (dx <= -40 || dy <= -40) {
+            state.transitPageIdx = (state.transitPageIdx + 1) % state.transitPages.length;
+          } else {
+            state.transitPageIdx = (state.transitPageIdx - 1 + state.transitPages.length) % state.transitPages.length;
+          }
           renderTransitPage();
           startTransitPageTimer();
         }
+        resetIdleAutoRestoreTimer();
       }
-    });
-
-    var touchStartX = 0, touchStartY = 0;
-    document.getElementById('transitScroll').addEventListener('touchstart', function (ev) {
-      if (ev.touches && ev.touches.length === 1) {
-        touchStartX = ev.touches[0].clientX;
-        touchStartY = ev.touches[0].clientY;
-      }
-    });
-    document.getElementById('transitScroll').addEventListener('touchend', function (ev) {
-      if (state.transitPages.length <= 1 || !ev.changedTouches || ev.changedTouches.length !== 1) return;
-      var dx = ev.changedTouches[0].clientX - touchStartX;
-      var dy = ev.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 40 || Math.abs(dy) > 40) {
-        if (dx < -40 || dy < -40) {
-          state.transitPageIdx = (state.transitPageIdx + 1) % state.transitPages.length;
-        } else {
-          state.transitPageIdx = (state.transitPageIdx - 1 + state.transitPages.length) % state.transitPages.length;
+    }
+    if (transitScrollEl) {
+      transitScrollEl.addEventListener('touchstart', function (ev) {
+        if (ev.touches && ev.touches.length === 1) {
+          beginTransitSwipe(ev.touches[0].clientX, ev.touches[0].clientY);
         }
+      }, false);
+      transitScrollEl.addEventListener('touchend', function (ev) {
+        if (ev.changedTouches && ev.changedTouches.length > 0) {
+          endTransitSwipe(ev.changedTouches[0].clientX, ev.changedTouches[0].clientY);
+        }
+      }, false);
+      transitScrollEl.addEventListener('mousedown', function (ev) {
+        if (ev.button === 0) beginTransitSwipe(ev.clientX, ev.clientY);
+      }, false);
+      transitScrollEl.addEventListener('mouseup', function (ev) {
+        endTransitSwipe(ev.clientX, ev.clientY);
+      }, false);
+      transitScrollEl.addEventListener('click', function (ev) {
+        if (transitJustSwiped) return;
+        var tgt = ev.target;
+        if (tgt && (tgt.nodeName === 'BUTTON' || tgt.nodeName === 'A' || tgt.nodeName === 'INPUT' || tgt.nodeName === 'SELECT')) return;
+        state.transitPagePaused = !state.transitPagePaused;
         renderTransitPage();
         startTransitPageTimer();
-      }
-    });
+        resetIdleAutoRestoreTimer();
+      }, false);
+    }
     document.getElementById('btnRefreshNews').addEventListener('click', fetchNews);
 
     document.getElementById('btnTickerToggle').addEventListener('click', function () {
@@ -6085,53 +5916,6 @@ body.theme-light .topbar-auto-info {
       performCodeHardReload(true, todayStr);
     });
 
-    document.getElementById('btnToggleKmbGuide').addEventListener('click', function () {
-      var box = document.getElementById('kmbGuideBox');
-      box.style.display = (box.style.display === 'none' || !box.style.display) ? 'block' : 'none';
-    });
-
-    document.getElementById('btnCopyKmbGas').addEventListener('click', function () {
-      var ta = document.getElementById('kmbGasCode');
-      var hint = document.getElementById('kmbCopyHint');
-      ta.focus();
-      ta.select();
-      try { ta.setSelectionRange(0, 99999); } catch (e) {}
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
-      hint.innerHTML = ok ? '已複製程式碼！' : '請長按或全選上方程式碼複製';
-      window.setTimeout(function () { hint.innerHTML = ''; }, 3000);
-    });
-
-    document.getElementById('btnTestKmb').addEventListener('click', function () {
-      var st = document.getElementById('kmbTestStatus');
-      var proxyInput = (document.getElementById('cfgKmbProxyUrl').value || '').replace(/^\s+|\s+$/g, '');
-      var testRoute = parseRoutes(document.getElementById('cfgKmbRoutes').value, ['249M'])[0] || '249M';
-      var testUrl = 'https://data.etabus.gov.hk/v1/transport/kmb/route-eta/' + encodeURIComponent(testRoute) + '/1';
-      st.style.display = 'block';
-      st.style.color = '#93c5fd';
-      var effProxy = getEffectiveKmbProxy(proxyInput);
-      var modeDesc = proxyInput ? '自訂代理' : (effProxy === '/api/kmb' ? 'Cloudflare Pages /api/kmb' : '直連');
-      st.innerHTML = '正在測試九巴連線（路線 ' + escapeHtml(testRoute) + '，' + modeDesc + '）...';
-      kmbSmartFetch(
-        proxyInput,
-        testUrl,
-        function (data) {
-          var cnt = (data && data.data && data.data.length) ? data.data.length : 0;
-          st.style.color = '#4ade80';
-          st.innerHTML = '連線成功！已取得九巴 ' + escapeHtml(testRoute) + ' 共 ' + cnt + ' 筆實時班次。請按下方「儲存並套用」。';
-        },
-        function (errMsg) {
-          st.style.color = '#f87171';
-          if (!proxyInput) {
-            st.innerHTML = '直連失敗（' + escapeHtml(errMsg || '網絡錯誤') + '）：iPad 2 iOS 9 無法與九巴伺服器建立新版 SSL 連線。請點「查看 1 分鐘免費設定教學」建立 Google Apps Script 代理網址。';
-          } else {
-            st.innerHTML = '代理連線失敗（' + escapeHtml(errMsg || '逾時') + '）：請確認 Google Apps Script 已部署為「網頁應用程式」且存取權限設為「所有人」，並貼上完整 /exec 網址。';
-          }
-        },
-        12000
-      );
-    });
-
     document.getElementById('btnSaveSettings').addEventListener('click', function () {
       cfg.themeMode = document.getElementById('cfgThemeMode').value || 'auto';
       cfg.locMode = document.getElementById('cfgLocMode').value || 'manual';
@@ -6143,7 +5927,6 @@ body.theme-light .topbar-auto-info {
       state.kmbStopsCache = null;
       applyCoordinates(cfg.manualLat, cfg.manualLng);
       cfg.kmbRoutes = document.getElementById('cfgKmbRoutes').value.replace(/^\s+|\s+$/g, '');
-      cfg.kmbProxyUrl = document.getElementById('cfgKmbProxyUrl').value.replace(/^\s+|\s+$/g, '');
       cfg.ctbRoutes = document.getElementById('cfgCtbRoutes').value.replace(/^\s+|\s+$/g, '');
       cfg.gmbRegion = document.getElementById('cfgGmbRegion').value || 'NT';
       cfg.gmbRoutes = document.getElementById('cfgGmbRoutes').value.replace(/^\s+|\s+$/g, '');
@@ -6152,6 +5935,9 @@ body.theme-light .topbar-auto-info {
       cfg.etaSoonMin = parseInt(document.getElementById('cfgEtaSoonMin').value, 10) || 5;
       cfg.etaMaxMin = parseInt(document.getElementById('cfgEtaMaxMin').value, 10) || 0;
       cfg.etaDisplayMode = document.getElementById('cfgEtaDisplayMode').value || 'min';
+      var parsedResumeSec = parseInt(document.getElementById('cfgTransitManualResumeSec').value, 10);
+      cfg.transitManualAutoResumeSec = isNaN(parsedResumeSec) ? 30 : parsedResumeSec;
+      startTransitPageTimer();
       cfg.transitRefreshSec = parseInt(document.getElementById('cfgTransitSec').value, 10) || 60;
       cfg.wxRefreshMin = parseInt(document.getElementById('cfgWxMin').value, 10) || 10;
       cfg.newsRefreshMin = parseInt(document.getElementById('cfgNewsMin').value, 10) || 15;
@@ -6256,8 +6042,7 @@ body.theme-light .topbar-auto-info {
       state.selectedDateStr = todayStr;
       renderCalendar();
     }
-    if (state.transitPagePaused || (state.transitPages && state.transitPages.length > 1 && state.transitPageIdx !== 0)) {
-      state.transitPagePaused = false;
+    if (!state.transitPagePaused && state.transitPages && state.transitPages.length > 1 && state.transitPageIdx !== 0) {
       state.transitPageIdx = 0;
       renderTransitPage();
       startTransitPageTimer();
