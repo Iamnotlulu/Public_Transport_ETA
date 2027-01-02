@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.9.0 | Build: 2027-01-02 -->
+<!-- 香港資訊看板 (iPad 2 專用版) | Version: v2.9.1 | Build: 2027-01-02 -->
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
@@ -2122,7 +2122,7 @@ body.theme-light .topbar-auto-info {
           </span>
           <span>
             <span id="lastFullSync"></span>
-            <span id="appVerFoot" style="margin-left:5px; color:#cbd5e1;">v2.9.0</span>
+            <span id="appVerFoot" style="margin-left:5px; color:#cbd5e1;">v2.9.1</span>
             <button type="button" class="btn btn-sm" id="btnRefreshTransit" style="padding:1px 5px;font-size:10px;margin-left:4px;" title="更新到站">↻</button>
           </span>
         </div>
@@ -2141,7 +2141,7 @@ body.theme-light .topbar-auto-info {
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.9.0</span></div>
+      <div class="modal-title">看板設定 <span class="ver-badge" id="settingsVerBadge">v2.9.1</span></div>
       <button type="button" class="btn btn-sm" id="btnCloseSettings">關閉</button>
     </div>
 
@@ -2469,7 +2469,7 @@ body.theme-light .topbar-auto-info {
       <div class="form-section-title">版本資訊與 iPad 2 全熒幕顯示</div>
       <div class="form-group">
         <div style="font-size: 11px; line-height: 1.5; margin-bottom: 4px;">
-          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.9.0 (2027-01-02)</strong>
+          目前看板版本：<strong id="settingsVerText" style="color: #38bdf8;">v2.9.1 (2027-01-02)</strong>
         </div>
         <div id="fullscreenModeStatus" style="font-size: 11px; line-height: 1.5; color: #cbd5e1;">於 iPad Safari 按「分享」→「加入主畫面」，再從主畫面開啟即可以全熒幕（上方保留 iOS 系統時間與電量列）顯示。</div>
       </div>
@@ -2501,7 +2501,7 @@ body.theme-light .topbar-auto-info {
 (function () {
   'use strict';
 
-  var APP_VERSION = 'v2.9.0';
+  var APP_VERSION = 'v2.9.1';
   var APP_BUILD = '2027-01-02';
 
   /* =========================================================
@@ -4684,7 +4684,7 @@ body.theme-light .topbar-auto-info {
     function kmbGet(targetUrl, onSuccess, onError, timeoutMs) {
       kmbSmartFetch(cfg.kmbProxyUrl, targetUrl, onSuccess, onError, timeoutMs);
     }
-    var kmbRoutes = parseRoutes(cfg.kmbRoutes, ['249M', '279X']);
+    var kmbRoutes = parseRoutes(cfg.kmbRoutes, []);
     var kmbRouteRecords = [], kmbDone = 0, kmbOk = false;
 
     function finishKmb() {
@@ -4791,6 +4791,7 @@ body.theme-light .topbar-auto-info {
 
     function fetchNearbyKmbByGps() {
       function fallbackToManualKmb() {
+        if (kmbRoutes.length === 0) { finishKmb(); return; }
         var fi;
         for (fi = 0; fi < kmbRoutes.length; fi++) queryKmb(kmbRoutes[fi]);
       }
@@ -4963,13 +4964,15 @@ body.theme-light .topbar-auto-info {
 
     if (cfg.locMode === 'gps' && state.gpsLat !== null && state.gpsLng !== null && !isNaN(state.gpsLat)) {
       fetchNearbyKmbByGps();
+    } else if (kmbRoutes.length === 0) {
+      finishKmb();
     } else {
       var ki;
       for (ki = 0; ki < kmbRoutes.length; ki++) queryKmb(kmbRoutes[ki]);
     }
 
     /* --- 9B. Citybus --- */
-    var ctbRoutes = parseRoutes(cfg.ctbRoutes, ['948']);
+    var ctbRoutes = parseRoutes(cfg.ctbRoutes, []);
     var ctbRecords = [], ctbDone = 0, ctbOk = false;
 
     function finishCtb() {
@@ -5160,12 +5163,16 @@ body.theme-light .topbar-auto-info {
       );
     }
 
-    var ci;
-    for (ci = 0; ci < ctbRoutes.length; ci++) queryCtb(ctbRoutes[ci]);
+    if (ctbRoutes.length === 0) {
+      finishCtb();
+    } else {
+      var ci;
+      for (ci = 0; ci < ctbRoutes.length; ci++) queryCtb(ctbRoutes[ci]);
+    }
 
     /* --- 9C. Green Minibus (All Directions + Nearest Intermediate Stop) --- */
     var gmbRegion = cfg.gmbRegion || 'NT';
-    var gmbRoutes = parseRoutes(cfg.gmbRoutes, ['88F', '88A']);
+    var gmbRoutes = parseRoutes(cfg.gmbRoutes, []);
     var gmbRecords = [], gmbRoutesDone = 0, gmbOk = false;
 
     function finishGmb() {
@@ -5438,8 +5445,12 @@ body.theme-light .topbar-auto-info {
       );
     }
 
-    var gi;
-    for (gi = 0; gi < gmbRoutes.length; gi++) queryGmb(gmbRoutes[gi]);
+    if (gmbRoutes.length === 0) {
+      finishGmb();
+    } else {
+      var gi;
+      for (gi = 0; gi < gmbRoutes.length; gi++) queryGmb(gmbRoutes[gi]);
+    }
   }
 
   /* =========================================================
@@ -6084,11 +6095,11 @@ body.theme-light .topbar-auto-info {
       state.gmbRouteCache = {};
       state.kmbStopsCache = null;
       applyCoordinates(cfg.manualLat, cfg.manualLng);
-      cfg.kmbRoutes = document.getElementById('cfgKmbRoutes').value.replace(/^\s+|\s+$/g, '') || '249M,279X';
+      cfg.kmbRoutes = document.getElementById('cfgKmbRoutes').value.replace(/^\s+|\s+$/g, '');
       cfg.kmbProxyUrl = document.getElementById('cfgKmbProxyUrl').value.replace(/^\s+|\s+$/g, '');
-      cfg.ctbRoutes = document.getElementById('cfgCtbRoutes').value.replace(/^\s+|\s+$/g, '') || '948';
+      cfg.ctbRoutes = document.getElementById('cfgCtbRoutes').value.replace(/^\s+|\s+$/g, '');
       cfg.gmbRegion = document.getElementById('cfgGmbRegion').value || 'NT';
-      cfg.gmbRoutes = document.getElementById('cfgGmbRoutes').value.replace(/^\s+|\s+$/g, '') || '88F,88A';
+      cfg.gmbRoutes = document.getElementById('cfgGmbRoutes').value.replace(/^\s+|\s+$/g, '');
       cfg.etaMaxCount = parseInt(document.getElementById('cfgEtaMaxCount').value, 10);
       if (isNaN(cfg.etaMaxCount)) cfg.etaMaxCount = 0;
       cfg.etaSoonMin = parseInt(document.getElementById('cfgEtaSoonMin').value, 10) || 5;
